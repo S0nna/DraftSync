@@ -1,0 +1,19 @@
+[Unit]
+Description=DraftSync Riot collection pilot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/draftsync-pilot
+Environment=COLLECTOR_CONTINUOUS=1
+Environment=COLLECTOR_MAX_MATCHES=10000
+Environment=COLLECTOR_MAX_SECONDS=3600
+ExecStart=%h/draftsync-pilot/node-runtime/bin/node --env-file=%h/draftsync-pilot/.env %h/draftsync-pilot/collector/collect.mjs
+Restart=always
+RestartSec=60
+TimeoutStopSec=45
+UMask=0077
+
+[Install]
+WantedBy=default.target
