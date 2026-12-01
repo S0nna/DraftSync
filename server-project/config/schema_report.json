@@ -1,0 +1,463 @@
+{
+  "raw_snapshot_count": 110357,
+  "samples": [
+    {
+      "sample": "first",
+      "file": "EUN1_4024717434.ndjson.gz",
+      "frame_count": 33,
+      "match_id": "EUN1_4024717434",
+      "patch": "16.22",
+      "timestamp_first_ms": 0,
+      "timestamp_middle_ms": 960319,
+      "timestamp_last_ms": 1909769,
+      "winner_team_ids": [
+        200
+      ],
+      "blue_win": false,
+      "top_level_keys": [
+        "events",
+        "matchId",
+        "pairingVerified",
+        "participants",
+        "patch",
+        "players",
+        "schemaVersion",
+        "seedTier",
+        "sourcePlatform",
+        "timestamp"
+      ],
+      "participant_keys": [
+        "championId",
+        "finalItems",
+        "participantId",
+        "role",
+        "teamId",
+        "win"
+      ],
+      "player_keys": [
+        "currentGold",
+        "jungleMinionsKilled",
+        "level",
+        "minionsKilled",
+        "participantId",
+        "totalGold",
+        "xp"
+      ],
+      "inventory_storage": "Raw frames have participant.finalItems only; live items are reconstructed from ITEM_PURCHASED/ITEM_DESTROYED/ITEM_SOLD/ITEM_UNDO events.",
+      "event_types": [
+        "BUILDING_KILL",
+        "CHAMPION_KILL",
+        "ELITE_MONSTER_KILL",
+        "ITEM_DESTROYED",
+        "ITEM_PURCHASED",
+        "ITEM_SOLD",
+        "ITEM_UNDO",
+        "SKILL_LEVEL_UP"
+      ],
+      "frame_samples": [
+        {
+          "position": "first",
+          "timestamp_ms": 0,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "itemId",
+            "participantId",
+            "timestamp",
+            "type"
+          ]
+        },
+        {
+          "position": "middle",
+          "timestamp_ms": 960319,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "levelUpType",
+            "participantId",
+            "skillSlot",
+            "timestamp",
+            "type"
+          ]
+        },
+        {
+          "position": "last",
+          "timestamp_ms": 1909769,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "assistingParticipantIds",
+            "killerId",
+            "timestamp",
+            "type",
+            "victimId"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "middle",
+      "file": "KR_8464237341.ndjson.gz",
+      "frame_count": 27,
+      "match_id": "KR_8464237341",
+      "patch": "16.23",
+      "timestamp_first_ms": 0,
+      "timestamp_middle_ms": 780237,
+      "timestamp_last_ms": 1544193,
+      "winner_team_ids": [
+        100
+      ],
+      "blue_win": true,
+      "top_level_keys": [
+        "events",
+        "matchId",
+        "pairingVerified",
+        "participants",
+        "patch",
+        "players",
+        "schemaVersion",
+        "seedTier",
+        "sourcePlatform",
+        "timestamp"
+      ],
+      "participant_keys": [
+        "championId",
+        "finalItems",
+        "participantId",
+        "role",
+        "teamId",
+        "win"
+      ],
+      "player_keys": [
+        "currentGold",
+        "jungleMinionsKilled",
+        "level",
+        "minionsKilled",
+        "participantId",
+        "totalGold",
+        "xp"
+      ],
+      "inventory_storage": "Raw frames have participant.finalItems only; live items are reconstructed from ITEM_PURCHASED/ITEM_DESTROYED/ITEM_SOLD/ITEM_UNDO events.",
+      "event_types": [
+        "BUILDING_KILL",
+        "CHAMPION_KILL",
+        "ELITE_MONSTER_KILL",
+        "ITEM_DESTROYED",
+        "ITEM_PURCHASED",
+        "ITEM_SOLD",
+        "ITEM_UNDO",
+        "SKILL_LEVEL_UP"
+      ],
+      "frame_samples": [
+        {
+          "position": "first",
+          "timestamp_ms": 0,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "levelUpType",
+            "participantId",
+            "skillSlot",
+            "timestamp",
+            "type"
+          ]
+        },
+        {
+          "position": "middle",
+          "timestamp_ms": 780237,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "levelUpType",
+            "participantId",
+            "skillSlot",
+            "timestamp",
+            "type"
+          ]
+        },
+        {
+          "position": "last",
+          "timestamp_ms": 1544193,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "assistingParticipantIds",
+            "buildingType",
+            "killerId",
+            "laneType",
+            "teamId",
+            "timestamp",
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "last",
+      "file": "TR1_1762237139.ndjson.gz",
+      "frame_count": 29,
+      "match_id": "TR1_1762237139",
+      "patch": "16.23",
+      "timestamp_first_ms": 0,
+      "timestamp_middle_ms": 840298,
+      "timestamp_last_ms": 1668198,
+      "winner_team_ids": [
+        200
+      ],
+      "blue_win": false,
+      "top_level_keys": [
+        "events",
+        "matchId",
+        "pairingVerified",
+        "participants",
+        "patch",
+        "players",
+        "schemaVersion",
+        "seedTier",
+        "sourcePlatform",
+        "timestamp"
+      ],
+      "participant_keys": [
+        "championId",
+        "finalItems",
+        "participantId",
+        "role",
+        "teamId",
+        "win"
+      ],
+      "player_keys": [
+        "currentGold",
+        "jungleMinionsKilled",
+        "level",
+        "minionsKilled",
+        "participantId",
+        "totalGold",
+        "xp"
+      ],
+      "inventory_storage": "Raw frames have participant.finalItems only; live items are reconstructed from ITEM_PURCHASED/ITEM_DESTROYED/ITEM_SOLD/ITEM_UNDO events.",
+      "event_types": [
+        "BUILDING_KILL",
+        "CHAMPION_KILL",
+        "ELITE_MONSTER_KILL",
+        "ITEM_DESTROYED",
+        "ITEM_PURCHASED",
+        "ITEM_SOLD",
+        "ITEM_UNDO",
+        "SKILL_LEVEL_UP"
+      ],
+      "frame_samples": [
+        {
+          "position": "first",
+          "timestamp_ms": 0,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "itemId",
+            "participantId",
+            "timestamp",
+            "type"
+          ]
+        },
+        {
+          "position": "middle",
+          "timestamp_ms": 840298,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "levelUpType",
+            "participantId",
+            "skillSlot",
+            "timestamp",
+            "type"
+          ]
+        },
+        {
+          "position": "last",
+          "timestamp_ms": 1668198,
+          "top_level_keys": [
+            "events",
+            "matchId",
+            "pairingVerified",
+            "participants",
+            "patch",
+            "players",
+            "schemaVersion",
+            "seedTier",
+            "sourcePlatform",
+            "timestamp"
+          ],
+          "player_keys": [
+            "currentGold",
+            "jungleMinionsKilled",
+            "level",
+            "minionsKilled",
+            "participantId",
+            "totalGold",
+            "xp"
+          ],
+          "event_keys": [
+            "assistingParticipantIds",
+            "buildingType",
+            "killerId",
+            "laneType",
+            "teamId",
+            "timestamp",
+            "type"
+          ]
+        }
+      ]
+    }
+  ]
+}

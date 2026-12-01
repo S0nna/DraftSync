@@ -1,0 +1,372 @@
+{
+  "8100": {
+    "name": "Domination",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8112": {
+    "name": "Electrocute",
+    "tree": "Domination",
+    "is_keystone": true
+  },
+  "8128": {
+    "name": "Dark Harvest",
+    "tree": "Domination",
+    "is_keystone": true
+  },
+  "9923": {
+    "name": "Hail of Blades",
+    "tree": "Domination",
+    "is_keystone": true
+  },
+  "8126": {
+    "name": "Cheap Shot",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8139": {
+    "name": "Taste of Blood",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8143": {
+    "name": "Sudden Impact",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8137": {
+    "name": "Sixth Sense",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8140": {
+    "name": "Grisly Mementos",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8141": {
+    "name": "Deep Ward",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8135": {
+    "name": "Treasure Hunter",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8105": {
+    "name": "Relentless Hunter",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8106": {
+    "name": "Ultimate Hunter",
+    "tree": "Domination",
+    "is_keystone": false
+  },
+  "8300": {
+    "name": "Inspiration",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8351": {
+    "name": "Glacial Augment",
+    "tree": "Inspiration",
+    "is_keystone": true
+  },
+  "8360": {
+    "name": "Unsealed Spellbook",
+    "tree": "Inspiration",
+    "is_keystone": true
+  },
+  "8369": {
+    "name": "First Strike",
+    "tree": "Inspiration",
+    "is_keystone": true
+  },
+  "8306": {
+    "name": "Hextech Flashtraption",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8304": {
+    "name": "Magical Footwear",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8321": {
+    "name": "Cash Back",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8313": {
+    "name": "Triple Tonic",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8352": {
+    "name": "Time Warp Tonic",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8345": {
+    "name": "Biscuit Delivery",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8347": {
+    "name": "Cosmic Insight",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8410": {
+    "name": "Approach Velocity",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8316": {
+    "name": "Jack Of All Trades",
+    "tree": "Inspiration",
+    "is_keystone": false
+  },
+  "8000": {
+    "name": "Precision",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "8005": {
+    "name": "Press the Attack",
+    "tree": "Precision",
+    "is_keystone": true
+  },
+  "8008": {
+    "name": "Lethal Tempo",
+    "tree": "Precision",
+    "is_keystone": true
+  },
+  "8021": {
+    "name": "Fleet Footwork",
+    "tree": "Precision",
+    "is_keystone": true
+  },
+  "8010": {
+    "name": "Conqueror",
+    "tree": "Precision",
+    "is_keystone": true
+  },
+  "9101": {
+    "name": "Absorb Life",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "9111": {
+    "name": "Triumph",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "8009": {
+    "name": "Presence of Mind",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "9104": {
+    "name": "Legend: Alacrity",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "9105": {
+    "name": "Legend: Haste",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "9103": {
+    "name": "Legend: Bloodline",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "8014": {
+    "name": "Coup de Grace",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "8017": {
+    "name": "Cut Down",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "8299": {
+    "name": "Last Stand",
+    "tree": "Precision",
+    "is_keystone": false
+  },
+  "8400": {
+    "name": "Resolve",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8437": {
+    "name": "Grasp of the Undying",
+    "tree": "Resolve",
+    "is_keystone": true
+  },
+  "8439": {
+    "name": "Aftershock",
+    "tree": "Resolve",
+    "is_keystone": true
+  },
+  "8465": {
+    "name": "Guardian",
+    "tree": "Resolve",
+    "is_keystone": true
+  },
+  "8446": {
+    "name": "Demolish",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8463": {
+    "name": "Font of Life",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8401": {
+    "name": "Shield Bash",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8429": {
+    "name": "Conditioning",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8444": {
+    "name": "Second Wind",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8473": {
+    "name": "Bone Plating",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8451": {
+    "name": "Overgrowth",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8453": {
+    "name": "Revitalize",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8242": {
+    "name": "Unflinching",
+    "tree": "Resolve",
+    "is_keystone": false
+  },
+  "8200": {
+    "name": "Sorcery",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8214": {
+    "name": "Summon Aery",
+    "tree": "Sorcery",
+    "is_keystone": true
+  },
+  "8229": {
+    "name": "Arcane Comet",
+    "tree": "Sorcery",
+    "is_keystone": true
+  },
+  "8230": {
+    "name": "Stormraider's Surge",
+    "tree": "Sorcery",
+    "is_keystone": true
+  },
+  "8992": {
+    "name": "Deathfire Touch",
+    "tree": "Sorcery",
+    "is_keystone": true
+  },
+  "8224": {
+    "name": "Axiom Arcanist",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8226": {
+    "name": "Manaflow Band",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8275": {
+    "name": "Nimbus Cloak",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8210": {
+    "name": "Transcendence",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8234": {
+    "name": "Celerity",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8233": {
+    "name": "Absolute Focus",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8237": {
+    "name": "Scorch",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8232": {
+    "name": "Waterwalking",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "8236": {
+    "name": "Gathering Storm",
+    "tree": "Sorcery",
+    "is_keystone": false
+  },
+  "5001": {
+    "name": "Scaling Health",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  },
+  "5005": {
+    "name": "Attack Speed",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  },
+  "5007": {
+    "name": "Ability Haste",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  },
+  "5008": {
+    "name": "Adaptive Force",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  },
+  "5010": {
+    "name": "Move Speed",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  },
+  "5011": {
+    "name": "Health",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  },
+  "5013": {
+    "name": "Tenacity and Slow Resist",
+    "tree": "Stat Shards",
+    "is_keystone": false
+  }
+}

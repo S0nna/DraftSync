@@ -1,0 +1,1737 @@
+{
+  "2065": {
+    "name": "Shurelya's Battlesong",
+    "total_gold": 2200,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "Active",
+      "CooldownReduction",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 50,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "2501": {
+    "name": "Overlord's Bloodmail",
+    "total_gold": 3300,
+    "tags": [
+      "Health",
+      "Damage"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 550,
+      "FlatPhysicalDamageMod": 40
+    }
+  },
+  "2502": {
+    "name": "Unending Despair",
+    "total_gold": 2800,
+    "tags": [
+      "Health",
+      "Armor",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatArmorMod": 50
+    }
+  },
+  "2503": {
+    "name": "Blackfire Torch",
+    "total_gold": 2800,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 600,
+      "FlatMagicDamageMod": 80
+    }
+  },
+  "2504": {
+    "name": "Kaenic Rookern",
+    "total_gold": 2900,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "HealthRegen"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 80,
+      "FlatHPPoolMod": 400
+    }
+  },
+  "2510": {
+    "name": "Dusk and Dawn",
+    "total_gold": 3100,
+    "tags": [
+      "Health",
+      "AttackSpeed",
+      "SpellDamage",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 300,
+      "FlatMagicDamageMod": 60,
+      "PercentAttackSpeedMod": 0.2
+    }
+  },
+  "2512": {
+    "name": "Fiendhunter Bolts",
+    "total_gold": 2650,
+    "tags": [
+      "CriticalStrike",
+      "AttackSpeed",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "PercentAttackSpeedMod": 0.45,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "2517": {
+    "name": "Endless Hunger",
+    "total_gold": 3100,
+    "tags": [
+      "Damage",
+      "LifeSteal",
+      "SpellVamp",
+      "Tenacity",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 65
+    }
+  },
+  "2520": {
+    "name": "Bastionbreaker",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "2522": {
+    "name": "Actualizer",
+    "total_gold": 2800,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 300,
+      "FlatMagicDamageMod": 90
+    }
+  },
+  "2523": {
+    "name": "Hexoptics C44",
+    "total_gold": 2800,
+    "tags": [
+      "Damage",
+      "CriticalStrike"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "2524": {
+    "name": "Bandlepipes",
+    "total_gold": 2300,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "Armor",
+      "AttackSpeed",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 20,
+      "FlatHPPoolMod": 200,
+      "FlatArmorMod": 20
+    }
+  },
+  "2525": {
+    "name": "Protoplasm Harness",
+    "total_gold": 2600,
+    "tags": [
+      "Health",
+      "NonbootsMovement",
+      "Tenacity",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 600
+    }
+  },
+  "3003": {
+    "name": "Archangel's Staff",
+    "total_gold": 2900,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 600,
+      "FlatMagicDamageMod": 70
+    }
+  },
+  "3004": {
+    "name": "Manamune",
+    "total_gold": 2900,
+    "tags": [
+      "Damage",
+      "Mana",
+      "CooldownReduction",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatPhysicalDamageMod": 35
+    }
+  },
+  "3026": {
+    "name": "Guardian Angel",
+    "total_gold": 3200,
+    "tags": [
+      "Armor",
+      "Damage"
+    ],
+    "stats": {
+      "FlatArmorMod": 45,
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "3031": {
+    "name": "Infinity Edge",
+    "total_gold": 3500,
+    "tags": [
+      "CriticalStrike",
+      "Damage"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 75
+    }
+  },
+  "3032": {
+    "name": "Yun Tal Wildarrows",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "AttackSpeed"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 50,
+      "PercentAttackSpeedMod": 0.45
+    }
+  },
+  "3033": {
+    "name": "Mortal Reminder",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 35
+    }
+  },
+  "3036": {
+    "name": "Lord Dominik's Regards",
+    "total_gold": 3300,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 35
+    }
+  },
+  "3046": {
+    "name": "Phantom Dancer",
+    "total_gold": 2650,
+    "tags": [
+      "CriticalStrike",
+      "AttackSpeed",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "PercentAttackSpeedMod": 0.65,
+      "PercentMovementSpeedMod": 0.1
+    }
+  },
+  "3050": {
+    "name": "Zeke's Convergence",
+    "total_gold": 2200,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "Armor",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 25,
+      "FlatHPPoolMod": 300,
+      "FlatArmorMod": 25
+    }
+  },
+  "3053": {
+    "name": "Sterak's Gage",
+    "total_gold": 3200,
+    "tags": [
+      "Health",
+      "Damage",
+      "Tenacity"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400
+    }
+  },
+  "3065": {
+    "name": "Spirit Visage",
+    "total_gold": 2700,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "HealthRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 50,
+      "FlatHPPoolMod": 400
+    }
+  },
+  "3068": {
+    "name": "Sunfire Aegis",
+    "total_gold": 2800,
+    "tags": [
+      "Health",
+      "Armor",
+      "Aura",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatArmorMod": 50
+    }
+  },
+  "3071": {
+    "name": "Black Cleaver",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "Damage",
+      "CooldownReduction",
+      "OnHit",
+      "NonbootsMovement",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatPhysicalDamageMod": 45
+    }
+  },
+  "3072": {
+    "name": "Bloodthirster",
+    "total_gold": 3400,
+    "tags": [
+      "Damage",
+      "LifeSteal"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 80,
+      "PercentLifeStealMod": 0.15
+    }
+  },
+  "3073": {
+    "name": "Experimental Hexplate",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "Damage",
+      "AttackSpeed",
+      "CooldownReduction",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 450,
+      "FlatPhysicalDamageMod": 40,
+      "PercentAttackSpeedMod": 0.2
+    }
+  },
+  "3074": {
+    "name": "Ravenous Hydra",
+    "total_gold": 3300,
+    "tags": [
+      "Damage",
+      "LifeSteal",
+      "CooldownReduction",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 65,
+      "PercentLifeStealMod": 0.12
+    }
+  },
+  "3075": {
+    "name": "Thornmail",
+    "total_gold": 2450,
+    "tags": [
+      "Health",
+      "Armor"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 150,
+      "FlatArmorMod": 75
+    }
+  },
+  "3078": {
+    "name": "Trinity Force",
+    "total_gold": 3333,
+    "tags": [
+      "Health",
+      "Damage",
+      "AttackSpeed",
+      "CooldownReduction",
+      "OnHit",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 333,
+      "FlatPhysicalDamageMod": 36,
+      "PercentAttackSpeedMod": 0.3
+    }
+  },
+  "3083": {
+    "name": "Warmog's Armor",
+    "total_gold": 3100,
+    "tags": [
+      "Health",
+      "HealthRegen"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 1000
+    }
+  },
+  "3084": {
+    "name": "Heartsteel",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "HealthRegen"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 900
+    }
+  },
+  "3085": {
+    "name": "Runaan's Hurricane",
+    "total_gold": 2650,
+    "tags": [
+      "CriticalStrike",
+      "AttackSpeed",
+      "OnHit",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "PercentAttackSpeedMod": 0.4,
+      "PercentMovementSpeedMod": 0.05
+    }
+  },
+  "3087": {
+    "name": "Statikk Shiv",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "AttackSpeed",
+      "SpellDamage",
+      "OnHit",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 45,
+      "FlatPhysicalDamageMod": 45,
+      "PercentAttackSpeedMod": 0.3,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "3089": {
+    "name": "Rabadon's Deathcap",
+    "total_gold": 3500,
+    "tags": [
+      "SpellDamage"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 130
+    }
+  },
+  "3091": {
+    "name": "Wit's End",
+    "total_gold": 2800,
+    "tags": [
+      "SpellBlock",
+      "AttackSpeed",
+      "OnHit",
+      "Tenacity"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 45,
+      "PercentAttackSpeedMod": 0.5
+    }
+  },
+  "3094": {
+    "name": "Rapid Firecannon",
+    "total_gold": 2650,
+    "tags": [
+      "CriticalStrike",
+      "AttackSpeed",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "PercentAttackSpeedMod": 0.35,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "3095": {
+    "name": "Stormrazor",
+    "total_gold": 3200,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "AttackSpeed",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 50,
+      "PercentAttackSpeedMod": 0.25
+    }
+  },
+  "3100": {
+    "name": "Lich Bane",
+    "total_gold": 2900,
+    "tags": [
+      "SpellDamage",
+      "OnHit",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 100,
+      "PercentMovementSpeedMod": 0.06
+    }
+  },
+  "3102": {
+    "name": "Banshee's Veil",
+    "total_gold": 3000,
+    "tags": [
+      "SpellBlock",
+      "SpellDamage"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 40,
+      "FlatMagicDamageMod": 105
+    }
+  },
+  "3107": {
+    "name": "Redemption",
+    "total_gold": 2300,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 30
+    }
+  },
+  "3109": {
+    "name": "Knight's Vow",
+    "total_gold": 2300,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "Armor",
+      "Aura",
+      "Active",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 200,
+      "FlatArmorMod": 40
+    }
+  },
+  "3110": {
+    "name": "Frozen Heart",
+    "total_gold": 2500,
+    "tags": [
+      "Armor",
+      "Mana",
+      "Aura",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 400,
+      "FlatArmorMod": 75
+    }
+  },
+  "3115": {
+    "name": "Nashor's Tooth",
+    "total_gold": 2900,
+    "tags": [
+      "AttackSpeed",
+      "SpellDamage",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 80,
+      "PercentAttackSpeedMod": 0.5
+    }
+  },
+  "3116": {
+    "name": "Rylai's Crystal Scepter",
+    "total_gold": 2600,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "Slow"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatMagicDamageMod": 65
+    }
+  },
+  "3118": {
+    "name": "Malignance",
+    "total_gold": 2700,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 600,
+      "FlatMagicDamageMod": 90
+    }
+  },
+  "3119": {
+    "name": "Winter's Approach",
+    "total_gold": 2400,
+    "tags": [
+      "Health",
+      "Mana",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatHPPoolMod": 550
+    }
+  },
+  "3124": {
+    "name": "Guinsoo's Rageblade",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "AttackSpeed",
+      "SpellDamage",
+      "OnHit"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 30,
+      "FlatPhysicalDamageMod": 30,
+      "PercentAttackSpeedMod": 0.25
+    }
+  },
+  "3135": {
+    "name": "Void Staff",
+    "total_gold": 3000,
+    "tags": [
+      "MagicPenetration",
+      "SpellDamage"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 95
+    }
+  },
+  "3137": {
+    "name": "Cryptbloom",
+    "total_gold": 3000,
+    "tags": [
+      "SpellDamage",
+      "MagicPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 75
+    }
+  },
+  "3139": {
+    "name": "Mercurial Scimitar",
+    "total_gold": 3200,
+    "tags": [
+      "SpellBlock",
+      "Damage",
+      "LifeSteal",
+      "Active",
+      "NonbootsMovement",
+      "Tenacity"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 35,
+      "FlatPhysicalDamageMod": 50,
+      "PercentLifeStealMod": 0.1
+    }
+  },
+  "3142": {
+    "name": "Youmuu's Ghostblade",
+    "total_gold": 2800,
+    "tags": [
+      "Damage",
+      "Active",
+      "NonbootsMovement",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "3143": {
+    "name": "Randuin's Omen",
+    "total_gold": 2700,
+    "tags": [
+      "Health",
+      "Armor",
+      "Active",
+      "Slow"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatArmorMod": 75
+    }
+  },
+  "3146": {
+    "name": "Hextech Gunblade",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "LifeSteal",
+      "SpellDamage",
+      "Active",
+      "SpellVamp"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 80,
+      "FlatPhysicalDamageMod": 40
+    }
+  },
+  "3152": {
+    "name": "Hextech Rocketbelt",
+    "total_gold": 2650,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "Active",
+      "CooldownReduction",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatMagicDamageMod": 60
+    }
+  },
+  "3153": {
+    "name": "Blade of The Ruined King",
+    "total_gold": 3200,
+    "tags": [
+      "Damage",
+      "AttackSpeed",
+      "LifeSteal",
+      "Slow",
+      "OnHit"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 40,
+      "PercentAttackSpeedMod": 0.25,
+      "PercentLifeStealMod": 0.1
+    }
+  },
+  "3156": {
+    "name": "Maw of Malmortius",
+    "total_gold": 3100,
+    "tags": [
+      "SpellBlock",
+      "Damage",
+      "LifeSteal",
+      "SpellVamp",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 40,
+      "FlatPhysicalDamageMod": 60
+    }
+  },
+  "3157": {
+    "name": "Zhonya's Hourglass",
+    "total_gold": 3250,
+    "tags": [
+      "Armor",
+      "SpellDamage",
+      "Active"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 105,
+      "FlatArmorMod": 50
+    }
+  },
+  "3161": {
+    "name": "Spear of Shojin",
+    "total_gold": 3100,
+    "tags": [
+      "Health",
+      "Damage",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 450,
+      "FlatPhysicalDamageMod": 45
+    }
+  },
+  "3165": {
+    "name": "Morellonomicon",
+    "total_gold": 2850,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatMagicDamageMod": 75
+    }
+  },
+  "3181": {
+    "name": "Hullbreaker",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "Damage",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 500,
+      "FlatPhysicalDamageMod": 40,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "3190": {
+    "name": "Locket of the Iron Solari",
+    "total_gold": 2200,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "Armor",
+      "Aura",
+      "Active",
+      "MagicResist",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 30,
+      "FlatHPPoolMod": 200,
+      "FlatArmorMod": 30
+    }
+  },
+  "3222": {
+    "name": "Mikael's Blessing",
+    "total_gold": 2300,
+    "tags": [
+      "Health",
+      "ManaRegen",
+      "Active",
+      "CooldownReduction",
+      "Tenacity",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 250
+    }
+  },
+  "3302": {
+    "name": "Terminus",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "AttackSpeed",
+      "OnHit",
+      "MagicPenetration",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 30,
+      "PercentAttackSpeedMod": 0.35
+    }
+  },
+  "3504": {
+    "name": "Ardent Censer",
+    "total_gold": 2200,
+    "tags": [
+      "AttackSpeed",
+      "SpellDamage",
+      "ManaRegen",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 45,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "3508": {
+    "name": "Essence Reaver",
+    "total_gold": 3050,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "ManaRegen",
+      "CooldownReduction",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 50
+    }
+  },
+  "3742": {
+    "name": "Dead Man's Plate",
+    "total_gold": 2900,
+    "tags": [
+      "Health",
+      "Armor",
+      "Slow",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatArmorMod": 55,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "3748": {
+    "name": "Titanic Hydra",
+    "total_gold": 3300,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "Damage",
+      "OnHit"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 600,
+      "FlatPhysicalDamageMod": 40
+    }
+  },
+  "3814": {
+    "name": "Edge of Night",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "Damage",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 250,
+      "FlatPhysicalDamageMod": 50
+    }
+  },
+  "4005": {
+    "name": "Imperial Mandate",
+    "total_gold": 2400,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 60
+    }
+  },
+  "4401": {
+    "name": "Force of Nature",
+    "total_gold": 2800,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 55,
+      "FlatHPPoolMod": 400,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "4628": {
+    "name": "Horizon Focus",
+    "total_gold": 2700,
+    "tags": [
+      "SpellDamage",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 75
+    }
+  },
+  "4629": {
+    "name": "Cosmic Drive",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatMagicDamageMod": 70,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "4633": {
+    "name": "Riftmaker",
+    "total_gold": 3100,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "CooldownReduction",
+      "SpellVamp"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 350,
+      "FlatMagicDamageMod": 70
+    }
+  },
+  "4645": {
+    "name": "Shadowflame",
+    "total_gold": 3200,
+    "tags": [
+      "SpellDamage",
+      "MagicPenetration"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 110
+    }
+  },
+  "4646": {
+    "name": "Stormsurge",
+    "total_gold": 2800,
+    "tags": [
+      "SpellDamage",
+      "GoldPer",
+      "NonbootsMovement",
+      "MagicPenetration"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 90,
+      "PercentMovementSpeedMod": 0.06
+    }
+  },
+  "6333": {
+    "name": "Death's Dance",
+    "total_gold": 3300,
+    "tags": [
+      "Armor",
+      "Damage",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatArmorMod": 50,
+      "FlatPhysicalDamageMod": 60
+    }
+  },
+  "6609": {
+    "name": "Chempunk Chainsword",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "Damage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 450,
+      "FlatPhysicalDamageMod": 45
+    }
+  },
+  "6610": {
+    "name": "Sundered Sky",
+    "total_gold": 3100,
+    "tags": [
+      "Health",
+      "Damage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatPhysicalDamageMod": 40
+    }
+  },
+  "6616": {
+    "name": "Staff of Flowing Water",
+    "total_gold": 2250,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 35
+    }
+  },
+  "6617": {
+    "name": "Moonstone Renewer",
+    "total_gold": 2200,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 200,
+      "FlatMagicDamageMod": 25
+    }
+  },
+  "6620": {
+    "name": "Echoes of Helia",
+    "total_gold": 2200,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 200,
+      "FlatMagicDamageMod": 35
+    }
+  },
+  "6621": {
+    "name": "Dawncore",
+    "total_gold": 2500,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 45
+    }
+  },
+  "6631": {
+    "name": "Stridebreaker",
+    "total_gold": 3300,
+    "tags": [
+      "Health",
+      "Damage",
+      "AttackSpeed",
+      "Slow"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 450,
+      "FlatPhysicalDamageMod": 40,
+      "PercentAttackSpeedMod": 0.25
+    }
+  },
+  "6653": {
+    "name": "Liandry's Torment",
+    "total_gold": 3000,
+    "tags": [
+      "Health",
+      "SpellDamage"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 300,
+      "FlatMagicDamageMod": 60
+    }
+  },
+  "6655": {
+    "name": "Luden's Echo",
+    "total_gold": 2750,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 600,
+      "FlatMagicDamageMod": 100
+    }
+  },
+  "6657": {
+    "name": "Rod of Ages",
+    "total_gold": 2600,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "SpellDamage",
+      "Mana",
+      "ManaRegen"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatHPPoolMod": 350,
+      "FlatMagicDamageMod": 45
+    }
+  },
+  "6662": {
+    "name": "Iceborn Gauntlet",
+    "total_gold": 2900,
+    "tags": [
+      "Health",
+      "Armor",
+      "CooldownReduction",
+      "Slow",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 300,
+      "FlatArmorMod": 50
+    }
+  },
+  "6664": {
+    "name": "Hollow Radiance",
+    "total_gold": 2800,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "HealthRegen",
+      "Aura",
+      "MagicResist",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 40,
+      "FlatHPPoolMod": 400
+    }
+  },
+  "6665": {
+    "name": "Jak'Sho, The Protean",
+    "total_gold": 3200,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "Armor",
+      "MagicResist"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 45,
+      "FlatHPPoolMod": 350,
+      "FlatArmorMod": 45
+    }
+  },
+  "6672": {
+    "name": "Kraken Slayer",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "AttackSpeed",
+      "OnHit",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 45,
+      "PercentAttackSpeedMod": 0.4,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "6673": {
+    "name": "Immortal Shieldbow",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "CriticalStrike"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "6675": {
+    "name": "Navori Flickerblade",
+    "total_gold": 2650,
+    "tags": [
+      "CriticalStrike",
+      "AttackSpeed",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "PercentAttackSpeedMod": 0.4,
+      "PercentMovementSpeedMod": 0.04
+    }
+  },
+  "6676": {
+    "name": "The Collector",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 50
+    }
+  },
+  "6692": {
+    "name": "Eclipse",
+    "total_gold": 2900,
+    "tags": [
+      "Damage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 60
+    }
+  },
+  "6694": {
+    "name": "Serylda's Grudge",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "CooldownReduction",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 45
+    }
+  },
+  "6695": {
+    "name": "Serpent's Fang",
+    "total_gold": 2500,
+    "tags": [
+      "Damage",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "6696": {
+    "name": "Axiom Arc",
+    "total_gold": 2750,
+    "tags": [
+      "Damage",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "6697": {
+    "name": "Hubris",
+    "total_gold": 2800,
+    "tags": [
+      "Damage",
+      "Active",
+      "CooldownReduction",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "6698": {
+    "name": "Profane Hydra",
+    "total_gold": 2850,
+    "tags": [
+      "Damage",
+      "Active",
+      "CooldownReduction",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "6699": {
+    "name": "Voltaic Cyclosword",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "Active",
+      "CooldownReduction",
+      "ArmorPenetration",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatPhysicalDamageMod": 55
+    }
+  },
+  "8010": {
+    "name": "Bloodletter's Curse",
+    "total_gold": 2900,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "CooldownReduction",
+      "MagicPenetration"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatMagicDamageMod": 65
+    }
+  },
+  "8020": {
+    "name": "Abyssal Mask",
+    "total_gold": 2650,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "CooldownReduction",
+      "MagicResist",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 45,
+      "FlatHPPoolMod": 350
+    }
+  },
+  "322065": {
+    "name": "Shurelya's Battlesong",
+    "total_gold": 2600,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "Active",
+      "CooldownReduction",
+      "NonbootsMovement",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 65,
+      "PercentMovementSpeedMod": 0.06
+    }
+  },
+  "323003": {
+    "name": "Archangel's Staff",
+    "total_gold": 2900,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 600,
+      "FlatMagicDamageMod": 70
+    }
+  },
+  "323004": {
+    "name": "Manamune",
+    "total_gold": 2900,
+    "tags": [
+      "Damage",
+      "Mana",
+      "CooldownReduction",
+      "OnHit",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatPhysicalDamageMod": 35
+    }
+  },
+  "323050": {
+    "name": "Zeke's Convergence",
+    "total_gold": 2300,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "Armor",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 30,
+      "FlatHPPoolMod": 350,
+      "FlatArmorMod": 30
+    }
+  },
+  "323075": {
+    "name": "Thornmail",
+    "total_gold": 2650,
+    "tags": [
+      "Health",
+      "Armor"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 200,
+      "FlatArmorMod": 85
+    }
+  },
+  "323107": {
+    "name": "Redemption",
+    "total_gold": 2800,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatMagicDamageMod": 30
+    }
+  },
+  "323109": {
+    "name": "Knight's Vow",
+    "total_gold": 2900,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "Armor",
+      "Aura",
+      "Active",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 300,
+      "FlatArmorMod": 50
+    }
+  },
+  "323110": {
+    "name": "Frozen Heart",
+    "total_gold": 2700,
+    "tags": [
+      "Armor",
+      "Mana",
+      "Aura",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatArmorMod": 75
+    }
+  },
+  "323119": {
+    "name": "Winter's Approach",
+    "total_gold": 2400,
+    "tags": [
+      "Health",
+      "Mana",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatHPPoolMod": 550
+    }
+  },
+  "323190": {
+    "name": "Locket of the Iron Solari",
+    "total_gold": 2600,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "Armor",
+      "Aura",
+      "Active",
+      "MagicResist",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 30,
+      "FlatHPPoolMod": 250,
+      "FlatArmorMod": 30
+    }
+  },
+  "323222": {
+    "name": "Mikael's Blessing",
+    "total_gold": 2800,
+    "tags": [
+      "Health",
+      "ManaRegen",
+      "Active",
+      "CooldownReduction",
+      "Tenacity",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400
+    }
+  },
+  "323504": {
+    "name": "Ardent Censer",
+    "total_gold": 2600,
+    "tags": [
+      "AttackSpeed",
+      "SpellDamage",
+      "ManaRegen",
+      "NonbootsMovement"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 55,
+      "PercentMovementSpeedMod": 0.06
+    }
+  },
+  "324005": {
+    "name": "Imperial Mandate",
+    "total_gold": 2400,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 65
+    }
+  },
+  "326616": {
+    "name": "Staff of Flowing Water",
+    "total_gold": 2600,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 45
+    }
+  },
+  "326617": {
+    "name": "Moonstone Renewer",
+    "total_gold": 2900,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 400,
+      "FlatMagicDamageMod": 35
+    }
+  },
+  "326620": {
+    "name": "Echoes of Helia",
+    "total_gold": 2600,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatHPPoolMod": 250,
+      "FlatMagicDamageMod": 35
+    }
+  },
+  "326621": {
+    "name": "Dawncore",
+    "total_gold": 2900,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen"
+    ],
+    "stats": {
+      "FlatMagicDamageMod": 50
+    }
+  },
+  "326657": {
+    "name": "Rod of Ages",
+    "total_gold": 2600,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "SpellDamage",
+      "Mana",
+      "ManaRegen"
+    ],
+    "stats": {
+      "FlatMPPoolMod": 500,
+      "FlatHPPoolMod": 350,
+      "FlatMagicDamageMod": 45
+    }
+  },
+  "328020": {
+    "name": "Abyssal Mask",
+    "total_gold": 2850,
+    "tags": [
+      "Health",
+      "SpellBlock",
+      "CooldownReduction",
+      "MagicResist",
+      "AbilityHaste"
+    ],
+    "stats": {
+      "FlatSpellBlockMod": 50,
+      "FlatHPPoolMod": 350
+    }
+  },
+  "667666": {
+    "name": "The Collector",
+    "total_gold": 3000,
+    "tags": [
+      "Damage",
+      "CriticalStrike",
+      "ArmorPenetration"
+    ],
+    "stats": {
+      "FlatCritChanceMod": 0.25,
+      "FlatPhysicalDamageMod": 50
+    }
+  }
+}

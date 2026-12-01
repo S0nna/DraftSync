@@ -1,0 +1,105 @@
+{
+  "rows": {
+    "total_sampled": 382077,
+    "train": 305570,
+    "validation": 38253,
+    "test": 38254
+  },
+  "matches": {
+    "total": 108760,
+    "train": 87008,
+    "validation": 10876,
+    "test": 10876
+  },
+  "sampling_stride": 11,
+  "feature_count": 75,
+  "calibration_method": "isotonic",
+  "lightgbm_test_uncalibrated": {
+    "rows": 38254,
+    "log_loss": 0.5676516982708212,
+    "brier_score": 0.19658171215280704,
+    "accuracy": 0.6614733099806556,
+    "roc_auc": 0.7528179668413215
+  },
+  "lightgbm_test_calibrated": {
+    "rows": 38254,
+    "log_loss": 0.5699364136240544,
+    "brier_score": 0.19673801269146562,
+    "accuracy": 0.6617870026663878,
+    "roc_auc": 0.752071437460668
+  },
+  "logistic_baseline_test": {
+    "rows": 38254,
+    "log_loss": 0.5667235851287842,
+    "brier_score": 0.1963028758764267,
+    "accuracy": 0.6613164636377895,
+    "roc_auc": 0.7531660316855797
+  },
+  "test_minute_buckets": {
+    "5m": {
+      "rows": 4939,
+      "log_loss": 0.6141547794366389,
+      "brier_score": 0.21304595285506098,
+      "accuracy": 0.6568131200647904,
+      "roc_auc": 0.7211367906210312
+    },
+    "10m": {
+      "rows": 4882,
+      "log_loss": 0.5447706390396734,
+      "brier_score": 0.18382174788649402,
+      "accuracy": 0.7236788201556739,
+      "roc_auc": 0.7969392284757904
+    },
+    "15m": {
+      "rows": 4707,
+      "log_loss": 0.4585623472200065,
+      "brier_score": 0.15082808874386755,
+      "accuracy": 0.7769279796048438,
+      "roc_auc": 0.8635649435667382
+    },
+    "20m": {
+      "rows": 4083,
+      "log_loss": 0.435129729923154,
+      "brier_score": 0.1379091694775516,
+      "accuracy": 0.8038207200587804,
+      "roc_auc": 0.8853968966170871
+    },
+    "25m": {
+      "rows": 2918,
+      "log_loss": 0.3865501318242115,
+      "brier_score": 0.12440383533994553,
+      "accuracy": 0.8231665524331734,
+      "roc_auc": 0.906479473522218
+    },
+    "30m+": {
+      "rows": 1883,
+      "log_loss": 0.42747262773063494,
+      "brier_score": 0.1340079767429297,
+      "accuracy": 0.807222517259692,
+      "roc_auc": 0.8912575302903816
+    }
+  },
+  "test_game_phases": {
+    "early_5_14m": {
+      "rows": 9821,
+      "log_loss": 0.5796640581844257,
+      "brier_score": 0.19851865740077487,
+      "accuracy": 0.6900519295387435,
+      "roc_auc": 0.7613159461979224
+    },
+    "mid_15_24m": {
+      "rows": 8790,
+      "log_loss": 0.44767777652341395,
+      "brier_score": 0.14482718460685187,
+      "accuracy": 0.789419795221843,
+      "roc_auc": 0.873905023746186
+    },
+    "late_25m_plus": {
+      "rows": 4801,
+      "log_loss": 0.4026003421536835,
+      "brier_score": 0.12817067521951628,
+      "accuracy": 0.8169131430951885,
+      "roc_auc": 0.9007526359179069
+    }
+  }
+}

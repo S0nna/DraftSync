@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draftsync Data Explorer</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c1220; color: #e5eaf4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, main { max-width: 1440px; margin: auto; padding: 20px 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.12rem; margin: 0 0 16px; }
+  .muted { color: #9aa8be; } .small { font-size: .85rem; } .accent { color: #74d5d0; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 24px; max-width: 1440px; margin: auto; }
+  button, input, select, textarea { font: inherit; color: inherit; background: #182238; border: 1px solid #35445c; border-radius: 6px; padding: 9px 11px; }
+  button { cursor: pointer; } button:hover, button.active { border-color: #54cbc1; color: #8de5db; }
+  button:disabled { opacity: .4; cursor: default; }
+  .panel { background: #121b2c; border: 1px solid #26354d; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .tabs section[hidden], [hidden] { display: none !important; }
+  .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 15px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; color: #a7b5c9; }
+  input { width: 140px; } input.wide { width: 200px; }
+  .table-wrap { width: 100%; overflow: auto; max-height: 580px; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #29374d; white-space: nowrap; vertical-align: top; }
+  th { position: sticky; top: 0; background: #1b2940; }
+  tr.selectable { cursor: pointer; } tr.selectable:hover { background: #203047; }
+  .pagination { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+  #error { color: #ff9a9a; margin: 0 0 14px; white-space: pre-wrap; }
+  textarea { width: 100%; min-height: 140px; font-family: ui-monospace, monospace; resize: vertical; }
+  svg { width: 100%; height: auto; min-height: 200px; background: #0c1525; border-radius: 6px; }
+  #sql-result td { white-space: pre-wrap; max-width: 420px; overflow-wrap: anywhere; }
+  .legend { display: flex; gap: 18px; margin-top: 5px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Draftsync <span class="accent">Data Explorer</span></h1><div class="muted small">Win probability, match timelines and legendary items</div></div>
+  <div id="stats" class="muted">Loading dataset...</div>
+</header>
+<nav aria-label="Explorer sections">
+  <button class="active" data-tab="matches">Matches</button>
+  <button data-tab="items">Legendary items</button>
+  <button data-tab="runes" hidden>Rune breakdown</button>
+  <button data-tab="sql">SQL console</button>
+</nav>
+<main class="tabs">
+  <div id="error" role="alert"></div>
+  <div class="panel">
+    <h2>Global filters</h2>
+    <form id="global-form" class="controls">
+      <label>Champion<input name="champion" list="champion-options" placeholder="Any champion"></label>
+      <label>Enemy champion<input name="vs_champion" list="champion-options" placeholder="Any enemy"></label>
+      <label>Enemy position<select name="same_lane"><option value="">Anywhere on team</option><option value="true">Direct lane opponent</option></select></label>
+      <label>Role<select name="role"><option value="">Any role</option><option>TOP</option><option>JUNGLE</option><option>MIDDLE</option><option>BOTTOM</option><option>UTILITY</option></select></label>
+      <label data-rune-filter hidden>Keystone<input name="keystone" list="keystone-options" placeholder="Any keystone" disabled></label>
+      <label data-rune-filter hidden>Sub-rune (items)<input name="rune" list="subrune-options" placeholder="Any sub-rune" disabled></label>
+      <label>Item order (items)<select name="order"><option value="">Any order</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+      <label>Patch<input name="patch" list="patch-options" placeholder="Any patch"></label>
+      <button type="submit">Apply filters</button>
+    </form>
+    <datalist id="champion-options"></datalist><datalist id="keystone-options"></datalist><datalist id="subrune-options"></datalist><datalist id="patch-options"></datalist>
+    <div id="rune-coverage" class="muted small"></div>
+  </div>
+  <section id="matches">
+    <div class="panel">
+      <h2>Match browser</h2>
+      <form id="match-form" class="controls">
+        <label>Region<input name="region" placeholder="e.g. NA1"></label>
+        <label>Minimum duration<input name="min_duration" type="number" min="0" step="1" placeholder="minutes"></label>
+        <button type="submit">Search</button>
+      </form>
+      <div id="matches-table" class="table-wrap"></div>
+      <div class="pagination"><button id="prev" type="button">Previous</button><span id="page" class="muted"></span><button id="next" type="button">Next</button></div>
+    </div>
+    <div id="timeline-panel" class="panel" hidden>
+      <h2 id="timeline-title"></h2>
+      <div id="roster-table" class="table-wrap"></div>
+      <p class="muted small">Blue win probability. Dots mark frames with legendary completions; spikes represent the whole frame, not an item-only causal effect.</p>
+      <svg id="chart" viewBox="0 0 1000 260" role="img" aria-label="Blue win probability by minute"></svg>
+      <div class="legend small"><span class="accent">Line: blue win probability</span><span style="color:#f3be6c">Dots: item completion</span></div>
+      <div id="timeline-table" class="table-wrap"></div>
+    </div>
+  </section>
+  <section id="items" hidden>
+    <div class="panel">
+      <h2>Legendary item WPA</h2>
+      <p class="muted small">WPA and win rate are from the purchasing team's perspective. Minimum games counts distinct matches.</p>
+      <form id="item-form" class="controls">
+        <label>Minimum games<input name="min_games" type="number" min="1" value="20"></label>
+        <label>Sort<select name="sort"><option value="wpa_delta">Average WPA</option><option value="win_rate">Win rate</option><option value="purchases">Purchases</option><option value="avg_completion_minute">Completion minute</option></select></label>
+        <button type="submit">Apply filters</button>
+      </form>
+      <div id="items-table" class="table-wrap"></div>
+    </div>
+  </section>
+  <section id="runes" hidden>
+    <div class="panel">
+      <h2>Rune breakdown</h2>
+      <p class="muted small">Win rate and 15-minute team gold are from the player's perspective. Item order and sub-rune filters apply to the item leaderboard only.</p>
+      <form id="rune-form" class="controls"><label>Minimum games<input name="min_games" type="number" min="1" value="30"></label><button type="submit">Apply</button></form>
+      <p id="rune-counts" class="muted"></p>
+      <h2>Keystones</h2><div id="keystones-table" class="table-wrap"></div>
+      <h2>Secondary trees</h2><div id="secondary-table" class="table-wrap"></div>
+      <h2>Sub-runes</h2><div id="subrunes-table" class="table-wrap"></div>
+    </div>
+  </section>
+  <section id="sql" hidden>
+    <div class="panel">
+      <h2>Read-only SQL console</h2>
+      <p class="muted small">Tables: frames, matches_index, participants_index, item_wpa_events. Results are limited to 500 rows.</p>
+      <form id="sql-form">
+        <label for="query">DuckDB query</label>
+        <textarea id="query" spellcheck="false">SELECT * FROM matches_index LIMIT 10</textarea>
+        <div class="controls"><button type="submit">Run query</button><span id="sql-status" class="muted small"></span></div>
+      </form>
+      <div id="sql-result" class="table-wrap"></div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let offset = 0, matchTotal = 0, activeTab = "matches", legacyMode = false, runesAvailable = false;
+let matchRequest = 0, timelineRequest = 0, itemRequest = 0, runeRequest = 0, filterTimer;
+function showError(message) { $("error").textContent = message || ""; }
+async function request(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) {
+    let message = response.statusText;
+    try { const body = await response.json(); message = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail); } catch (_) {}
+    throw new Error(message);
+  }
+  return response.json();
+}
+async function run(action) {
+  showError("");
+  try { await action(); } catch (error) { showError(error.message); }
+}
+function params(form) {
+  const result = new URLSearchParams();
+  for (const [key, value] of new FormData(form)) if (String(value).trim()) result.set(key, String(value).trim());
+  return result;
+}
+function filters(allowed) {
+  const all = params($("global-form")), result = new URLSearchParams();
+  for (const key of allowed) if (all.has(key)) result.set(key, all.get(key));
+  if (!result.has("vs_champion")) result.delete("same_lane");
+  return result;
+}
+function merge(target, form) {
+  for (const [key, value] of params(form)) target.set(key, value);
+  return target;
+}
+function format(value) {
+  if (value === null || value === undefined) return "-";
+  if (typeof value === "number") return Number.isInteger(value) ? String(value) : value.toFixed(4);
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+function renderTable(target, columns, rows, clickHandler) {
+  target.replaceChildren();
+  const table = document.createElement("table"), head = document.createElement("thead"), hr = document.createElement("tr"), body = document.createElement("tbody");
+  for (const column of columns) { const cell = document.createElement("th"); cell.textContent = column; hr.append(cell); }
+  head.append(hr);
+  for (const [index, row] of rows.entries()) {
+    const tr = document.createElement("tr");
+    for (const value of row) { const td = document.createElement("td"); td.textContent = format(value); tr.append(td); }
+    if (clickHandler) { tr.className = "selectable"; tr.tabIndex = 0; tr.addEventListener("click", () => clickHandler(index)); tr.addEventListener("keydown", event => { if (event.key === "Enter") clickHandler(index); }); }
+    body.append(tr);
+  }
+  table.append(head, body); target.append(table);
+}
+async function loadMatches() {
+  const requestId = ++matchRequest;
+  const query = merge(filters(["champion", "vs_champion", "same_lane", "role", "keystone", "patch"]), $("match-form")); query.set("limit", "50"); query.set("offset", String(offset));
+  const result = await request("/api/matches?" + query);
+  if (requestId !== matchRequest) return;
+  matchTotal = result.total;
+  const draft = (row, team) => ["top","jungle","mid","bot","support"].map(role =>
+    `${row[team+"_"+role] || "?"}${runesAvailable && row[team+"_"+role+"_keystone"] ? ` [${row[team+"_"+role+"_keystone"]}]` : ""}`).join(" / ");
+  const columns = legacyMode ? ["match_id", "region", "patch", "duration", "winner", "gold_diff_15m", "max_wpa_swing"] :
+    ["match_id", "region", "patch", "duration", `blue draft${runesAvailable ? " [keystone]" : ""}`, `red draft${runesAvailable ? " [keystone]" : ""}`, "winner"];
+  const rows = result.matches.map(row => legacyMode ?
+    [row.match_id, row.region, row.game_version, row.duration_minutes, row.blue_win ? "Blue" : "Red", row.gold_diff_15m, row.max_wpa_swing] :
+    [row.match_id, row.region, row.game_version, row.duration_minutes, draft(row,"blue"), draft(row,"red"), row.blue_win ? "Blue" : "Red"]);
+  renderTable($("matches-table"), columns, rows, index => run(() => loadTimeline(result.matches[index].match_id)));
+  $("page").textContent = `${matchTotal ? offset + 1 : 0}–${Math.min(offset + result.matches.length, matchTotal)} of ${matchTotal}`;
+  $("prev").disabled = offset === 0; $("next").disabled = offset + 50 >= matchTotal;
+}
+function chart(timeline) {
+  const svg = $("chart"); svg.replaceChildren();
+  if (!timeline.length) return;
+  const ns = "http://www.w3.org/2000/svg", maxMinute = Math.max(1, timeline[timeline.length - 1].minute);
+  const x = t => 55 + 920 * t / maxMinute, y = p => 220 - 180 * p;
+  function element(name, attrs) { const node = document.createElementNS(ns, name); for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value); svg.append(node); return node; }
+  for (const p of [0, .5, 1]) {
+    element("line", {x1:55, x2:975, y1:y(p), y2:y(p), stroke:"#39485e"});
+    const label = element("text", {x:8, y:y(p)+4, fill:"#aab6c9", "font-size":"14"}); label.textContent = `${p * 100}%`;
+  }
+  element("polyline", {points:timeline.map(t => `${x(t.minute)},${y(t.blue_win_prob)}`).join(" "), fill:"none", stroke:"#74d5d0", "stroke-width":"3"});
+  for (const row of timeline) if (row.item_completions.length) {
+    const dot = element("circle", {cx:x(row.minute), cy:y(row.blue_win_prob), r:4, fill:"#f3be6c"});
+    const title = document.createElementNS(ns, "title"); title.textContent = `${row.minute.toFixed(1)}m: ${row.item_completions.map(e => e.item_name).join(", ")}`; dot.append(title);
+  }
+  const label = element("text", {x:850, y:250, fill:"#aab6c9", "font-size":"14"}); label.textContent = `${maxMinute.toFixed(1)} min`;
+}
+async function loadTimeline(id) {
+  const requestId = ++timelineRequest;
+  const result = await request("/api/matches/" + encodeURIComponent(id));
+  if (requestId !== timelineRequest) return;
+  $("timeline-title").textContent = `${id} — ${result.match.blue_win ? "Blue" : "Red"} win`;
+  const rosterColumns = ["team", "role", "champion"];
+  if (runesAvailable) rosterColumns.push("keystone", "primary tree", "primary runes", "secondary tree", "secondary runes", "stat shards");
+  renderTable($("roster-table"), rosterColumns,
+    (result.match.roster || []).map(p => {
+      const row = [p.team_id === 100 ? "Blue" : "Red", p.role, p.champion];
+      if (runesAvailable) row.push(p.keystone, p.primary_tree, p.primary_runes, p.secondary_tree, p.secondary_runes, p.stat_shard_names);
+      return row;
+    }));
+  chart(result.timeline);
+  renderTable($("timeline-table"), ["minute", "gold diff", "blue win probability", "WPA delta", "legendary completions"], result.timeline.map(row => [
+    row.minute, row.gold_diff, row.blue_win_prob, row.wpa_delta,
+    row.item_completions.map(e => `${e.team_id === 100 ? "Blue" : "Red"} ${e.champion || "?"} ${e.role}: ${e.item_name}${e.item_slot_order ? ` (#${e.item_slot_order})` : ""}`).join(", ")
+  ]));
+  $("timeline-panel").hidden = false; $("timeline-panel").scrollIntoView({behavior:"smooth"});
+}
+async function loadItems() {
+  const requestId = ++itemRequest;
+  const result = await request("/api/items?" + merge(filters(["champion","vs_champion","same_lane","role","keystone","rune","order","patch"]), $("item-form")));
+  if (requestId !== itemRequest) return;
+  const columns = ["item_id", "item_name", "avg_wpa_delta", "purchases", "games", "avg_completion_minute", "win_rate"];
+  renderTable($("items-table"), columns, result.items.map(row => columns.map(column => row[column])));
+}
+async function loadRunes() {
+  const requestId = ++runeRequest;
+  const result = await request("/api/runes?" + merge(filters(["champion","vs_champion","same_lane","role","patch","keystone"]), $("rune-form")));
+  if (requestId !== runeRequest) return;
+  $("rune-counts").textContent = `${result.sample_players.toLocaleString()} matching players; ${result.players_with_keystone.toLocaleString()} with known keystones.`;
+  const columns = ["name","samples","games","win_rate","avg_gold_diff_15m"];
+  for (const [id, key] of [["keystones-table","keystones"],["secondary-table","secondary_trees"],["subrunes-table","sub_runes"]])
+    renderTable($(id), columns, result[key].map(row => columns.map(column => row[column])));
+}
+async function refreshActive() {
+  if (activeTab === "matches") await loadMatches();
+  else if (activeTab === "items") await loadItems();
+  else if (activeTab === "runes") await loadRunes();
+}
+for (const button of document.querySelectorAll("nav button")) button.addEventListener("click", () => {
+  for (const other of document.querySelectorAll("nav button")) other.classList.toggle("active", other === button);
+  for (const section of document.querySelectorAll(".tabs section")) section.hidden = section.id !== button.dataset.tab;
+  activeTab = button.dataset.tab;
+  showError("");
+  run(refreshActive);
+});
+$("global-form").addEventListener("submit", event => { event.preventDefault(); clearTimeout(filterTimer); offset = 0; timelineRequest++; $("timeline-panel").hidden = true; run(refreshActive); });
+$("global-form").addEventListener("change", () => { clearTimeout(filterTimer); offset = 0; matchRequest++; itemRequest++; runeRequest++; timelineRequest++; $("timeline-panel").hidden = true; filterTimer = setTimeout(() => run(refreshActive), 250); });
+$("match-form").addEventListener("submit", event => { event.preventDefault(); offset = 0; timelineRequest++; $("timeline-panel").hidden = true; run(loadMatches); });
+$("item-form").addEventListener("submit", event => { event.preventDefault(); run(loadItems); });
+$("item-form").addEventListener("change", () => run(loadItems));
+$("rune-form").addEventListener("submit", event => { event.preventDefault(); run(loadRunes); });
+$("prev").addEventListener("click", () => { offset = Math.max(0, offset - 50); run(loadMatches); });
+$("next").addEventListener("click", () => { if (offset + 50 < matchTotal) { offset += 50; run(loadMatches); } });
+$("sql-form").addEventListener("submit", event => { event.preventDefault(); run(async () => {
+  const result = await request("/api/sql", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query:$("query").value})});
+  renderTable($("sql-result"), result.columns, result.rows);
+  $("sql-status").textContent = `${result.rows.length} rows${result.truncated ? " (truncated)" : ""}`;
+}); });
+run(async () => {
+  const result = await request("/api/overview");
+  $("stats").textContent = `${result.total_matches.toLocaleString()} matches · ${result.total_frames.toLocaleString()} frames`;
+  if (!result.rune_coverage) {
+    legacyMode = true;
+    for (const control of $("global-form").elements) control.disabled = true;
+    document.querySelector('nav [data-tab="runes"]').disabled = true;
+    document.querySelector('#item-form option[value="avg_completion_minute"]').disabled = true;
+    $("rune-coverage").textContent = "Index upgrade in progress. Champion and rune filters will be available after the explorer restarts.";
+    await loadMatches();
+    return;
+  }
+  runesAvailable = result.runes_available ?? (result.rune_coverage.with_keystone > 0);
+  document.querySelector('nav [data-tab="runes"]').hidden = !runesAvailable;
+  for (const label of document.querySelectorAll("[data-rune-filter]")) {
+    label.hidden = !runesAvailable;
+    label.querySelector("input").disabled = !runesAvailable;
+  }
+  $("rune-coverage").textContent = `Rune metadata: ${result.rune_coverage.with_keystone.toLocaleString()} / ${result.rune_coverage.players.toLocaleString()} players. Rune-filtered results exclude unknowns.`;
+  for (const [id, values] of [["champion-options", result.champions], ["keystone-options", result.keystone_catalog], ["subrune-options", result.sub_rune_catalog], ["patch-options", result.patches.map(p => p.patch)]]) {
+    for (const value of values) { const option = document.createElement("option"); option.value = value; $(id).append(option); }
+  }
+  await loadMatches();
+});
+</script>
+</body>
+</html>

@@ -11,3 +11,9 @@ src-tauri/gen/
 *.sqlite-wal
 *.sqlite-shm
 collector-data/
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+server-project/data/

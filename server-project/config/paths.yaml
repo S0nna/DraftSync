@@ -1,0 +1,5 @@
+project_root: ~/draftsync
+raw_snapshots_dir: ~/draftsync-pilot/collector-data/snapshots
+interim_dir: ~/draftsync/data/interim
+processed_dir: ~/draftsync/data/processed/frames.parquet
+models_dir: ~/draftsync/models/live_win_prob

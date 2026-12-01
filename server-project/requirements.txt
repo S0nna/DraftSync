@@ -1,0 +1,14 @@
+polars
+pyarrow
+lightgbm
+scikit-learn
+tqdm
+orjson
+matplotlib
+pyyaml
+requests
+python-dotenv
+duckdb
+fastapi
+uvicorn[standard]
+rich
