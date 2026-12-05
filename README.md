@@ -10,6 +10,8 @@ DraftSync is a local-first desktop companion for League of Legends Champion Sele
 
 Copy `.env.example` to `.env` and add your personal key. In the desktop app the key is read by the Rust process and is never sent to the webview. The separate Node collector also reads the key from its environment. `.env` is ignored by git. Riot development keys expire; create a replacement if the API reports `401` or `403`.
 
+The separate LAN explorer supports local username/password accounts and per-role champion pools without OAuth configuration; see [server setup](server-project/README.md#local-accounts-and-champion-pools). Plain LAN HTTP exposes passwords and session cookies to network observers, so use a unique password and a trusted network; HTTPS or an SSH tunnel is safer.
+
 ## Development
 
 ```powershell
@@ -137,4 +139,4 @@ Run offline checks with `npm run test:collector` and `npm test` after installing
 
 `website/index.html` and `website/style.css` provide a static pilot site with no build step or runtime dependencies. Its interactive concept uses fictional numbers and clearly marks in-game functionality and WPA as planned or unavailable. The privacy notice and terms are drafts that require review, especially if deployment, logging, data handling, or product features change. There is no public download or item analytics in the app yet.
 
-The Mint website serves DraftSync separately at `https://dndtracker.giize.com/draftsync/` while continuing to proxy the existing root application. The Riot-provided domain-verification text is installed at both `/riot.txt` and `/draftsync/riot.txt`; update both if Riot supplies a new value. Verification still requires Riot to check and accept it. Acceptance of a hosted subdomain is not guaranteed. Only the static site files and verification text are public; the collector, API key, reports, and match data remain private.
+The Mint website serves DraftSync separately at `https://dndtracker.giize.com/draftsync/` while continuing to proxy the existing root application. The Riot-provided domain-verification text is installed at both `/riot.txt` and `/draftsync/riot.txt`; update both if Riot supplies a new value. Verification still requires Riot to check and accept it. Acceptance of a hosted subdomain is not guaranteed. The restricted public explorer and match API replace the old static site; the collector, API key, SQL console and live-client endpoints remain private. See `server-project/README.md`.
