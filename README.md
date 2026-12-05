@@ -2,6 +2,31 @@
 
 DraftSync is a local-first desktop companion for League of Legends Champion Select. It includes a role-based champion pool, a draft planner, patch-aware matchup and synergy analytics, and read-only League Client integration.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Client[Player PC]
+    Riot[Riot APIs + Data Dragon] --> App[Tauri desktop app]
+    League[League Client, read-only] --> App
+    App --> Local[Local database + cached assets]
+    League --> Poller[Optional live-client poller]
+  end
+
+  subgraph Analytics[DraftSync analytics service]
+    Riot --> Collector[Private Node collector]
+    Collector --> Snapshots[Private sanitized snapshots]
+    Snapshots --> ETL[Python ETL + feature builders]
+    ETL --> Store[Parquet indexes + model artifacts]
+    Store --> API[FastAPI + DuckDB + inference]
+    Poller -->|private trusted connection| API
+    API --> Gateway[Restricted public gateway]
+    Gateway --> Site[Public explorer and charts<br/>dndtracker.giize.com/draftsync]
+  end
+```
+
+The desktop app keeps its database and cached assets on the player's PC. The analytics service processes private snapshots into Parquet indexes and model artifacts. The public website exposes allowlisted explorer and chart routes; SQL, raw prediction, and live-client endpoints stay private.
+
 ## Requirements
 
 - Node.js 20.19+ and npm
