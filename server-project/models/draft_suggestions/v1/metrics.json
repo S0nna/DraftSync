@@ -1,0 +1,40 @@
+{
+  "model_version": "v1",
+  "dataset": "draftsync-7b0c5fa9-matches_index.parquet",
+  "valid_matches": 108760,
+  "train_matches": 76132,
+  "validation_matches": 16314,
+  "test_matches": 16314,
+  "train_rows": 761279,
+  "validation_rows": 163131,
+  "test_rows": 163133,
+  "patches": [
+    "16.22",
+    "16.23"
+  ],
+  "evaluation": {
+    "rows": 163133,
+    "log_loss": 0.693100790252487,
+    "roc_auc": 0.5127774881355913,
+    "top_1_accuracy": 0.5133516422887829,
+    "top_1_comparisons": 81563
+  },
+  "raw_test_evaluation": {
+    "rows": 163133,
+    "log_loss": 0.6947633644355431,
+    "roc_auc": 0.5113073907444665,
+    "top_1_accuracy": 0.5118803869401567,
+    "top_1_comparisons": 81563
+  },
+  "calibration": {
+    "method": "isotonic",
+    "validation_rows": 163131,
+    "validation_log_loss": 0.6926360831273884
+  },
+  "split": {
+    "method": "deterministic SHA-256 grouped train/validation/test split by match_id",
+    "test_fraction": 0.15,
+    "validation_fraction": 0.15,
+    "random_state": 42
+  }
+}

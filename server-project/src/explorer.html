@@ -20,6 +20,8 @@
   .tabs section[hidden], [hidden] { display: none !important; }
   .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 15px; }
   label { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; color: #a7b5c9; }
+  label.check { flex-direction: row; align-items: center; }
+  label.check input { width: auto; }
   input { width: 140px; } input.wide { width: 200px; }
   .table-wrap { width: 100%; overflow: auto; max-height: 580px; }
   table { width: 100%; border-collapse: collapse; font-size: .86rem; }
@@ -32,22 +34,89 @@
   svg { width: 100%; height: auto; min-height: 200px; background: #0c1525; border-radius: 6px; }
   #sql-result td { white-space: pre-wrap; max-width: 420px; overflow-wrap: anywhere; }
   .legend { display: flex; gap: 18px; margin-top: 5px; }
+  .rune-choices, .rune-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+  .rune-choice { display: inline-flex; gap: 4px; align-items: center; }
+  .rune-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .rune-group { background: #182238; border: 1px solid #35445c; border-radius: 8px; padding: 12px; }
+  .rune-group h3 { margin: 0 0 10px; font-size: .95rem; }
+  .rune-entry { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: .85rem; }
+  .rune-entry img, .enemy-icon { width: 30px; height: 30px; object-fit: contain; border-radius: 50%; }
+  .rune-entry .muted { margin-left: auto; text-align: right; }
+  .strong-delta { color: #74d5a0; font-weight: bold; }
+  dialog { color: inherit; background: #121b2c; border: 1px solid #526680; border-radius: 10px; width: min(760px, 95vw); max-height: 85vh; }
+  dialog::backdrop { background: #000a; }
+  .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .dialog-heading h2 { margin: 0; }
+  .matrix-section { margin: 22px 0; }
+  .matrix-section h3 { margin: 0 0 8px; font-size: .95rem; }
+  .matrix-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tree-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tree-button { display: inline-flex; gap: 7px; align-items: center; border-color: var(--tree-color, #8293aa); color: var(--tree-color, #c0cbd9); }
+  .tree-button:hover { border-color: var(--tree-color, #8293aa); color: var(--tree-color, #c0cbd9); }
+  .tree-button[aria-pressed="true"] { background: color-mix(in srgb, var(--tree-color, #8293aa) 23%, #121b2c); box-shadow: inset 0 0 0 1px var(--tree-color, #8293aa); }
+  .tree-button img { width: 25px; height: 25px; object-fit: contain; }
+  .tree-8000 { --tree-color: #dfc57d; }
+  .tree-8300 { --tree-color: #75cfe0; }
+  .tree-8200 { --tree-color: #b7a4ef; }
+  .tree-8400 { --tree-color: #a1cc85; }
+  .tree-8100 { --tree-color: #ec9090; }
+  .matrix-tile { width: 185px; min-height: 100px; text-align: left; display: flex; flex-direction: column; gap: 5px; }
+  .matrix-tile[aria-pressed="true"] { border-color: #54cbc1; background: #204541; }
+  .matrix-tile.low-sample { background: #0c1525; }
+  .matrix-tile.low-sample[aria-pressed="true"] { background: #102d2b; }
+  .matrix-tile-head { display: flex; gap: 7px; align-items: center; font-weight: 600; }
+  .matrix-tile-head img { width: 28px; height: 28px; object-fit: contain; }
+  .matrix-tile-stats { color: #b7c8d8; font-size: .78rem; }
+  .matrix-item { display: flex; align-items: flex-start; gap: 4px; }
+  .matrix-info { padding: 5px 8px; }
+  .rune-rows { margin: 22px 0; overflow-x: auto; }
+  .rune-rows h3 { margin: 0 0 10px; font-size: .95rem; }
+  .rune-row { min-width: 465px; max-width: 700px; margin: 12px 0; }
+  .rune-row h4 { margin: 0 0 6px; color: #a7b5c9; font-size: .82rem; }
+  .rune-row .matrix-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rune-row .matrix-item, .rune-row .matrix-tile { width: 100%; min-width: 0; }
+  .rune-row .matrix-tile { overflow-wrap: anywhere; }
+  .draft-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0 20px; }
+  .draft-slot { min-width: 0; color: #a7b5c9; font-size: .82rem; }
+  .draft-slot-controls { display: flex; gap: 4px; margin-top: 5px; }
+  .draft-slot-pick { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; text-align: left; padding: 5px; }
+  .draft-slot-pick span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  .draft-slot-clear { padding: 5px 8px; }
+  .champion-portrait { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; overflow: hidden; border-radius: 6px; background: #29374d; color: #c3d1e4; font-weight: 700; font-size: .75rem; }
+  .champion-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .champion-portrait.large { width: 64px; height: 64px; font-size: 1rem; }
+  .champion-picker-search { width: 100%; margin: 12px 0; }
+  .champion-picker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; max-height: 55vh; overflow-y: auto; }
+  .champion-picker-list button { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left; padding: 5px; }
+  .champion-picker-list button span:last-child { overflow-wrap: anywhere; }
+  .draft-result { border-top: 1px solid #35445c; padding: 14px 0; }
+  .draft-result-heading { display: flex; align-items: center; gap: 12px; }
+  .draft-result-heading h3 { margin: 0; overflow-wrap: anywhere; }
+  .draft-result h3 { margin: 0 0 8px; }
+  .draft-result p { margin: 6px 0; }
+  .draft-result ul { margin: 6px 0; padding-left: 22px; }
+  .pool-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; max-height: 45vh; overflow: auto; margin: 12px 0; }
+  .pool-list label { flex-direction: row; align-items: center; }
+  .pool-list input { width: auto; }
 </style>
 </head>
 <body>
 <header>
   <div><h1>Draftsync <span class="accent">Data Explorer</span></h1><div class="muted small">Win probability, match timelines and legendary items</div></div>
+  <div><a class="accent" href="/chart">Match lookup chart &rarr;</a></div>
   <div id="stats" class="muted">Loading dataset...</div>
 </header>
 <nav aria-label="Explorer sections">
   <button class="active" data-tab="matches">Matches</button>
   <button data-tab="items">Legendary items</button>
   <button data-tab="runes" hidden>Rune breakdown</button>
+  <button data-tab="rune-analytics">Rune setups</button>
+  <button data-tab="draft-suggester">Draft suggester</button>
   <button data-tab="sql">SQL console</button>
 </nav>
 <main class="tabs">
   <div id="error" role="alert"></div>
-  <div class="panel">
+  <div id="global-filters" class="panel">
     <h2>Global filters</h2>
     <form id="global-form" class="controls">
       <label>Champion<input name="champion" list="champion-options" placeholder="Any champion"></label>
@@ -89,6 +158,7 @@
       <p class="muted small">WPA and win rate are from the purchasing team's perspective. Minimum games counts distinct matches.</p>
       <form id="item-form" class="controls">
         <label>Minimum games<input name="min_games" type="number" min="1" value="20"></label>
+        <label class="check">Hide low pick rate (&lt;1%)<input name="min_pick_rate" type="checkbox" value="0.01" checked></label>
         <label>Sort<select name="sort"><option value="wpa_delta">Average WPA</option><option value="win_rate">Win rate</option><option value="purchases">Purchases</option><option value="avg_completion_minute">Completion minute</option></select></label>
         <button type="submit">Apply filters</button>
       </form>
@@ -106,6 +176,95 @@
       <h2>Sub-runes</h2><div id="subrunes-table" class="table-wrap"></div>
     </div>
   </section>
+  <section id="rune-analytics" hidden>
+    <div class="panel">
+      <h2>Rune explorer</h2>
+      <p class="muted small">Choose a champion, role and patch above. WPA is the average change in the selected player's team win probability from the first frame to 15 minutes, in percentage points. It is observational, not the rune's causal effect; some matches were used to train the model. Matches without both frames have no WPA. Pick rates are conditioned on the other selections; keystones use the whole cohort. Other global filters do not apply.</p>
+      <div id="rune-analytics-content" aria-live="polite"></div>
+    </div>
+    <dialog id="rune-dialog" aria-labelledby="rune-dialog-title">
+      <div class="dialog-heading"><h2 id="rune-dialog-title"></h2><button id="rune-dialog-close" type="button" aria-label="Close matchup breakdown">Close</button></div>
+      <p id="rune-dialog-summary"></p>
+      <div class="rune-tabs" role="tablist" aria-label="Matchup breakdown">
+        <button type="button" role="tab" data-breakdown="top_5_champs">Top 5 Champs</button>
+        <button type="button" role="tab" data-breakdown="archetypes">Archetypes</button>
+        <button type="button" role="tab" data-breakdown="classes">Classes</button>
+      </div>
+      <p class="muted small">Matchups compare all games for each keystone, regardless of other selections. WPA means team probability change to 15 minutes, shrunk toward zero using 12 prior games. At least 25 scored games per keystone and bucket; small samples are marked. Gold and CS differences are against the opposing role at 15 minutes; kills/deaths are cumulative lane-phase proxies, not measured trades. Class tags can overlap; archetypes are curated and omit unmapped champions.</p>
+      <div id="rune-dialog-results" class="table-wrap" role="tabpanel"></div>
+    </dialog>
+  </section>
+  <section id="draft-suggester" hidden>
+    <div class="panel">
+      <h2>Draft suggester</h2>
+      <div class="controls">
+        <span id="auth-status" class="muted small">Checking account...</span>
+        <button id="auth-login" type="button" hidden>Sign in / Register</button>
+        <button id="auth-logout" type="button" hidden>Sign out</button>
+        <button id="pool-open" type="button" disabled hidden>Manage champion pool</button>
+      </div>
+      <dialog id="auth-dialog">
+        <div class="dialog-heading"><h2>Account</h2><button id="auth-close" type="button">Close</button></div>
+        <p id="auth-transport-warning" class="small" hidden>HTTP does not protect your password or session on the network. Do not reuse a password from another account.</p>
+        <form id="auth-form">
+          <div class="controls">
+            <label>Username<input class="wide" name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]+" required></label>
+            <label>Password<input class="wide" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+          </div>
+          <p class="muted small">Username: 3-32 letters, numbers, underscores or hyphens. Password: 8-128 characters. There is no password recovery.</p>
+          <div class="controls">
+            <button type="submit" name="action" value="login">Sign in</button>
+            <button type="submit" name="action" value="register">Create account</button>
+          </div>
+          <p id="auth-form-status" role="status" class="small"></p>
+        </form>
+      </dialog>
+      <dialog id="pool-dialog">
+        <div class="dialog-heading"><h2>Champion pool</h2><button id="pool-close" type="button">Close</button></div>
+        <p class="muted small">Select champions for each role. Picked or banned champions cannot be added during this draft.</p>
+        <label>Role<select id="pool-role"><option>TOP</option><option>JUNGLE</option><option>MIDDLE</option><option>BOTTOM</option><option>UTILITY</option></select></label>
+        <div id="pool-choices" class="pool-list"></div>
+        <div class="controls"><button id="pool-save" type="button">Save role pool</button><span id="pool-status" role="status" class="small"></span></div>
+      </dialog>
+      <dialog id="champion-picker" aria-labelledby="champion-picker-title">
+        <div class="dialog-heading"><h2 id="champion-picker-title">Choose a champion</h2><button id="champion-picker-close" type="button">Close</button></div>
+        <label for="champion-picker-search">Search champions</label>
+        <input id="champion-picker-search" class="champion-picker-search" type="search" autocomplete="off" placeholder="Champion name">
+        <div id="champion-picker-list" class="champion-picker-list"></div>
+        <p id="champion-picker-empty" class="muted small" hidden>No champions match your search.</p>
+      </dialog>
+      <p class="muted small">Decision support, not certainty: v1 has modest, near-neutral held-out signal (ROC AUC 0.513; log loss 0.6931). Compare model probabilities with matchup and archetype evidence. These are team-win estimates, not causal or lane-only predictions.</p>
+      <p class="muted small">Choose up to four allies and five enemies by role; your allied role is reserved. Empty slots are fine. The ranking uses the enemy in your role as the direct matchup and the enemy jungler as secondary context. The unchanged v1 model itself receives champion lists, not roles.</p>
+      <p class="muted small">The draft/matchup score is an unvalidated heuristic, not a win probability. It combines model signal, baseline role performance and smoothed matchup deltas, emphasizing the direct lane and then the enemy jungler. Jungle comparisons use the full indexed dataset and may include model evaluation matches; they are observational, not causal.</p>
+      <p class="muted small">Candidates need at least 200 training games and a 0.5% pick rate in this patch and role. Pick rate is the share of training player-role observations, not the share of distinct matches. Picks below 1,000 games or 1.0% are marked low-sample; individual matchups can be sparse even for popular picks.</p>
+      <form id="draft-form">
+        <div class="controls">
+          <label>Target role<select id="draft-role"><option>TOP</option><option>JUNGLE</option><option>MIDDLE</option><option>BOTTOM</option><option>UTILITY</option></select></label>
+          <label>Model patch<select id="draft-patch" disabled><option>Loading...</option></select></label>
+        </div>
+        <h3>Allied champions</h3><div id="draft-allies" class="draft-slots"></div>
+        <h3>Enemy champions</h3><div id="draft-enemies" class="draft-slots"></div>
+        <h3>Bans</h3><div id="draft-bans" class="draft-slots"></div>
+        <div class="controls"><button id="draft-submit" type="submit" disabled>Get suggestions</button><button id="draft-clear" type="button">Clear draft</button><button id="draft-retry" type="button" hidden>Retry loading choices</button></div>
+      </form>
+      <p id="draft-status" role="status" aria-live="polite">Loading model choices...</p>
+      <p id="draft-icon-status" class="muted small" role="status"></p>
+      <section><h2>From Your Pool</h2><div id="pool-results" class="small">Sign in to use a personal champion pool.</div></section>
+      <section><h2>Overall Recommendations</h2><div id="draft-results"></div></section>
+    </div>
+    <div class="panel">
+      <h2>Context-based item suggestions</h2>
+      <p class="muted small">Choose a suggested champion above. Your role, patch and direct lane opponent are taken from the draft; other allies and enemies do not affect item scores. Optional game state is a hypothetical purchaser-team gold difference at item completion. Early items emphasize the lane matchup; later items emphasize overall and similar-state results. These are historical associations, not causal effects or forecasts.</p>
+      <form id="draft-item-form" class="controls">
+        <label>Candidate<select id="draft-item-champion" disabled><option value="">Select a candidate</option></select></label>
+        <label>Completed item order<select id="draft-item-order"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+        <label>Completion minute (optional)<input id="draft-item-minute" type="number" min="0" step="any"></label>
+        <label>Team gold difference (optional)<input id="draft-item-gold" type="number" step="any"></label>
+        <button id="draft-item-submit" type="submit" disabled>Compare historical games</button>
+      </form>
+      <div id="draft-item-results" role="status" aria-live="polite" class="small">Submit a draft and select an eligible candidate.</div>
+    </div>
+  </section>
   <section id="sql" hidden>
     <div class="panel">
       <h2>Read-only SQL console</h2>
@@ -119,11 +278,16 @@
     </div>
   </section>
 </main>
+<script src="/champion-icons.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 let offset = 0, matchTotal = 0, activeTab = "matches", legacyMode = false, runesAvailable = false;
 let matchRequest = 0, timelineRequest = 0, itemRequest = 0, runeRequest = 0, filterTimer;
+let setupRequest = 0, selectedBreakdown = null, activeBreakdown = "top_5_champs";
+let draftRequest = 0, draftItemRequest = 0, draftOptionsLoaded = false, previousDraftRole = $("draft-role").value;
+let draftChampions = [], signedIn = false, poolRequest = 0;
+let draftIconCatalog = null, draftIconRequest = 0, pickerSlot = null;
 function showError(message) { $("error").textContent = message || ""; }
 async function request(url, options) {
   const response = await fetch(url, options);
@@ -230,8 +394,9 @@ async function loadItems() {
   const requestId = ++itemRequest;
   const result = await request("/api/items?" + merge(filters(["champion","vs_champion","same_lane","role","keystone","rune","order","patch"]), $("item-form")));
   if (requestId !== itemRequest) return;
-  const columns = ["item_id", "item_name", "avg_wpa_delta", "purchases", "games", "avg_completion_minute", "win_rate"];
-  renderTable($("items-table"), columns, result.items.map(row => columns.map(column => row[column])));
+  const columns = ["item_id", "item_name", "avg_wpa_delta", "purchases", "games", "pick_rate", "avg_completion_minute", "win_rate"];
+  renderTable($("items-table"), columns, result.items.map(row => columns.map(column =>
+    column === "pick_rate" ? `${(row.pick_rate * 100).toFixed(2)}%` : row[column])));
 }
 async function loadRunes() {
   const requestId = ++runeRequest;
@@ -242,20 +407,600 @@ async function loadRunes() {
   for (const [id, key] of [["keystones-table","keystones"],["secondary-table","secondary_trees"],["subrunes-table","sub_runes"]])
     renderTable($(id), columns, result[key].map(row => columns.map(column => row[column])));
 }
+const percent = value => `${(value * 100).toFixed(1)}%`;
+const wpa = value => value === null ? "Unavailable" : `${value >= 0 ? "+" : ""}${(value * 100).toFixed(2)} pp`;
+const volume = n => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
+let matrixSelection = {}, matrixFilterKey = "", matrixFocus = "", matrixTree = null;
+function showBreakdown() {
+  const target = $("rune-dialog-results"); target.replaceChildren();
+  for (const button of document.querySelectorAll("[data-breakdown]")) {
+    const active = button.dataset.breakdown === activeBreakdown;
+    button.classList.toggle("active", active); button.setAttribute("aria-selected", String(active)); button.tabIndex = active ? 0 : -1;
+  }
+  const rows = selectedBreakdown.matchups[activeBreakdown];
+  if (!rows.length) { target.textContent = "Not enough comparable games in this category."; return; }
+  const table = document.createElement("table"), head = document.createElement("thead"), body = document.createElement("tbody"), hr = document.createElement("tr");
+  for (const text of ["Enemy / context", "Alternative WPA", "Primary WPA", "WPA delta", "15m lane proxies", "Scored games (alternative / primary)"]) {
+    const th = document.createElement("th"); th.textContent = text; hr.append(th);
+  }
+  head.append(hr);
+  for (const row of rows) {
+    const tr = document.createElement("tr"), name = document.createElement("td");
+    if (row.icon) { const image = document.createElement("img"); image.className = "enemy-icon"; image.src = row.icon; image.alt = ""; name.append(image, " "); }
+    name.append(document.createTextNode(row.name));
+    if (row.archetype && activeBreakdown === "top_5_champs") name.append(document.createTextNode(` (${row.archetype})`));
+    if (row.explanation) { const why = document.createElement("div"); why.className = "muted small"; why.textContent = row.explanation; why.style.whiteSpace = "normal"; why.style.maxWidth = "280px"; name.append(why); }
+    tr.append(name);
+    const gold = row.gold_diff === null ? "gold unavailable" : `gold ${Math.round(row.gold_diff)} (n=${row.gold_n})`;
+    const cs = row.cs_diff === null ? "CS unavailable" : `CS ${row.cs_diff.toFixed(1)} (n=${row.cs_n})`;
+    const kd = row.kills === null || row.deaths === null ? "K/D unavailable" : `K/D ${row.kills.toFixed(1)} / ${row.deaths.toFixed(1)} (n=${row.kills_n}/${row.deaths_n})`;
+    for (const value of [wpa(row.alternative_wpa), wpa(row.primary_wpa), wpa(row.delta), `${gold}; ${cs}; ${kd}`, `${row.alternative_n} / ${row.primary_n}${row.low_sample ? " · low sample" : ""}`]) {
+      const td = document.createElement("td"); td.textContent = value;
+      if (value === wpa(row.delta) && row.delta >= .01) td.className = "strong-delta";
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  table.append(head, body); target.append(table);
+}
+function renderMatrix(result) {
+  const content = $("rune-analytics-content"); content.replaceChildren();
+  if (!result.primary_id) { content.textContent = "No backfilled rune data for this champion, role and patch."; return; }
+  matrixSelection = result.selection;
+  const summary = document.createElement("p");
+  summary.className = "muted small";
+  summary.textContent = `Selected combination: ${result.selected.n.toLocaleString()} games; observational WPA ${wpa(result.selected.wpa)} across ${result.selected.wpa_n.toLocaleString()} scored games. Click an option again to clear it. Low-sample options are exploratory.`;
+  content.append(summary);
+  const reset = document.createElement("button"); reset.type = "button"; reset.textContent = "Clear selections";
+  reset.addEventListener("click", () => { matrixSelection = {}; matrixTree = null; run(loadRuneAnalytics); }); content.append(reset);
+  const titles = {"secondary_path":"Secondary path",
+                  "shard_0":"Offense shard", "shard_1":"Flex shard", "shard_2":"Defense shard"};
+  const selected = (key, id) => {
+    if (key === "keystone") return matrixSelection.keystone === id;
+    if (key === "secondary_path") return matrixSelection.secondary_path === id;
+    if (key === "secondary") return matrixSelection.secondary.includes(id);
+    const [type, index] = key.split("_");
+    return matrixSelection[type === "shard" ? "shards" : "primary"][Number(index)] === id;
+  };
+  function choose(key, option, options) {
+    matrixFocus = `${key}-${option.id}`;
+    if (key === "keystone") matrixSelection = {keystone: option.id};
+    else if (key === "secondary_path") {
+      matrixSelection.secondary_path = selected(key, option.id) ? null : option.id;
+      matrixSelection.secondary = [];
+    } else if (key === "secondary") {
+      const current = matrixSelection.secondary;
+      if (current.includes(option.id)) matrixSelection.secondary = current.filter(id => id !== option.id);
+      else {
+        const remaining = current.filter(id => {
+          const other = options.find(item => item.id === id);
+          return !other || option.slot === null || other.slot !== option.slot;
+        });
+        matrixSelection.secondary = [...remaining.slice(-1), option.id];
+      }
+    } else {
+      const [type, index] = key.split("_"), values = type === "shard" ? matrixSelection.shards : matrixSelection.primary;
+      values[Number(index)] = values[Number(index)] === option.id ? null : option.id;
+    }
+    run(loadRuneAnalytics);
+  }
+  function section(title, key, options, parent = content, runeRow = false, allOptions = options) {
+    const section = document.createElement(runeRow ? "div" : "section");
+    section.className = runeRow ? "rune-row" : "matrix-section";
+    const heading = document.createElement(runeRow ? "h4" : "h3"); heading.textContent = title; section.append(heading);
+    const grid = document.createElement("div"); grid.className = "matrix-options";
+    for (const option of options) {
+      const wrapper = document.createElement("div"); wrapper.className = "matrix-item";
+      const button = document.createElement("button"); button.type = "button"; button.className = "matrix-tile";
+      button.classList.toggle("low-sample", option.low_sample);
+      button.dataset.matrixKey = `${key}-${option.id}`;
+      button.setAttribute("aria-pressed", String(selected(key, option.id)));
+      const head = document.createElement("span"); head.className = "matrix-tile-head";
+      if (option.icon) { const image = document.createElement("img"); image.alt = ""; image.src = `https://ddragon.leagueoflegends.com/cdn/img/${option.icon}`; head.append(image); }
+      const name = document.createElement("span"); name.textContent = option.name + (key === "keystone" && option.id === result.primary_id ? " · primary" : ""); head.append(name); button.append(head);
+      const stats = document.createElement("span"); stats.className = "matrix-tile-stats";
+      stats.textContent = `WPA ${wpa(option.wpa)} · PR ${percent(option.pick_rate)} · n=${volume(option.n)}; scored ${volume(option.wpa_n)}${option.low_sample ? " · low sample" : ""}`;
+      button.append(stats); button.addEventListener("click", () => choose(key, option, allOptions)); wrapper.append(button);
+      if (key === "keystone" && option.id !== result.primary_id) {
+        const info = document.createElement("button"); info.type = "button"; info.className = "matrix-info"; info.textContent = "(i)";
+        info.setAttribute("aria-label", `Matchup breakdown for ${option.name}`);
+        info.addEventListener("click", () => {
+          selectedBreakdown = option; activeBreakdown = "top_5_champs";
+          $("rune-dialog-title").textContent = `${option.name} vs ${result.keystones.find(item => item.id === result.primary_id).name}`;
+          const candidates = Object.values(option.matchups).flat().filter(row => row.delta > 0).sort((a, b) => b.delta - a.delta);
+          const best = candidates[0];
+          const evidence = best ? `Consider exploring ${best.name}: observed WPA difference ${wpa(best.delta)} (n=${best.alternative_n}/${best.primary_n}${best.low_sample ? ", low sample" : ""}).` : "No positive comparison meets the matchup sample floor.";
+          $("rune-dialog-summary").textContent = `${option.mechanic || "No curated combat explanation is available for this keystone."} ${evidence} These observations cannot establish why it works.`;
+          showBreakdown(); $("rune-dialog").showModal();
+        }); wrapper.append(info);
+      }
+      grid.append(wrapper);
+    }
+    if (!options.length) { const empty = document.createElement("span"); empty.className = "muted"; empty.textContent = "No options available."; grid.append(empty); }
+    section.append(grid); parent.append(section);
+  }
+  const treeOrder = [8000, 8100, 8200, 8400, 8300];
+  const runeOrder = (a, b) => (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER) || a.id - b.id;
+  const pathOrder = (a, b) => {
+    const ai = treeOrder.indexOf(a.id), bi = treeOrder.indexOf(b.id);
+    return (ai < 0 ? treeOrder.length : ai) - (bi < 0 ? treeOrder.length : bi) || a.id - b.id;
+  };
+  const trees = [...result.trees].sort(pathOrder);
+  const selectedKeystone = result.keystones.find(item => item.id === matrixSelection.keystone);
+  if (!trees.some(tree => tree.id === matrixTree)) matrixTree = selectedKeystone.tree_id;
+  const treeSection = document.createElement("section"); treeSection.className = "matrix-section";
+  const treeHeading = document.createElement("h3"); treeHeading.textContent = "Keystone path"; treeSection.append(treeHeading);
+  const picker = document.createElement("div"); picker.className = "tree-picker";
+  for (const tree of trees) {
+    const button = document.createElement("button"); button.type = "button"; button.className = `tree-button tree-${tree.id}`;
+    button.dataset.matrixKey = `tree-${tree.id}`;
+    button.setAttribute("aria-pressed", String(tree.id === matrixTree));
+    if (tree.icon) { const image = document.createElement("img"); image.alt = ""; image.src = `https://ddragon.leagueoflegends.com/cdn/img/${tree.icon}`; button.append(image); }
+    button.append(document.createTextNode(tree.name));
+    button.addEventListener("click", () => { matrixTree = tree.id; matrixFocus = `tree-${tree.id}`; renderMatrix(result); });
+    picker.append(button);
+  }
+  treeSection.append(picker);
+  if (matrixTree !== selectedKeystone.tree_id) {
+    const note = document.createElement("p"); note.className = "muted small";
+    note.textContent = `${selectedKeystone.name} remains selected until you choose another keystone.`;
+    treeSection.append(note);
+  }
+  content.append(treeSection);
+  const viewedTree = trees.find(tree => tree.id === matrixTree);
+  section(`${viewedTree.name} keystones`, "keystone", result.keystones.filter(option => option.tree_id === matrixTree).sort(runeOrder));
+  function rows(title, groups) {
+    const container = document.createElement("div"); container.className = "rune-rows";
+    const heading = document.createElement("h3"); heading.textContent = title; container.append(heading);
+    for (const group of groups) section(group.title, group.key, group.options, container, true, group.allOptions);
+    content.append(container);
+  }
+  rows("Primary minor runes", [0, 1, 2].map(index => {
+    const key = `primary_${index}`, group = result.groups.find(item => item.key === key);
+    return {title:`Row ${index + 1}`, key, options:group ? [...group.options].sort(runeOrder) : []};
+  }));
+  for (const group of result.groups) {
+    if (group.key.startsWith("primary_")) continue;
+    if (group.key === "secondary") {
+      const groups = [1, 2, 3].map(slot => ({
+        title:`Row ${slot}`, key:group.key, options:group.options.filter(option => option.slot === slot).sort(runeOrder),
+        allOptions:group.options,
+      }));
+      const unknown = group.options.filter(option => ![1, 2, 3].includes(option.slot));
+      if (unknown.length) groups.push({title:"Unknown row", key:group.key, options:unknown, allOptions:group.options});
+      rows("Secondary runes (choose up to two)", groups);
+    } else section(titles[group.key], group.key, [...group.options].sort(group.key === "secondary_path" ? pathOrder : runeOrder));
+  }
+  if (!matrixSelection.secondary_path) {
+    const note = document.createElement("p"); note.className = "muted small"; note.textContent = "Select a secondary path to explore its minor runes."; content.append(note);
+  }
+  if (matrixFocus) {
+    const target = [...content.querySelectorAll("[data-matrix-key]")].find(button => button.dataset.matrixKey === matrixFocus);
+    if (target) target.focus({preventScroll:true});
+    matrixFocus = "";
+  }
+}
+async function loadRuneAnalytics() {
+  const requestId = ++setupRequest, content = $("rune-analytics-content");
+  const query = filters(["champion", "role", "patch"]);
+  if (!query.has("champion") || !query.has("role") || !query.has("patch")) {
+    content.textContent = "Choose a champion, role and patch to view rune setups."; return;
+  }
+  const filterKey = query.toString();
+  if (filterKey !== matrixFilterKey) { matrixFilterKey = filterKey; matrixSelection = {}; matrixTree = null; }
+  let result;
+  try { result = await request("/api/rune-matrix", {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({champion:query.get("champion"), role:query.get("role"), patch:query.get("patch"), selection:matrixSelection})}); }
+  catch (error) { if (requestId === setupRequest) content.textContent = "Rune analytics could not be loaded."; throw error; }
+  if (requestId !== setupRequest) return;
+  renderMatrix(result);
+}
+for (const tab of document.querySelectorAll("[data-breakdown]")) {
+  tab.addEventListener("click", () => { activeBreakdown = tab.dataset.breakdown; showBreakdown(); });
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...document.querySelectorAll("[data-breakdown]")], direction = event.key === "ArrowRight" ? 1 : -1;
+    const next = tabs[(tabs.indexOf(tab) + direction + tabs.length) % tabs.length];
+    next.click(); next.focus();
+  });
+}
+$("rune-dialog-close").addEventListener("click", () => $("rune-dialog").close());
+$("rune-dialog").addEventListener("keydown", event => {
+  if (event.key === "Escape") { event.preventDefault(); $("rune-dialog").close(); }
+});
+$("rune-dialog").addEventListener("click", event => {
+  const bounds = $("rune-dialog").getBoundingClientRect();
+  if (event.target === $("rune-dialog") && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) $("rune-dialog").close();
+});
+function draftSlots() { return [...document.querySelectorAll("#draft-allies select, #draft-enemies select, #draft-bans select")]; }
+function championPortrait(name, large = false) {
+  const badge = document.createElement("span");
+  badge.className = `champion-portrait${large ? " large" : ""}`;
+  badge.dataset.champion = name;
+  badge.setAttribute("aria-hidden", "true");
+  badge.textContent = name ? name.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() : "?";
+  const src = name && draftIconCatalog && DataDragonIcons.url(draftIconCatalog, "champion", name);
+  if (src) {
+    const image = document.createElement("img");
+    image.alt = ""; image.loading = "lazy";
+    image.addEventListener("error", () => image.remove());
+    image.src = src; badge.append(image);
+  }
+  return badge;
+}
+function refreshDraftSlot(slot) {
+  const wrapper = slot.parentElement, button = wrapper.querySelector(".draft-slot-pick"), clear = wrapper.querySelector(".draft-slot-clear");
+  const text = document.createElement("span");
+  text.textContent = slot.value || (slot.disabled ? "Your pick (reserved)" : "Choose champion");
+  button.replaceChildren(championPortrait(slot.value), text);
+  button.disabled = slot.disabled;
+  button.setAttribute("aria-label", `${wrapper.dataset.label}: ${text.textContent}`);
+  clear.disabled = slot.disabled || !slot.value;
+}
+function renderChampionPicker() {
+  if (!pickerSlot) return;
+  const list = $("champion-picker-list"), query = $("champion-picker-search").value.trim().toLocaleLowerCase();
+  list.replaceChildren();
+  for (const option of pickerSlot.options) {
+    if (!option.value || !option.value.toLocaleLowerCase().includes(query)) continue;
+    const button = document.createElement("button"), name = document.createElement("span");
+    button.type = "button"; button.disabled = option.disabled;
+    name.textContent = option.value;
+    button.append(championPortrait(option.value), name);
+    button.addEventListener("click", () => {
+      pickerSlot.value = option.value;
+      pickerSlot.dispatchEvent(new Event("change", {bubbles:true}));
+      $("champion-picker").close();
+    });
+    list.append(button);
+  }
+  $("champion-picker-empty").hidden = list.childElementCount > 0;
+}
+function makeDraftSlot(label, champions, role) {
+  const wrapper = document.createElement("div"); wrapper.className = "draft-slot"; wrapper.dataset.label = label;
+  const title = document.createElement("div"); title.textContent = label;
+  const controls = document.createElement("div"); controls.className = "draft-slot-controls";
+  const select = document.createElement("select"); select.hidden = true;
+  if (role) select.dataset.role = role;
+  select.add(new Option("Empty", ""));
+  for (const champion of champions) select.add(new Option(champion, champion));
+  const button = document.createElement("button"); button.type = "button"; button.className = "draft-slot-pick";
+  button.addEventListener("click", () => {
+    pickerSlot = select;
+    $("champion-picker-title").textContent = `Choose ${label}`;
+    $("champion-picker-search").value = "";
+    renderChampionPicker(); $("champion-picker").showModal(); $("champion-picker-search").focus();
+  });
+  const clear = document.createElement("button"); clear.type = "button"; clear.className = "draft-slot-clear";
+  clear.textContent = "×"; clear.setAttribute("aria-label", `Clear ${label}`);
+  clear.addEventListener("click", () => { select.value = ""; select.dispatchEvent(new Event("change", {bubbles:true})); });
+  controls.append(button, clear); wrapper.append(title, select, controls);
+  return wrapper;
+}
+async function loadDraftIcons() {
+  const id = ++draftIconRequest, patch = $("draft-patch").value;
+  draftIconCatalog = null;
+  for (const slot of draftSlots()) refreshDraftSlot(slot);
+  $("draft-icon-status").textContent = `Loading portraits for patch ${patch}...`;
+  try {
+    const catalog = await DataDragonIcons.load(patch);
+    if (id !== draftIconRequest) return;
+    draftIconCatalog = catalog;
+    $("draft-icon-status").textContent = "";
+  } catch (error) {
+    if (id !== draftIconRequest) return;
+    $("draft-icon-status").textContent = `Portraits unavailable: ${error.message}. Initials are shown instead.`;
+  }
+  for (const slot of draftSlots()) refreshDraftSlot(slot);
+  for (const badge of document.querySelectorAll("#pool-choices .champion-portrait, #champion-picker-list .champion-portrait, #pool-results .champion-portrait, #draft-results .champion-portrait"))
+    badge.replaceWith(championPortrait(badge.dataset.champion, badge.classList.contains("large")));
+}
+$("champion-picker-search").addEventListener("input", renderChampionPicker);
+$("champion-picker-close").addEventListener("click", () => $("champion-picker").close());
+$("champion-picker").addEventListener("close", () => { pickerSlot = null; });
+function reserveDraftRole(role) {
+  for (const slot of $("draft-allies").querySelectorAll("select")) {
+    const reserved = slot.dataset.role === role;
+    slot.disabled = reserved;
+    slot.options[0].textContent = reserved ? "Your pick (reserved)" : "Empty";
+  }
+}
+function updateDraftSlots() {
+  const selected = new Set(draftSlots().map(slot => slot.value).filter(Boolean));
+  for (const slot of draftSlots()) for (const option of slot.options)
+    option.disabled = Boolean(option.value && option.value !== slot.value && selected.has(option.value));
+  for (const slot of draftSlots()) refreshDraftSlot(slot);
+}
+function invalidateDraft() {
+  draftRequest++;
+  resetDraftItems();
+  $("draft-results").replaceChildren();
+  $("pool-results").textContent = signedIn ? "Submit a draft to evaluate your pool." : "Sign in to use a personal champion pool.";
+  $("draft-status").textContent = "Draft changed. Submit for updated suggestions.";
+  $("draft-submit").disabled = !draftOptionsLoaded;
+  updateDraftSlots();
+}
+function resetDraftItems() {
+  draftItemRequest++;
+  const select = $("draft-item-champion");
+  select.replaceChildren(new Option("Select a candidate", ""));
+  select.disabled = true; $("draft-item-submit").disabled = true;
+  $("draft-item-results").textContent = "Submit a draft and select an eligible candidate.";
+}
+function invalidateDraftItems() {
+  draftItemRequest++;
+  $("draft-item-submit").disabled = !$("draft-item-champion").value;
+  $("draft-item-results").textContent = "Select a candidate and compare historical games.";
+}
+async function loadDraftOptions() {
+  $("draft-retry").hidden = true;
+  $("draft-status").textContent = "Loading model choices...";
+  try {
+    const options = await request("/api/draft-suggestions/options");
+    draftChampions = options.champions;
+    const roleNames = {TOP:"Top", JUNGLE:"Jungle", MIDDLE:"Mid", BOTTOM:"Bottom", UTILITY:"Support"};
+    for (const [id, label] of [["draft-allies", "Ally"], ["draft-enemies", "Enemy"]]) {
+      const container = $(id); container.replaceChildren();
+      for (const role of [...$("draft-role").options].map(option => option.value)) {
+        container.append(makeDraftSlot(`${label} ${roleNames[role]}`, options.champions, role));
+      }
+    }
+    const bans = $("draft-bans"); bans.replaceChildren();
+    for (let index = 1; index <= 10; index++) {
+      bans.append(makeDraftSlot(`Ban ${index}`, options.champions));
+    }
+    reserveDraftRole($("draft-role").value);
+    const patch = $("draft-patch"); patch.replaceChildren();
+    for (const value of options.patches) patch.add(new Option(value, value));
+    patch.value = options.patches[options.patches.length - 1];
+    patch.disabled = false;
+    updateDraftSlots();
+    loadDraftIcons();
+    draftOptionsLoaded = true;
+    $("draft-submit").disabled = false;
+    $("pool-open").disabled = false;
+    $("draft-status").textContent = `Model ${options.model_version} ready. Submit an empty or partial draft to begin.`;
+  } catch (error) {
+    $("draft-status").textContent = `Could not load model choices: ${error.message}`;
+    $("draft-retry").hidden = false;
+  }
+}
+function draftText(parent, tag, text, className = "") {
+  const element = document.createElement(tag); element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element); return element;
+}
+function draftPercent(value) { return `${(value * 100).toFixed(1)}%`; }
+function draftDelta(value) { return `${value >= 0 ? "+" : ""}${(value * 100).toFixed(1)} pp`; }
+function draftScorePoints(value) { return `${value >= 0 ? "+" : ""}${value.toFixed(2)} points`; }
+function draftConfidence(value) { return value < 1 && value >= 0.9995 ? ">99.9%" : draftPercent(value); }
+function renderDraft(result, container) {
+  const select = $("draft-item-champion");
+  for (const pick of result.recommendations) {
+    if (![...select.options].some(option => option.value === pick.champion)) select.add(new Option(pick.champion, pick.champion));
+  }
+  if (result.recommendations.length) select.disabled = false;
+  result.recommendations.forEach(pick => {
+    const card = document.createElement("article"); card.className = "draft-result";
+    const heading = document.createElement("div"); heading.className = "draft-result-heading";
+    heading.append(championPortrait(pick.champion, true));
+    draftText(heading, "h3", `${pick.rank}. ${pick.champion} — ${pick.score >= 0 ? "+" : ""}${pick.score.toFixed(2)} draft/matchup score${pick.low_sample ? " · Low-sample pick" : ""}`);
+    card.append(heading);
+    const sizes = pick.sample_sizes, context = pick.matchup_context;
+    draftText(card, "p", `Baseline role win rate: ${draftPercent(pick.baseline_win_rate)} (smoothed). Model estimate: ${draftPercent(pick.model_probability)}. Score components: model ${draftScorePoints(pick.score_components.model)}, baseline ${draftScorePoints(pick.score_components.baseline)}, lane ${draftScorePoints(pick.score_components.lane)}, jungle ${draftScorePoints(pick.score_components.jungle)}.`, "small");
+    draftText(card, "p", `Role pick rate: ${(pick.role_pick_rate * 100).toFixed(3)}%. Sample-size confidence: ${draftConfidence(pick.sample_size_confidence)} (heuristic, not a confidence interval). Candidate-role: ${sizes.candidate_role_baseline.toLocaleString()}; role baseline: ${sizes.role_baseline.toLocaleString()}; potential same-role matchups: ${sizes.exact_matchups.toLocaleString()}; potential archetype matchups: ${sizes.archetype_matchups.toLocaleString()}.`, "small");
+    draftText(card, "p", `Candidate archetype: ${context.candidate_archetype || "Not mapped"}. Average potential matchup prior: ${draftDelta(context.prior_delta)}.`, "muted small");
+    if (context.lane) {
+      const lane = context.lane;
+      draftText(card, "p", `Direct lane vs ${lane.against}: ${lane.exact_n.toLocaleString()} games; raw ${lane.exact_raw_rate === null ? "no data" : draftPercent(lane.exact_raw_rate)}; smoothed delta ${draftDelta(lane.exact_delta)}. Archetypes: ${lane.candidate_archetype || "unmapped"} vs ${lane.enemy_archetype || "unmapped"}, ${lane.archetype_n.toLocaleString()} games, smoothed delta ${draftDelta(lane.archetype_delta)}.`, "small");
+    } else draftText(card, "p", "Direct lane opponent not selected.", "muted small");
+    if (context.jungle) {
+      const jungle = context.jungle;
+      draftText(card, "p", `Enemy jungler ${jungle.against}: ${jungle.n.toLocaleString()} games; raw ${jungle.raw_win_rate === null ? "no data" : draftPercent(jungle.raw_win_rate)}; smoothed delta ${draftDelta(jungle.delta)}.`, "small");
+    } else if (result.role !== "JUNGLE") draftText(card, "p", "Enemy jungler not selected.", "muted small");
+    if (!context.exact.length) draftText(card, "p", "No enemies selected; matchup context is unavailable.", "muted small");
+    else {
+      draftText(card, "p", "Potential same-role matchups (smoothed team win rate and delta vs candidate baseline):", "small");
+      const list = document.createElement("ul");
+      for (const row of context.exact) draftText(list, "li", `vs ${row.against}: ${row.n.toLocaleString()} games; ${row.win_rate === null ? "no data" : `${draftPercent(row.win_rate)}, ${draftDelta(row.delta)}`}`, "small");
+      card.append(list);
+      draftText(card, "p", "Archetype matchups (smoothed team win rate and delta vs candidate baseline; mappings may be incomplete):", "small");
+      if (!context.archetypes.length) draftText(card, "p", "No mapped archetype matchups.", "muted small");
+      else {
+        const archetypes = document.createElement("ul");
+        for (const row of context.archetypes) draftText(archetypes, "li", `${row.candidate} vs ${row.against}: ${row.n.toLocaleString()} games; ${row.win_rate === null ? "no data" : `${draftPercent(row.win_rate)}, ${draftDelta(row.delta)}`}`, "small");
+        card.append(archetypes);
+      }
+    }
+    container.append(card);
+  });
+}
+async function loadAccount() {
+  try {
+    const result = await request("/api/auth/me");
+    signedIn = Boolean(result.user);
+    $("auth-status").textContent = signedIn ? `Signed in as ${result.user.name}` : (result.message || "Sign in to save your champion pools.");
+    $("auth-login").hidden = !result.available || signedIn;
+    $("auth-logout").hidden = !signedIn;
+    $("pool-open").hidden = !signedIn;
+    if (draftOptionsLoaded) invalidateDraft();
+    else $("pool-results").textContent = signedIn ? "Submit a draft to evaluate your pool." : "Sign in to use a personal champion pool.";
+  } catch (error) {
+    $("auth-status").textContent = `Account unavailable: ${error.message}`;
+  }
+}
+$("auth-login").addEventListener("click", () => {
+  $("auth-form-status").textContent = "";
+  $("auth-transport-warning").hidden = location.protocol === "https:";
+  $("auth-dialog").showModal();
+});
+$("auth-close").addEventListener("click", () => $("auth-dialog").close());
+$("auth-dialog").addEventListener("close", () => $("auth-form").reset());
+$("auth-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const action = event.submitter.value;
+  const form = event.currentTarget, buttons = form.querySelectorAll("button[type=submit]");
+  for (const button of buttons) button.disabled = true;
+  $("auth-form-status").textContent = action === "register" ? "Creating account..." : "Signing in...";
+  try {
+    await request(`/api/auth/${action}`, {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username:form.elements.username.value, password:form.elements.password.value})});
+    $("auth-dialog").close();
+    await loadAccount();
+  } catch (error) {
+    $("auth-form-status").textContent = `Account request failed: ${error.message}`;
+  } finally { for (const button of buttons) button.disabled = false; }
+});
+async function loadPool() {
+  const id = ++poolRequest, role = $("pool-role").value;
+  $("pool-save").disabled = true;
+  $("pool-choices").replaceChildren();
+  $("pool-status").textContent = "Loading pool...";
+  try {
+    const result = await request(`/api/champion-pool?role=${encodeURIComponent(role)}`);
+    if (id !== poolRequest) return;
+    const saved = new Set(result.champions), selected = new Set(draftSlots().map(slot => slot.value).filter(Boolean));
+    for (const champion of draftChampions) {
+      const label = document.createElement("label"), input = document.createElement("input");
+      input.type = "checkbox"; input.value = champion; input.checked = saved.has(champion);
+      input.disabled = selected.has(champion) && !input.checked;
+      label.append(input, championPortrait(champion), document.createTextNode(champion + (selected.has(champion) ? " (picked or banned)" : "")));
+      $("pool-choices").append(label);
+    }
+    $("pool-save").disabled = false;
+    $("pool-status").textContent = `${saved.size} saved for ${role}.`;
+  } catch (error) {
+    if (id === poolRequest) $("pool-status").textContent = `Pool unavailable: ${error.message}`;
+  }
+}
+$("pool-open").addEventListener("click", () => { $("pool-role").value = $("draft-role").value; $("pool-dialog").showModal(); loadPool(); });
+$("pool-close").addEventListener("click", () => $("pool-dialog").close());
+$("pool-role").addEventListener("change", loadPool);
+$("pool-save").addEventListener("click", async () => {
+  const role = $("pool-role").value, id = ++poolRequest;
+  const champions = [...$("pool-choices").querySelectorAll("input:checked")].map(input => input.value);
+  $("pool-save").disabled = true; $("pool-status").textContent = "Saving...";
+  try {
+    const result = await request("/api/champion-pool", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({role, champions})});
+    if (id !== poolRequest) return;
+    $("pool-status").textContent = `${result.champions.length} saved for ${role}.`;
+    invalidateDraft();
+  } catch (error) {
+    if (id === poolRequest) $("pool-status").textContent = `Could not save pool: ${error.message}`;
+  } finally { if (id === poolRequest) $("pool-save").disabled = false; }
+});
+$("auth-logout").addEventListener("click", async () => {
+  try { await request("/api/auth/logout", {method:"POST"}); await loadAccount(); }
+  catch (error) { $("auth-status").textContent = `Sign out failed: ${error.message}`; }
+});
+$("draft-role").addEventListener("change", () => {
+  const role = $("draft-role").value;
+  const oldSlot = $("draft-allies").querySelector(`select[data-role="${previousDraftRole}"]`);
+  const newSlot = $("draft-allies").querySelector(`select[data-role="${role}"]`);
+  if (oldSlot && newSlot && oldSlot !== newSlot) {
+    oldSlot.value = newSlot.value;
+    newSlot.value = "";
+    reserveDraftRole(role);
+  }
+  previousDraftRole = role;
+});
+$("draft-form").addEventListener("change", invalidateDraft);
+$("draft-patch").addEventListener("change", loadDraftIcons);
+$("draft-clear").addEventListener("click", () => { for (const slot of draftSlots()) slot.value = ""; invalidateDraft(); });
+$("draft-retry").addEventListener("click", loadDraftOptions);
+$("draft-item-form").addEventListener("change", invalidateDraftItems);
+$("draft-item-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const champion = $("draft-item-champion").value;
+  const minute = $("draft-item-minute").value, gold = $("draft-item-gold").value;
+  if (!champion) return;
+  if (Boolean(minute) !== Boolean(gold)) {
+    $("draft-item-results").textContent = "Provide both completion minute and team gold difference, or leave both empty.";
+    return;
+  }
+  const query = new URLSearchParams({champion, role:$("draft-role").value, patch:$("draft-patch").value, order:$("draft-item-order").value});
+  const opponent = $("draft-enemies").querySelector(`select[data-role="${$("draft-role").value}"]`).value;
+  if (opponent) query.set("opponent", opponent);
+  if (minute) { query.set("minute", minute); query.set("gold_diff", gold); }
+  const requestId = ++draftItemRequest;
+  $("draft-item-submit").disabled = true;
+  $("draft-item-results").textContent = "Comparing indexed games...";
+  try {
+    const result = await request(`/api/item-suggestions?${query}`);
+    if (requestId !== draftItemRequest) return;
+    const box = $("draft-item-results"); box.replaceChildren();
+    draftText(box, "p", `${result.note} Minimum: ${result.filtering.minimum_games} games and ${draftPercent(result.filtering.minimum_pick_rate)} of same-champion, role, patch and item-order games. ${opponent ? `Lane opponent: ${opponent}.` : "No lane opponent selected."} ${minute ? "Similar state: within 5 minutes and 3,000 team gold at completion." : "No game state selected."}`);
+    if (!result.items.length) { draftText(box, "p", "No items meet the sample and pick-rate floors for this slice."); return; }
+    const list = document.createElement("ul");
+    for (const item of result.items) draftText(list, "li", `${item.item_name}: ${draftPercent(item.score)} smoothed comparison score; ${item.games.toLocaleString()} games of ${item.cohort_games.toLocaleString()} (${draftPercent(item.pick_rate)} pick rate); ${item.matchup_games.toLocaleString()} matchup, ${item.state_games.toLocaleString()} similar state.`);
+    box.append(list);
+  } catch (error) {
+    if (requestId === draftItemRequest) $("draft-item-results").textContent = `Item suggestions unavailable: ${error.message}`;
+  } finally {
+    if (requestId === draftItemRequest) $("draft-item-submit").disabled = false;
+  }
+});
+$("draft-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const requestId = ++draftRequest;
+  resetDraftItems();
+  $("draft-submit").disabled = true;
+  $("draft-results").replaceChildren();
+  $("draft-status").textContent = "Loading suggestions...";
+  const body = JSON.stringify({role:$("draft-role").value, patch:$("draft-patch").value,
+    allied_champions:[...$("draft-allies").querySelectorAll("select")].map(slot => slot.value).filter(Boolean),
+    enemy_champions:[...$("draft-enemies").querySelectorAll("select")].map(slot => slot.value).filter(Boolean),
+    banned_champions:[...$("draft-bans").querySelectorAll("select")].map(slot => slot.value).filter(Boolean),
+    allied_roles:Object.fromEntries([...$("draft-allies").querySelectorAll("select")].filter(slot => slot.value).map(slot => [slot.dataset.role, slot.value])),
+    enemy_roles:Object.fromEntries([...$("draft-enemies").querySelectorAll("select")].filter(slot => slot.value).map(slot => [slot.dataset.role, slot.value]))});
+  const poolPromise = signedIn ? request("/api/draft-suggestions/pool", {method:"POST", headers:{"Content-Type":"application/json"}, body}).then(result => ({result}), error => ({error})) : null;
+  try {
+    const result = await request("/api/draft-suggestions", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body
+    });
+    if (requestId === draftRequest) {
+      const filterNote = `${result.filtering.filtered_candidates} undrafted candidates filtered below ${result.filtering.minimum_candidate_role_games} games or ${draftPercent(result.filtering.minimum_role_pick_rate)} role pick rate.`;
+      $("draft-status").textContent = `${result.recommendations.length} overall suggestions for ${result.role}, patch ${result.patch}. ${filterNote} ${result.confidence_note}`;
+      if (!result.recommendations.length) draftText($("draft-results"), "p", "No eligible overall suggestions.");
+      renderDraft(result, $("draft-results"));
+    }
+  } catch (error) {
+    if (requestId === draftRequest) $("draft-status").textContent = `Suggestions unavailable: ${error.message}`;
+  } finally {
+    if (requestId === draftRequest) $("draft-submit").disabled = false;
+  }
+  if (poolPromise) {
+    const outcome = await poolPromise;
+    if (requestId !== draftRequest) return;
+    const box = $("pool-results"); box.replaceChildren();
+    if (outcome.error) { box.textContent = `Pool suggestions unavailable: ${outcome.error.message}`; return; }
+    const result = outcome.result;
+    if (!result.recommendations.length) draftText(box, "p", "No eligible pool champions for this role. Manage your pool or adjust the draft.");
+    for (const row of result.unavailable) draftText(box, "p", `${row.champion}: ${row.reason}; ${row.games.toLocaleString()} training games, ${(row.pick_rate * 100).toFixed(3)}% role pick rate.`);
+    renderDraft(result, box);
+  }
+});
 async function refreshActive() {
   if (activeTab === "matches") await loadMatches();
   else if (activeTab === "items") await loadItems();
   else if (activeTab === "runes") await loadRunes();
+  else if (activeTab === "rune-analytics") await loadRuneAnalytics();
+  else if (activeTab === "draft-suggester" && !draftOptionsLoaded) await loadDraftOptions();
 }
 for (const button of document.querySelectorAll("nav button")) button.addEventListener("click", () => {
   for (const other of document.querySelectorAll("nav button")) other.classList.toggle("active", other === button);
-  for (const section of document.querySelectorAll(".tabs section")) section.hidden = section.id !== button.dataset.tab;
+  for (const section of document.querySelectorAll(".tabs > section")) section.hidden = section.id !== button.dataset.tab;
   activeTab = button.dataset.tab;
+  $("global-filters").hidden = activeTab === "draft-suggester";
   showError("");
   run(refreshActive);
 });
+if (location.hash === "#draft-suggester") document.querySelector('nav [data-tab="draft-suggester"]').click();
+loadAccount();
 $("global-form").addEventListener("submit", event => { event.preventDefault(); clearTimeout(filterTimer); offset = 0; timelineRequest++; $("timeline-panel").hidden = true; run(refreshActive); });
-$("global-form").addEventListener("change", () => { clearTimeout(filterTimer); offset = 0; matchRequest++; itemRequest++; runeRequest++; timelineRequest++; $("timeline-panel").hidden = true; filterTimer = setTimeout(() => run(refreshActive), 250); });
+$("global-form").addEventListener("change", () => { clearTimeout(filterTimer); offset = 0; matchRequest++; itemRequest++; runeRequest++; setupRequest++; timelineRequest++; $("timeline-panel").hidden = true; filterTimer = setTimeout(() => run(refreshActive), 250); });
 $("match-form").addEventListener("submit", event => { event.preventDefault(); offset = 0; timelineRequest++; $("timeline-panel").hidden = true; run(loadMatches); });
 $("item-form").addEventListener("submit", event => { event.preventDefault(); run(loadItems); });
 $("item-form").addEventListener("change", () => run(loadItems));
@@ -285,7 +1030,7 @@ run(async () => {
     label.hidden = !runesAvailable;
     label.querySelector("input").disabled = !runesAvailable;
   }
-  $("rune-coverage").textContent = `Rune metadata: ${result.rune_coverage.with_keystone.toLocaleString()} / ${result.rune_coverage.players.toLocaleString()} players. Rune-filtered results exclude unknowns.`;
+  $("rune-coverage").textContent = `Snapshot rune metadata: ${result.rune_coverage.with_keystone.toLocaleString()} / ${result.rune_coverage.players.toLocaleString()} players. Legacy rune filters exclude unknowns; Rune setups uses the separate backfill index.`;
   for (const [id, values] of [["champion-options", result.champions], ["keystone-options", result.keystone_catalog], ["subrune-options", result.sub_rune_catalog], ["patch-options", result.patches.map(p => p.patch)]]) {
     for (const value of values) { const option = document.createElement("option"); option.value = value; $(id).append(option); }
   }

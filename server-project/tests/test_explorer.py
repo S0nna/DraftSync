@@ -12,6 +12,7 @@ import polars as pl
 import pyarrow as pa
 import pyarrow.parquet as pq
 import duckdb
+from fastapi.testclient import TestClient
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -258,6 +259,94 @@ class ChampionFilterTests(unittest.TestCase):
         self.assertEqual(summary["win_rate"], 1.0)
         self.assertEqual(summary["rune_coverage"]["with_runes"], 1)
 
+    def test_items_can_filter_below_one_percent_pick_rate(self) -> None:
+        template = pq.read_table(explorer_data.EVENTS).to_pylist()[0]
+        rows = []
+        for index in range(101):
+            rows.append({**template, "match_id": f"NA1_{index}", "item_id": 100, "item_name": "Frequent"})
+        rows.append({**template, "match_id": "NA1_0", "item_id": 200, "item_name": "Rare"})
+        pq.write_table(pa.Table.from_pylist(rows, schema=build_indexes.EVENT_SCHEMA), explorer_data.EVENTS)
+
+        result = explorer_data.items(None, None, 1, champion="Annie")
+        by_id = {item["item_id"]: item for item in result["items"]}
+        self.assertAlmostEqual(by_id[200]["pick_rate"], 1 / 101)
+        filtered = explorer_data.items(None, None, 1, champion="Annie",
+                                       min_pick_rate=explorer_data.MIN_ITEM_PICK_RATE)
+        self.assertEqual([item["item_id"] for item in filtered["items"]], [100])
+
+        with patch.object(api.data, "_connect", side_effect=explorer_data._connect):
+            response = TestClient(api.app).get("/api/items", params={
+                "champion": "Annie", "min_games": 1, "min_pick_rate": "0.01"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([item["item_id"] for item in response.json()["items"]], [100])
+
+    def test_suggestions_change_weighting_and_use_team_perspective(self) -> None:
+        rows, frames = [], []
+        for item_id in (100, 200):
+            for i in range(60):
+                match_id = f"NA1_{item_id}_{i}"
+                # First twenty games are the matchup, last twenty have comparable state.
+                won = i < 20 if item_id == 100 else i >= 20
+                rows.append({"match_id": match_id, "game_version": "1.2.3", "champion": "Annie",
+                             "role": "TOP", "lane_opponent": "Olaf" if i < 20 else "Other",
+                             "item_slot_order": "1", "item_id": item_id, "item_name": str(item_id),
+                             "minute": 15 if i >= 40 else 30, "timestamp_ms": 900000,
+                             "team_id": 200, "purchaser_win": won})
+                frames.append({"match_id": match_id, "timestamp_ms": 900000, "gold_diff": -1000.0})
+        pq.write_table(pa.Table.from_pylist(rows, schema=build_indexes.EVENT_SCHEMA), explorer_data.EVENTS)
+        pq.write_table(pa.Table.from_pylist(frames), explorer_data.FRAMES / "part-000.parquet")
+        early = explorer_data.item_suggestions("Annie", "TOP", "1.2", "Olaf", "1", 15, 1000, min_games=1)
+        self.assertEqual(early["items"][0]["item_id"], 100)
+        self.assertEqual(early["items"][0]["matchup_games"], 20)
+        self.assertEqual(early["items"][0]["state_games"], 20)
+        for row in rows:
+            row["item_slot_order"] = "3"
+        pq.write_table(pa.Table.from_pylist(rows, schema=build_indexes.EVENT_SCHEMA), explorer_data.EVENTS)
+        late = explorer_data.item_suggestions("Annie", "TOP", "1.2", "Olaf", "3", 15, 1000, min_games=1)
+        self.assertEqual(late["items"][0]["item_id"], 200)
+        wrong_gold = explorer_data.item_suggestions("Annie", "TOP", "1.2", "Olaf", "3", 15, -10000, min_games=1)
+        self.assertTrue(all(item["state_games"] == 0 for item in wrong_gold["items"]))
+        self.assertEqual(explorer_data.item_suggestions("Annie", "TOP", "2.0", "Olaf", "3", 15, 1000, 1)["items"], [])
+        with self.assertRaises(explorer_data.ExplorerInputError):
+            explorer_data.item_suggestions("Annie", "TOP", "1.2", "Olaf", "0", 15, 1000)
+
+    def test_suggestion_floors_and_optional_context(self) -> None:
+        rows = []
+        for item_id, count in ((100, 9801), (200, 100), (300, 50), (400, 49)):
+            for i in range(count):
+                rows.append({"match_id": f"NA1_{item_id}_{i}", "game_version": "1.2.3",
+                             "champion": "Annie", "role": "TOP", "lane_opponent": "Olaf",
+                             "item_slot_order": "1", "item_id": item_id, "item_name": str(item_id),
+                             "minute": 15, "timestamp_ms": 900000, "team_id": 100, "purchaser_win": True})
+        pq.write_table(pa.Table.from_pylist(rows, schema=build_indexes.EVENT_SCHEMA), explorer_data.EVENTS)
+        pq.write_table(pa.table({"match_id": ["unmatched"], "timestamp_ms": [900000], "gold_diff": [0.0]}),
+                       explorer_data.FRAMES / "part-000.parquet")
+        result = explorer_data.item_suggestions("Annie", "TOP", "1.2", None, "1", None, None, 1)
+        items = {item["item_id"]: item for item in result["items"]}
+        self.assertEqual(set(items), {100, 200})
+        self.assertEqual(items[200]["games"], 100)
+        self.assertEqual(items[200]["cohort_games"], 10000)
+        self.assertEqual(items[200]["pick_rate"], 0.01)
+        self.assertEqual(items[200]["matchup_games"], 0)
+        self.assertEqual(items[200]["state_games"], 0)
+        self.assertEqual(result["filtering"]["minimum_games"], 50)
+        with patch.object(api.data, "_connect", side_effect=explorer_data._connect):
+            response = TestClient(api.app).get("/api/item-suggestions", params={
+                "champion": "Annie", "role": "TOP", "patch": "1.2", "order": "1", "min_games": 1})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual({item["item_id"] for item in response.json()["items"]}, {100, 200})
+            response = TestClient(api.app).get("/api/item-suggestions", params={
+                "champion": "Annie", "role": "TOP", "patch": "1.2", "order": "1", "minute": 15})
+            self.assertEqual(response.status_code, 400)
+        self.assertEqual(explorer_data.item_suggestions("Annie", "TOP", "1.2", None, "1", None, None, 101)["items"][0]["item_id"], 100)
+        self.assertEqual(explorer_data.item_suggestions("Annie", "TOP", "1.2", None, "1", None, None, 20000)["items"], [])
+        with self.assertRaises(explorer_data.ExplorerInputError):
+            explorer_data.item_suggestions("Annie", "TOP", "1.2", None, "1", 15, None)
+        pq.write_table(pa.Table.from_pylist([row for row in rows if row["item_id"] in (300, 400)],
+                                            schema=build_indexes.EVENT_SCHEMA), explorer_data.EVENTS)
+        result = explorer_data.item_suggestions("Annie", "TOP", "1.2", None, "1", None, None, 1)
+        self.assertEqual([(item["item_id"], item["games"]) for item in result["items"]], [(300, 50)])
+
     def test_ambiguous_role_is_not_a_direct_matchup(self) -> None:
         rows = pq.read_table(explorer_data.INDEX).to_pylist()
         rows[0]["roster"][2]["role"] = "TOP"
@@ -286,6 +375,16 @@ class ChampionFilterTests(unittest.TestCase):
 
 
 class RuneAvailabilityTests(unittest.TestCase):
+    def test_recent_riot_id_chart_route_is_registered_before_match_id_route(self) -> None:
+        paths = [route.path for route in api.app.routes]
+        self.assertLess(paths.index("/api/match-chart/recent"), paths.index("/api/match-chart/{match_id}"))
+        with patch.object(api.match_chart, "latest_cached_player_chart", return_value={"match": {}}) as lookup:
+            response = TestClient(api.app).get("/api/match-chart/recent", params={
+                "riot_id": "GUMMYBE4R LOW#ZMANI", "server": "NA1"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"match": {}})
+        lookup.assert_called_once_with("GUMMYBE4R LOW#ZMANI", "NA1")
+
     def test_api_availability_uses_all_rune_metadata(self) -> None:
         for count in (0, 1):
             with self.subTest(count=count), patch.object(api.data, "overview", return_value={

@@ -1,0 +1,12 @@
+live_win_prob_enabled: true
+poll_interval_seconds: 20
+visibility_enabled: true
+stale_after_seconds: 90
+stale_cs_weight: 0.5
+base_threat_enabled: true
+inhibitor_duration_seconds: 300
+nexus_turret_respawn_seconds: 180
+critical_nexus_turrets: 2
+critical_defenders_dead: 3
+critical_attackers_alive: 2
+carry_item_gold_threshold: 2500

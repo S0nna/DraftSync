@@ -61,6 +61,19 @@ def predict_win_prob(frame_json: dict) -> float:
     return _probabilities(frame)[0]
 
 
+def feature_drivers(frame_json: dict, limit: int = 5) -> list[dict[str, Any]]:
+    """Return LightGBM contributions in raw log-odds, before calibration."""
+    model, _, columns, _ = _artifacts()
+    frame = pl.DataFrame([frame_json], strict=False)
+    missing = [column for column in columns if column not in frame.columns]
+    if missing:
+        raise ValueError("Input is missing model features: " + ", ".join(missing))
+    contributions = model.booster_.predict(frame.select(columns).to_numpy(), pred_contrib=True)[0][:-1]
+    ranked = sorted(zip(columns, contributions), key=lambda pair: abs(pair[1]), reverse=True)
+    return [{"feature": name, "value": frame_json[name], "raw_log_odds_contribution": float(value)}
+            for name, value in ranked[:limit]]
+
+
 def compute_wpa_delta(prev_frame_json: dict, curr_frame_json: dict) -> float:
     """Return current calibrated blue-win probability minus the previous one."""
     return predict_win_prob(curr_frame_json) - predict_win_prob(prev_frame_json)

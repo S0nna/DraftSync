@@ -27,6 +27,8 @@ MAX_SQL_ROWS = 500
 _query_slots = threading.BoundedSemaphore(2)
 _inference_slot = threading.BoundedSemaphore(1)
 ROLE_ALIASES = {"MID": "MIDDLE", "BOT": "BOTTOM", "ADC": "BOTTOM", "SUPPORT": "UTILITY"}
+MIN_ITEM_GAMES = 50
+MIN_ITEM_PICK_RATE = 0.01
 
 
 class ExplorerInputError(ValueError):
@@ -127,6 +129,26 @@ def query_sql(query: str) -> dict[str, Any]:
 def _role(role: str) -> str:
     value = role.upper()
     return ROLE_ALIASES.get(value, value)
+
+
+def enemy_jungle_matchups(patch: str, role: str, enemy: str) -> dict[str, tuple[int, int]]:
+    with _query_slots:
+        connection = _connect()
+        try:
+            rows = connection.execute(
+                """SELECT p.champion, count(*) AS games,
+                          sum(CAST(p.won AS INTEGER)) AS wins
+                   FROM participants_index p
+                   JOIN participants_index e ON p.match_id = e.match_id AND p.team_id <> e.team_id
+                   WHERE p.game_version = ? AND p.role = ? AND p.role_unique AND p.won IS NOT NULL
+                     AND e.game_version = ? AND e.role = 'JUNGLE' AND e.role_unique
+                     AND lower(e.champion) = lower(?)
+                   GROUP BY p.champion""",
+                [patch, role, patch, enemy],
+            ).fetchall()
+            return {champion: (int(games), int(wins)) for champion, games, wins in rows}
+        finally:
+            connection.close()
 
 
 def _player_conditions(champion, vs_champion, same_lane, role, keystone, alias="p"):
@@ -237,11 +259,14 @@ def matches(region: str | None, patch: str | None, min_duration: float | None,
 
 def items(role: str | None, patch: str | None, min_games: int,
           sort: str = "wpa_delta", limit: int = 200, *, champion=None, vs_champion=None,
-          same_lane=False, order=None, keystone=None, rune=None) -> dict[str, Any]:
+          same_lane=False, order=None, keystone=None, rune=None,
+          min_pick_rate: float = 0.0) -> dict[str, Any]:
     sort_columns = {"wpa_delta": "avg_wpa_delta", "win_rate": "win_rate", "purchases": "purchases",
                     "avg_completion_minute": "avg_completion_minute"}
     if sort not in sort_columns:
         raise ExplorerInputError(f"Unknown sort: {sort}")
+    if not math.isfinite(min_pick_rate) or not 0 <= min_pick_rate <= 1:
+        raise ExplorerInputError("min_pick_rate must be between 0 and 1")
     conditions = []
     parameters: list[Any] = []
     for column, value in (("role", _role(role) if role else None), ("game_version", patch),
@@ -264,19 +289,93 @@ def items(role: str | None, patch: str | None, min_games: int,
         parameters.append(rune)
     where = " WHERE " + " AND ".join(conditions) if conditions else ""
     sql = (
+        "WITH filtered AS (SELECT * FROM item_wpa_events" + where + "), "
+        "cohort AS (SELECT COUNT(DISTINCT match_id) AS cohort_games FROM filtered), "
+        "item_stats AS ("
         "SELECT item_id, item_name, COUNT(*) AS purchases, "
         "COUNT(DISTINCT match_id) AS games, AVG(wpa_delta) AS avg_wpa_delta, "
         "AVG(minute) AS avg_completion_minute, AVG(CAST(purchaser_win AS DOUBLE)) AS win_rate "
-        "FROM item_wpa_events" + where +
-        " GROUP BY item_id, item_name HAVING COUNT(DISTINCT match_id) >= ? "
+        "FROM filtered GROUP BY item_id, item_name "
+        "HAVING COUNT(DISTINCT match_id) >= ?) "
+        "SELECT item_stats.*, cohort.cohort_games, "
+        "item_stats.games::DOUBLE / NULLIF(cohort.cohort_games, 0) AS pick_rate "
+        "FROM item_stats CROSS JOIN cohort "
+        "WHERE ? = 0 OR item_stats.games >= cohort.cohort_games * ? "
         f"ORDER BY {sort_columns[sort]} DESC, item_id LIMIT ?"
     )
     with _query_slots:
         connection = _connect()
         try:
-            return {"items": _dict_rows(connection.execute(sql, [*parameters, min_games, limit]))}
+            return {"items": _dict_rows(connection.execute(
+                sql, [*parameters, min_games, min_pick_rate, min_pick_rate, limit]))}
         finally:
             connection.close()
+
+
+def item_suggestions(champion: str, role: str, patch: str, opponent: str | None, order: str,
+                     minute: float | None, gold_diff: float | None, min_games: int = 50) -> dict[str, Any]:
+    """Compare same-patch purchases, with small-sample shrinkage and explicit cohorts."""
+    if order not in ("1", "2", "3", "4+"):
+        raise ExplorerInputError("order must be 1, 2, 3 or 4+")
+    if not all(value.strip() for value in (champion, role, patch)):
+        raise ExplorerInputError("champion, role and patch are required")
+    if opponent is not None and not opponent.strip():
+        raise ExplorerInputError("lane opponent must not be empty")
+    if (minute is None) != (gold_diff is None):
+        raise ExplorerInputError("minute and gold difference must be provided together")
+    if minute is not None and (not math.isfinite(minute) or not math.isfinite(gold_diff) or minute < 0):
+        raise ExplorerInputError("minute and gold difference must be finite, and minute must be non-negative")
+    if min_games < 1:
+        raise ExplorerInputError("minimum games must be positive")
+    sql = """
+        WITH candidates AS (
+            SELECT * FROM item_wpa_events
+            WHERE lower(champion) = lower(?) AND lower(role) = lower(?)
+              AND (lower(game_version) = lower(?) OR lower(game_version) LIKE lower(?) || '.%')
+              AND item_slot_order = ?
+              AND purchaser_win IS NOT NULL
+        ), cohort AS (SELECT count(DISTINCT match_id) AS cohort_games FROM candidates)
+        SELECT e.item_id, e.item_name,
+            c.cohort_games,
+            count(DISTINCT e.match_id) AS games,
+            count(DISTINCT e.match_id) FILTER (WHERE e.purchaser_win) AS wins,
+            count(DISTINCT e.match_id) FILTER (WHERE lower(e.lane_opponent) = lower(?)) AS matchup_games,
+            count(DISTINCT e.match_id) FILTER (WHERE lower(e.lane_opponent) = lower(?) AND e.purchaser_win) AS matchup_wins,
+            count(DISTINCT e.match_id) FILTER (WHERE abs(e.minute - ?) <= 5
+                AND abs((CASE WHEN e.team_id = 100 THEN f.gold_diff ELSE -f.gold_diff END) - ?) <= 3000) AS state_games,
+            count(DISTINCT e.match_id) FILTER (WHERE abs(e.minute - ?) <= 5
+                AND abs((CASE WHEN e.team_id = 100 THEN f.gold_diff ELSE -f.gold_diff END) - ?) <= 3000
+                AND e.purchaser_win) AS state_wins
+        FROM candidates e CROSS JOIN cohort c
+        LEFT JOIN frames f ON e.match_id = f.match_id AND e.timestamp_ms = f.timestamp_ms
+        GROUP BY e.item_id, e.item_name, c.cohort_games
+        HAVING count(DISTINCT e.match_id) >= ?
+           AND count(DISTINCT e.match_id) >= c.cohort_games * ?
+    """
+    with _query_slots:
+        connection = _connect()
+        try:
+            rows = _dict_rows(connection.execute(sql, [champion, _role(role), patch, patch, order, opponent, opponent,
+                                                       minute, gold_diff, minute, gold_diff,
+                                                       max(min_games, MIN_ITEM_GAMES), MIN_ITEM_PICK_RATE]))
+        finally:
+            connection.close()
+    weights = {"overall": 0.3, "matchup": 0.6, "state": 0.1} if order in ("1", "2") else {
+        "overall": 0.35, "matchup": 0.1, "state": 0.55}
+    for row in rows:
+        row["pick_rate"] = row["games"] / row["cohort_games"]
+        cohorts = (("overall", row["games"], row["wins"]),
+                   ("matchup", row["matchup_games"], row["matchup_wins"]),
+                   ("state", row["state_games"], row["state_wins"]))
+        # Empty or small cohorts contribute less, rather than masquerading as strong evidence.
+        effective = [(weights[name] * n / (n + 20), (wins + 10) / (n + 20)) for name, n, wins in cohorts]
+        total = sum(weight for weight, _ in effective)
+        row["score"] = sum(weight * rate for weight, rate in effective) / total
+    rows.sort(key=lambda row: (-row["score"], -row["games"], row["item_id"]))
+    return {"items": rows[:20], "weights": weights, "state_window": {"minute": 5, "gold": 3000},
+            "filtering": {"minimum_games": max(min_games, MIN_ITEM_GAMES),
+                          "minimum_pick_rate": MIN_ITEM_PICK_RATE},
+            "note": "Observed match wins, smoothed toward 50%; cohorts overlap. Context-based, not causal."}
 
 
 def rune_breakdown(champion=None, vs_champion=None, role=None, patch=None, min_games=30, same_lane=False, keystone=None):
@@ -369,6 +468,15 @@ def predict(frame: dict[str, Any]) -> float:
         from predict import predict_win_prob
     with _inference_slot:
         return predict_win_prob(frame)
+
+
+def drivers(frame: dict[str, Any]) -> list[dict[str, Any]]:
+    if __package__:
+        from .predict import feature_drivers
+    else:
+        from predict import feature_drivers
+    with _inference_slot:
+        return feature_drivers(frame)
 
 
 def wpa_delta(previous: dict[str, Any], current: dict[str, Any]) -> float:

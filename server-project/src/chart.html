@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draftsync Match Win Probability</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c1220; color: #e5eaf4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, main { max-width: 1200px; margin: auto; padding: 18px 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  h1 { font-size: 1.4rem; margin: 0; } h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  a { color: #74d5d0; } .muted { color: #9aa8be; } .small { font-size: .85rem; }
+  .blue { color: #5aa9ff; } .red { color: #ff6b6b; }
+  button, input, select { font: inherit; color: inherit; background: #182238; border: 1px solid #35445c; border-radius: 6px; padding: 9px 11px; }
+  button { cursor: pointer; } button:hover { border-color: #54cbc1; } button:disabled { opacity: .5; cursor: default; }
+  .panel { background: #121b2c; border: 1px solid #26354d; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; color: #a7b5c9; }
+  input[name=game_id] { width: 260px; max-width: 100%; }
+  .spinner { width: 18px; height: 18px; border: 3px solid #35445c; border-top-color: #74d5d0; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #error { color: #ff9a9a; white-space: pre-wrap; margin-bottom: 12px; }
+  #warning { color: #f3be6c; margin-bottom: 8px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: .85rem; border: 1px solid; }
+  .badge.blue { border-color: #5aa9ff; background: #12294a; } .badge.red { border-color: #ff6b6b; background: #4a1a1a; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+  #wrap { position: relative; width: 100%; min-width: 0; }
+  #chart { width: 100%; height: auto; aspect-ratio: 1000 / 380; background: #0c1525; border-radius: 6px; display: block; }
+  #tip { position: absolute; pointer-events: none; background: #182238ee; border: 1px solid #54cbc1; border-radius: 6px; padding: 8px 10px; font-size: .82rem; max-width: min(300px, 100%); z-index: 2; }
+  #tip ul { margin: 4px 0 0; padding-left: 16px; }
+  dialog { color: inherit; background: #121b2c; border: 1px solid #526680; border-radius: 10px; max-width: 520px; }
+  .swing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .swing-card { text-align: left; min-height: 100px; display: flex; flex-direction: column; gap: 6px; }
+  .swing-card.active { border-color: #74d5d0; background: #204541; }
+  .review-list { display: grid; gap: 10px; }
+  .review-entry { background: #0c1525; border: 1px solid #26354d; border-radius: 8px; padding: 12px; }
+  .review-entry button { text-align: left; width: 100%; }
+  .review-entry button.active { border-color: #74d5d0; background: #204541; }
+  .review-entry p { margin: 8px 0; }
+  #moment { max-width: 520px; min-width: 0; }
+  .moment-card { background: #0c1525; border: 1px solid #26354d; border-radius: 8px; padding: 16px; }
+  .moment-header, .probability-labels { display: flex; justify-content: space-between; gap: 12px; }
+  .moment-header h2 { margin: 0; }
+  .moment-delta { color: #74d5a0; font-weight: 700; }
+  .probability-labels { margin-top: 16px; font-size: .85rem; font-weight: 600; }
+  .probability-bar { display: flex; height: 6px; margin-top: 7px; border-radius: 4px; overflow: hidden; background: #ff6b6b; }
+  .probability-bar span { background: #5aa9ff; }
+  .moment-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 18px 0 0; }
+  .moment-metrics dt { color: #9aa8be; font-size: .8rem; }
+  .moment-metrics dd { margin: 3px 0 0; font-weight: 700; }
+  .moment-section { border-top: 1px solid #29374d; margin-top: 16px; padding-top: 14px; }
+  .moment-section h3 { margin: 0 0 10px; font-size: .9rem; }
+  .moment-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; font-size: .88rem; }
+  .combat-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .combat-actor { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .combat-row .portrait { width: 24px; height: 24px; font-size: .65rem; }
+  .combat-icon { color: #9aa8be; }
+  .item-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .portrait { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 6px; overflow: hidden; background: #29374d; color: #a7b5c9; font-size: .75rem; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .item-copy { min-width: 0; flex: 1; }
+  .item-copy span { display: block; overflow-wrap: anywhere; }
+  .item-icon { width: 28px; height: 28px; border-radius: 4px; object-fit: cover; }
+  details { margin-top: 10px; } summary { cursor: pointer; }
+  .rosters { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; } td, th { padding: 5px 8px; text-align: left; border-bottom: 1px solid #29374d; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Draftsync <span style="color:#74d5d0">Match Win Probability</span></h1>
+  <a href="/explore">&larr; Data Explorer</a>
+</header>
+<main>
+  <div class="panel">
+    <form id="lookup">
+      <div><label>Game ID / Match ID<input name="game_id" placeholder="Match ID or LoLProfile match URL" required autocomplete="off"></label><button id="findMatch" type="button">Find your match</button></div>
+      <label>Server<select name="server" id="server"></select></label>
+      <button type="submit" id="go">Generate chart</button>
+      <div id="spinner" class="spinner" hidden role="status" aria-label="Loading"></div>
+    </form>
+    <form id="recentLookup" style="margin-top:14px">
+      <label>Riot ID<input name="riot_id" placeholder="GUMMYBE4R LOW#ZMANI" required autocomplete="off"></label>
+      <button type="submit" id="recentGo">Find latest cached ranked match</button>
+    </form>
+    <p id="recentStatus" class="muted small">Finds the newest ranked solo/duo game for this Riot ID on the selected server via Riot, caching it for next time. Falls back to locally cached games if Riot is unavailable.</p>
+    <div id="parseStatus" class="muted small" role="status"></div>
+    <dialog id="findDialog"><h2>Find your match</h2><p>Look up your Riot ID and region on <a href="https://lolprofile.net/" target="_blank" rel="noopener noreferrer">LoLProfile</a>, then open the match and copy its match link or platform-prefixed match ID. Profile-only links do not identify a match.</p><p>You can also choose an indexed match in the <a href="/explore">Data Explorer</a> and copy its match ID. No replay file is needed.</p><button id="closeFind" type="button">Close</button></dialog>
+  </div>
+  <div id="error" role="alert"></div>
+  <div id="result" hidden>
+    <div class="panel">
+      <div class="head">
+        <h2 id="title" style="margin:0"></h2>
+        <span id="winner" class="badge"></span>
+        <span id="meta" class="muted small"></span>
+        <label>Player WPA overlay<select id="view"><option value="">None</option></select></label>
+        <button id="reviewButton" type="button" disabled>Review</button>
+        <label style="flex-direction:row;align-items:center;margin-left:auto"><input type="checkbox" id="goldToggle" style="width:auto"> Gold diff overlay</label>
+      </div>
+      <div id="warning"></div>
+      <div id="playerStatus" class="muted small" role="status"></div>
+      <div id="iconStatus" class="muted small" role="status"></div>
+      <div id="wrap"><svg id="chart" viewBox="0 0 1000 380" role="img" aria-label="Win probability by minute"></svg><div id="tip" hidden></div></div>
+      <p id="chartNote" class="muted small">Blue and Red lines show team win probability. Select a player to overlay heuristic WPA in their team's perspective on a separate scale. Event tracks are separate; click a swing to inspect its frame.</p>
+      <div id="moment" aria-live="polite" aria-label="Frame-by-frame breakdown"></div>
+    </div>
+    <section id="reviewPanel" class="panel" hidden aria-live="polite">
+      <div class="head"><h2>Player WPA review</h2><label>Sort<select id="reviewSort"><option value="severity">Largest drop</option><option value="time">Chronological</option></select></label></div>
+      <p class="muted small">Heuristic frame context, not proof of cause or fault. Items are context only.</p>
+      <div id="reviewStatus" role="status"></div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+    <div class="panel"><div class="head"><h2>Biggest swings (top 5)</h2><label>Sort<select id="swingSort"><option value="magnitude">Magnitude</option><option value="time">Chronological</option></select></label></div><div id="swings" class="swing-grid"></div></div>
+    <div class="panel"><a href="/explore#draft-suggester">Find draft and item suggestions in the Draft suggester</a></div>
+    <div class="panel rosters"><div><h2 class="blue">Blue team</h2><table id="blueTeam"></table></div><div><h2 class="red">Red team</h2><table id="redTeam"></table></div></div>
+  </div>
+</main>
+<script src="/champion-icons.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SERVERS = ["NA1","EUW1","EUN1","KR","JP1","BR1","LA1","LA2","OC1","TR1","RU","PH2","SG2","TH2","TW2","VN2"];
+for (const s of SERVERS) { const o = document.createElement("option"); o.value = o.textContent = s; $("server").append(o); }
+$("server").value = "NA1";
+let data = null, hoverIndex = null, focusIndex = null, playerData = null, iconCatalog = null;
+let reviewData = null, reviewRequest = 0;
+const playerCache = new Map();
+const NS = "http://www.w3.org/2000/svg", W = 1000, H = 380, L = 55, R = 20, T = 55, B = 70;
+
+function el(parent, name, attrs, text) {
+  const n = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  parent.append(n); return n;
+}
+const pct = p => (p * 100).toFixed(1) + "%";
+const signed = v => v === null || v === undefined ? "-" : (v > 0 ? "+" : "") + Math.round(v).toLocaleString();
+const pp = v => `${v >= 0 ? "+" : ""}${(v * 100).toFixed(2)} pp`;
+const selectedPlayer = () => playerData && playerData.players.find(p => String(p.participant_id) === $("view").value);
+const clock = ms => ms == null ? "time unavailable" : `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}.${String(ms % 1000).padStart(3, "0")}`;
+
+const REGIONS = {NA:"NA1", EUW:"EUW1", EUNE:"EUN1", EUN:"EUN1", OCE:"OC1", OC:"OC1",
+  BR:"BR1", LAN:"LA1", LAS:"LA2", TR:"TR1", JP:"JP1", PH:"PH2", SG:"SG2", TH:"TH2", TW:"TW2", VN:"VN2"};
+function parseMatchUrl(value) {
+  let url;
+  try { url = new URL(value); } catch (_) { return null; }
+  if (!["https:", "http:"].includes(url.protocol) || !["lolprofile.net", "www.lolprofile.net"].includes(url.hostname.toLowerCase())) return null;
+  const parts = decodeURIComponent(url.pathname).split("/").filter(Boolean);
+  const marker = parts.findIndex(p => /^(match|matches|game|games)$/i.test(p));
+  const query = Object.fromEntries([...url.searchParams].map(([k, v]) => [k.toLowerCase(), v]));
+  const matchPart = marker >= 0 ? parts.slice(marker + 1).join("/") : "";
+  const candidate = query.matchid || query.match_id || query.gameid || query.game_id || matchPart;
+  const prefixed = candidate.match(/(?:^|[^a-z0-9])([a-z0-9]+)[_-](\d{5,15})(?:$|[^0-9])/i);
+  const rawRegion = prefixed ? prefixed[1] : (query.region || query.server || query.platform || parts.find(p => SERVERS.includes(p.toUpperCase()) || REGIONS[p.toUpperCase()]) || "");
+  const region = REGIONS[rawRegion.toUpperCase()] || rawRegion.toUpperCase();
+  const numeric = prefixed ? prefixed[2] : (candidate.match(/(?:^|[\/_-])(\d{5,15})(?:$|[\/_-])/) || [])[1];
+  return SERVERS.includes(region) && numeric ? {id: `${region}_${numeric}`, region} : null;
+}
+const gameInput = document.querySelector('input[name="game_id"]');
+gameInput.addEventListener("input", () => {
+  if (!/^https?:\/\//i.test(gameInput.value.trim())) { $("parseStatus").textContent = ""; return; }
+  try {
+    const parsed = parseMatchUrl(gameInput.value.trim());
+    if (parsed) { gameInput.value = parsed.id; $("server").value = parsed.region; $("parseStatus").textContent = `Detected ${parsed.id}.`; }
+    else $("parseStatus").textContent = "Could not identify a match and region in this URL. Paste a match ID instead.";
+  } catch (_) { $("parseStatus").textContent = "Invalid match URL. Paste a match ID instead."; }
+});
+$("findMatch").addEventListener("click", () => $("findDialog").showModal());
+$("closeFind").addEventListener("click", () => $("findDialog").close());
+
+function draw() {
+  const svg = $("chart"); svg.replaceChildren();
+  const s = data.series, maxMin = Math.max(1, s[s.length - 1].minute);
+  const x = m => L + (W - L - R) * m / maxMin, y = p => T + (H - T - B) * (1 - p);
+  const player = selectedPlayer();
+  for (const p of [0, .25, .5, .75, 1]) {
+    el(svg, "line", {x1: L, x2: W - R, y1: y(p), y2: y(p), stroke: p === .5 ? "#8794ab" : "#2d3b52", "stroke-dasharray": p === .5 ? "6 4" : ""});
+    el(svg, "text", {x: 8, y: y(p) + 4, fill: "#aab6c9", "font-size": 13}, Math.round(p * 100) + "%");
+  }
+  for (let m = 0; m <= maxMin; m += Math.max(1, Math.ceil(maxMin / 12)))
+    el(svg, "text", {x: x(m), y: H - 14, fill: "#aab6c9", "font-size": 13, "text-anchor": "middle"}, m + "m");
+  if ($("goldToggle").checked) {
+    const g = s.map(p => p.gold_diff || 0), top = Math.max(1, ...g.map(Math.abs)), gy = v => y(.5 + .45 * v / top);
+    el(svg, "polyline", {points: s.map(p => `${x(p.minute)},${gy(p.gold_diff || 0)}`).join(" "), fill: "none", stroke: "#f3be6c", "stroke-width": 2, "stroke-dasharray": "5 3"});
+    el(svg, "text", {x: W - R - 4, y: T + (player ? 29 : 14), fill: "#f3be6c", "font-size": 12, "text-anchor": "end"}, `Gold diff overlay (±${Math.round(top).toLocaleString()} at edges)`);
+  }
+  el(svg, "polyline", {points: s.map(p => `${x(p.minute)},${y(p.blue_win_prob)}`).join(" "), fill: "none", stroke: "#5aa9ff", "stroke-width": 3});
+  el(svg, "polyline", {points: s.map(p => `${x(p.minute)},${y(p.red_win_prob)}`).join(" "), fill: "none", stroke: "#ff6b6b", "stroke-width": 2, opacity: .7});
+  if (player) {
+    const sign = player.team_id === 100 ? 1 : -1, series = player.series;
+    const limit = Math.max(.01, ...series.map(p => Math.abs(p.cumulative_player_wpa)));
+    el(svg, "polyline", {points:series.map(p => `${x(p.minute)},${y(.5 + .45 * sign * p.cumulative_player_wpa / limit)}`).join(" "), fill:"none", stroke:"#74d5d0", "stroke-width":3, "stroke-dasharray":"7 4"});
+    el(svg, "text", {x:W-R-4, y:T+14, fill:"#74d5d0", "font-size":12, "text-anchor":"end"}, `Player WPA own-team scale: ±${(limit*100).toFixed(1)} pp`);
+  }
+  el(svg, "text", {x:4, y:20, fill:"#5aa9ff", "font-size":11}, "BLUE");
+  el(svg, "text", {x:4, y:H-B+22, fill:"#ff6b6b", "font-size":11}, "RED");
+  s.forEach((p, index) => {
+    const counts = {blue:0, red:0};
+    p.events.filter(e => e.team === "blue" || e.team === "red").forEach(e => {
+      const n = counts[e.team]++, em = e.timestamp_ms == null ? p.minute : e.timestamp_ms / 60000;
+      const anchor = Math.max(L, Math.min(W-R, x(em))), offset = Math.floor(n / 3)*9;
+      const dot = el(svg, "circle", {cx:Math.max(L, Math.min(W-R, anchor + (anchor + offset <= W-R ? offset : -offset))), cy:e.team === "blue" ? 14 + (n % 3)*11 : H-B+12 + (n % 3)*11,
+        r:4, fill:e.team === "blue" ? "#5aa9ff" : "#ff6b6b", tabindex:0, role:"button", "data-index":index, "aria-label":`${clock(e.timestamp_ms)} ${e.label}`});
+      el(dot, "title", {}, `${clock(e.timestamp_ms)} ${e.label}`);
+    });
+  });
+  const active = hoverIndex === null ? focusIndex : hoverIndex;
+  if (active !== null) {
+    const p = s[active];
+    el(svg, "line", {x1: x(p.minute), x2: x(p.minute), y1: T, y2: H - B, stroke: "#74d5d0"});
+    el(svg, "circle", {cx: x(p.minute), cy: y(p.blue_win_prob), r: 5, fill: "#74d5d0"});
+    if (player && player.series[active]) {
+      const sign = player.team_id === 100 ? 1 : -1;
+      const limit = Math.max(.01, ...player.series.map(point => Math.abs(point.cumulative_player_wpa)));
+      el(svg, "circle", {cx: x(p.minute), cy: y(.5 + .45 * sign * player.series[active].cumulative_player_wpa / limit),
+        r: 6, fill: "#74d5d0", stroke: "#0c1525", "stroke-width": 2});
+    }
+  }
+}
+
+function showTip(index, clientX, clientY) {
+  const p = data.series[index], tip = $("tip");
+  tip.replaceChildren();
+  const add = (tag, text, parent = tip) => { const n = document.createElement(tag); n.textContent = text; parent.append(n); return n; };
+  add("strong", `Frame ${clock(p.timestamp_ms)}`);
+  add("div", `Blue ${pct(p.blue_win_prob)} / Red ${pct(p.red_win_prob)}`);
+  const player = selectedPlayer();
+  if (player) {
+    const point = player.series[index], sign = player.team_id === 100 ? 1 : -1;
+    add("div", `Player: ${pp(sign*point.player_wpa_delta)} · cumulative ${pp(sign*point.cumulative_player_wpa)}`);
+    add("div", `Team swing ${pp(sign*point.team_wpa_delta)}`);
+  }
+  add("div", "Click to inspect this frame.");
+  tip.hidden = false;
+  const box = $("wrap").getBoundingClientRect();
+  tip.style.left = Math.max(0, Math.min(box.width - tip.offsetWidth, clientX - box.left + 14)) + "px";
+  tip.style.top = Math.max(0, clientY - box.top - 20) + "px";
+}
+
+function nearest(clientX) {
+  const rect = $("chart").getBoundingClientRect(), vx = (clientX - rect.left) * W / rect.width;
+  const maxMin = Math.max(1, data.series[data.series.length - 1].minute), m = (vx - L) / (W - L - R) * maxMin;
+  let best = 0;
+  data.series.forEach((p, i) => { if (Math.abs(p.minute - m) < Math.abs(data.series[best].minute - m)) best = i; });
+  return best;
+}
+$("chart").addEventListener("mousemove", e => { if (!data) return; const index = nearest(e.clientX); if (hoverIndex !== index) { hoverIndex = index; draw(); } showTip(index, e.clientX, e.clientY); });
+$("chart").addEventListener("mouseleave", () => { hoverIndex = null; $("tip").hidden = true; if (data) draw(); });
+$("chart").addEventListener("click", e => { if (data) focus(e.target.hasAttribute("data-index") ? Number(e.target.getAttribute("data-index")) : nearest(e.clientX)); });
+$("chart").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute("data-index")) { e.preventDefault(); focus(Number(e.target.getAttribute("data-index"))); } });
+$("goldToggle").addEventListener("change", () => data && draw());
+$("view").addEventListener("change", () => {
+  reviewRequest++; reviewData = null; $("reviewPanel").hidden = true;
+  $("reviewButton").disabled = !selectedPlayer();
+  hoverIndex = null; $("tip").hidden = true;
+  if (data) { draw(); if (focusIndex !== null) renderMoment(); }
+});
+
+function addIcon(parent, kind, value, className = "") {
+  const src = iconCatalog && DataDragonIcons.url(iconCatalog, kind, value);
+  if (!src) return;
+  const img = document.createElement("img");
+  img.className = className; img.alt = "";
+  img.src = src;
+  img.addEventListener("error", () => { img.hidden = true; $("iconStatus").textContent = "Some Data Dragon icons are unavailable."; });
+  parent.append(img);
+}
+function eventText(e) {
+  return `${clock(e.timestamp_ms)} — ${e.team ? e.team.toUpperCase() + ": " : ""}${e.label}${e.assisters && e.assisters.length ? ` (assists: ${e.assisters.join(", ")})` : ""}`;
+}
+function renderMoment() {
+  const p = data.series[focusIndex], box = $("moment");
+  box.replaceChildren();
+  const add = (parent, tag, className, text) => {
+    const node = document.createElement(tag); node.className = className;
+    if (text !== undefined) node.textContent = text;
+    parent.append(node); return node;
+  };
+  const card = add(box, "div", "moment-card");
+  const header = add(card, "div", "moment-header");
+  add(header, "h2", "", `Minute ${Math.floor(p.minute)}`);
+  add(header, "span", "moment-delta", `${p.wpa_delta >= 0 ? "+" : ""}${(p.wpa_delta * 100).toFixed(1)} pp`);
+  const labels = add(card, "div", "probability-labels");
+  add(labels, "span", "blue", `Blue ${pct(p.blue_win_prob)}`);
+  add(labels, "span", "red", `Red ${pct(p.red_win_prob)}`);
+  const bar = add(card, "div", "probability-bar");
+  bar.setAttribute("aria-hidden", "true");
+  add(bar, "span", "").style.width = `${Math.max(0, Math.min(100, p.blue_win_prob * 100))}%`;
+  const metrics = add(card, "dl", "moment-metrics");
+  for (const [label, value] of [["Gold difference", p.gold_diff], ["XP difference", p.xp_diff],
+    ["Legendary gold difference", p.legendary_gold_diff], ["CS difference", p.cs_diff]]) {
+    const metric = add(metrics, "div", "");
+    add(metric, "dt", "", label); add(metric, "dd", "", signed(value));
+  }
+  const section = (heading, events, renderRow) => {
+    const container = add(card, "section", "moment-section");
+    add(container, "h3", "", heading);
+    if (!events.length) { add(container, "div", "muted small", "None recorded"); return; }
+    const list = add(container, "ul", "moment-list");
+    events.forEach(event => renderRow(add(list, "li", ""), event));
+  };
+  const portrait = (parent, champion) => {
+    const node = add(parent, "span", "portrait", champion ? champion.slice(0, 1) : "?");
+    node.setAttribute("aria-hidden", "true");
+    if (champion) addIcon(node, "champion", champion);
+  };
+  section("Combat events", p.events.filter(e => e.type === "kill"), (li, e) => {
+    li.className = "combat-row";
+    const actor = (champion, team) => {
+      const container = add(li, "span", "combat-actor");
+      portrait(container, champion);
+      add(container, "span", team || "", champion || "Unknown");
+    };
+    actor(e.killer, e.team);
+    add(li, "span", "combat-icon", "⚔");
+    actor(e.victim, e.victim_team);
+    li.title = eventText(e);
+  });
+  section("Item completions", p.events.filter(e => e.type === "item"), (li, e) => {
+    li.className = "item-row";
+    portrait(li, e.champion);
+    const copy = add(li, "div", "item-copy");
+    add(copy, "span", e.team || "", e.champion || "Unknown champion");
+    add(copy, "span", "muted", e.item_name || `Item ${e.item_id}`);
+    if (e.item_id) addIcon(li, "item", e.item_id, "item-icon");
+    li.title = eventText(e);
+  });
+  const otherEvents = p.events.filter(e => e.type !== "kill" && e.type !== "item");
+  if (otherEvents.length) section("Other events", otherEvents, (li, e) => {
+    add(li, "span", e.team || "", e.label); li.title = eventText(e);
+  });
+  const details = document.createElement("details"), heading = document.createElement("summary");
+  heading.textContent = "Detailed feature and attribution deltas"; details.append(heading);
+  const caveat = document.createElement("p"); caveat.className = "muted small";
+  caveat.textContent = "Feature changes are Blue minus Red, not model contributions. Event times are Match-v5 timestamps when available; frame-only events have no exact timestamp. Item completions are context only."; details.append(caveat);
+  const feature = document.createElement("p");
+  const deltas = Object.entries(p.feature_deltas).map(([name, value]) => `${name}: ${value > 0 ? "+" : ""}${Number(value.toFixed(2))}`);
+  feature.textContent = deltas.length ? deltas.join(" · ") : "No changed features available."; details.append(feature);
+  const player = selectedPlayer();
+  if (player) {
+    const point = player.series[focusIndex], b = point.breakdown, sign = player.team_id === 100 ? 1 : -1;
+    const attr = document.createElement("p");
+    attr.textContent = `Player own-team WPA ${pp(sign*point.player_wpa_delta)}: event ${pp(sign*b.event)}, economy ${pp(sign*b.economy)}, reconciliation ${pp(sign*b.reconciliation)}.${b.fallback_gold_weighting ? " Fallback: weighted by current gold, not individual impact." : ""}`;
+    details.append(attr);
+  }
+  box.append(details);
+}
+function renderSwings() {
+  const sw = $("swings"); sw.replaceChildren();
+  const swings = [...data.swings].sort((a,b) => $("swingSort").value === "time"
+    ? a.timestamp_ms - b.timestamp_ms : Math.abs(b.wpa_delta) - Math.abs(a.wpa_delta));
+  for (const swing of swings) {
+    const index = data.series.findIndex(p => p.timestamp_ms === swing.timestamp_ms);
+    const card = document.createElement("button"); card.type = "button"; card.className = "swing-card" + (index === focusIndex ? " active" : "");
+    card.setAttribute("aria-pressed", String(index === focusIndex));
+    const title = document.createElement("strong");
+    title.textContent = `${clock(swing.timestamp_ms)} frame · ${swing.wpa_delta >= 0 ? "Blue" : "Red"} +${(Math.abs(swing.wpa_delta)*100).toFixed(1)} pp`;
+    const content = document.createElement("span"); content.className = "muted small";
+    content.textContent = swing.events.length ? swing.events.slice(0, 3).map(eventText).join(" · ") : "No notable events recorded.";
+    card.append(title, content); card.addEventListener("click", () => focus(index)); sw.append(card);
+  }
+}
+function focus(index) {
+  if (index < 0) return;
+  focusIndex = index; hoverIndex = null; $("tip").hidden = true;
+  draw(); renderMoment(); renderSwings(); if (reviewData) renderReview();
+}
+$("swingSort").addEventListener("change", () => { if (data) renderSwings(); });
+
+function renderReview() {
+  const list = $("reviewList"); list.replaceChildren();
+  const swings = [...reviewData.swings].sort((a, b) => $("reviewSort").value === "time"
+    ? a.timestamp_ms - b.timestamp_ms : a.drop - b.drop || a.timestamp_ms - b.timestamp_ms);
+  for (const swing of swings) {
+    const index = data.series.findIndex(point => point.timestamp_ms === swing.timestamp_ms);
+    const entry = document.createElement("article"); entry.className = "review-entry";
+    const button = document.createElement("button"); button.type = "button";
+    button.className = index === focusIndex ? "active" : "";
+    button.setAttribute("aria-pressed", String(index === focusIndex));
+    button.textContent = `${clock(swing.timestamp_ms)} frame · ${pp(swing.drop)} (${pp(swing.before)} to ${pp(swing.after)})`;
+    button.disabled = index < 0;
+    button.addEventListener("click", () => {
+      focus(index);
+      $("chart").scrollIntoView({behavior: "smooth", block: "center"});
+    });
+    const summary = document.createElement("p"); summary.textContent = swing.summary;
+    const details = document.createElement("details"), heading = document.createElement("summary");
+    heading.textContent = "Details"; details.append(heading);
+    const add = text => { const p = document.createElement("p"); p.className = "muted small"; p.textContent = text; details.append(p); };
+    const a = swing.attribution;
+    add(`Attribution: event ${pp(a.event)} · economy ${pp(a.economy)} · reconciliation ${pp(a.reconciliation)}${a.fallback_gold_weighting ? " · gold-weight fallback" : ""}.`);
+    const economy = Object.entries(swing.relative_economy_delta).map(([name, value]) => `${name.replaceAll("_", " ")} ${signed(value)}`);
+    add(economy.length ? `Change in gain versus role opponent #${swing.role_opponent_id}: ${economy.join(" · ")}.` : "Role-economy comparison unavailable.");
+    const actor = id => {
+      if (!id) return "Unknown";
+      const p = playerData.players.find(player => player.participant_id === id);
+      return p && p.champion ? `${p.champion} (#${id})` : `Player #${id}`;
+    };
+    add(swing.events.length ? swing.events.map(e => `${clock(e.timestamp_ms)} ${e.label} (killer ${actor(e.killer_id)}${e.type === "CHAMPION_KILL" ? `, victim ${actor(e.victim_id)}` : ""}, assists ${e.assister_ids.length ? e.assister_ids.map(actor).join(", ") : "none"})`).join(" · ") : "No combat or objective events recorded in this frame.");
+    if (swing.item_context.length) add(`Item context only: ${swing.item_context.map(item => item.label).join(", ")}.`);
+    add(swing.caveat);
+    entry.append(button, summary, details); list.append(entry);
+  }
+}
+$("reviewSort").addEventListener("change", () => { if (reviewData) renderReview(); });
+$("reviewButton").addEventListener("click", async () => {
+  const result = data, player = selectedPlayer();
+  if (!result || !player) return;
+  const request = ++reviewRequest;
+  reviewData = null; $("reviewPanel").hidden = false; $("reviewList").replaceChildren();
+  $("reviewStatus").textContent = "Reviewing cached match frames...";
+  $("reviewButton").disabled = true;
+  try {
+    const url = `/api/match-chart/${encodeURIComponent(result.match.match_id)}/players/${player.participant_id}/review?server=${encodeURIComponent(result.match.server)}`;
+    const response = await fetch(url);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail || response.statusText);
+    if (request !== reviewRequest || data !== result) return;
+    reviewData = body;
+    $("reviewStatus").textContent = body.swings.length ? `${body.swings.length} downward interval(s), at least ${body.threshold_pp} pp.` : `No downward intervals of at least ${body.threshold_pp} pp.`;
+    renderReview();
+  } catch (error) {
+    if (request === reviewRequest && data === result) $("reviewStatus").textContent = `Review unavailable: ${error.message}`;
+  } finally {
+    if (request === reviewRequest && data === result) $("reviewButton").disabled = !selectedPlayer();
+  }
+});
+
+async function loadIcons(result) {
+  iconCatalog = null;
+  try {
+    const catalog = await DataDragonIcons.load(result.match.patch);
+    if (data !== result) return;
+    iconCatalog = catalog;
+    if (focusIndex !== null) renderMoment();
+  } catch (error) { if (data === result) $("iconStatus").textContent = `Icons unavailable: ${error.message}.`; }
+}
+
+function roster(table, players) {
+  table.replaceChildren();
+  for (const p of players) {
+    const tr = document.createElement("tr");
+    for (const v of [p.role || "-", p.champion || "?"]) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
+    table.append(tr);
+  }
+}
+
+function render(result) {
+  data = result; playerData = null; hoverIndex = null; focusIndex = 0;
+  reviewRequest++; reviewData = null; $("reviewPanel").hidden = true; $("reviewButton").disabled = true;
+  $("moment").replaceChildren(); $("iconStatus").textContent = "";
+  $("view").replaceChildren(new Option("None", ""));
+  $("view").disabled = true; $("goldToggle").disabled = false;
+  $("playerStatus").textContent = "Loading player attribution…";
+  const m = result.match;
+  $("title").textContent = `${m.match_id} (${m.server})`;
+  const w = $("winner");
+  if (m.blue_win === null || m.blue_win === undefined) { w.hidden = true; } else {
+    w.hidden = false; w.textContent = (m.blue_win ? "Blue" : "Red") + " won"; w.className = "badge " + (m.blue_win ? "blue" : "red");
+  }
+  $("meta").textContent = `Patch ${m.patch || "?"} · ${m.duration_minutes} min · source: ${m.source}`;
+  $("warning").textContent = result.warning || "";
+  renderSwings();
+  roster($("blueTeam"), m.blue_team); roster($("redTeam"), m.red_team);
+  $("result").hidden = false; draw(); renderMoment();
+  loadPlayers(result);
+  loadIcons(result);
+}
+
+async function loadPlayers(result) {
+  const id = result.match.match_id;
+  try {
+    let attribution = playerCache.get(id);
+    if (!attribution) {
+      const response = await fetch(`/api/match-chart/${encodeURIComponent(id)}/player-wpa?server=${encodeURIComponent(result.match.server)}`);
+      if (!response.ok) {
+        const body = await response.json();
+        throw new Error(body.detail || response.statusText);
+      }
+      attribution = await response.json();
+      playerCache.set(id, attribution);
+    }
+    if (data !== result) return;
+    playerData = attribution;
+    for (const player of attribution.players) {
+      const team = player.team_id === 100 ? "Blue" : "Red";
+      const role = player.role === "UTILITY" ? "SUPPORT" : (player.role || "UNKNOWN");
+      $("view").add(new Option(`${team} ${role} — ${player.champion || "?"}`, player.participant_id));
+    }
+    $("view").disabled = false;
+    $("playerStatus").textContent = "Player WPA is heuristic and reconciles to the match swing.";
+  } catch (error) {
+    if (data === result) $("playerStatus").textContent = `Player attribution unavailable: ${error.message}`;
+  }
+}
+
+$("lookup").addEventListener("submit", async event => {
+  event.preventDefault();
+  await requestChart("/api/match-chart", {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({game_id:event.target.game_id.value.trim(),server:$("server").value})});
+});
+$("recentLookup").addEventListener("submit", async event => {
+  event.preventDefault();
+  const query = new URLSearchParams({riot_id:event.target.riot_id.value.trim(),server:$("server").value});
+  $("recentStatus").textContent = "Searching cached ranked matches…";
+  const result = await requestChart(`/api/match-chart/recent?${query}`, {});
+  if (result) $("recentStatus").textContent = `Loaded the most recent cached ranked match for ${event.target.riot_id.value.trim()}.`;
+});
+
+async function requestChart(url, options) {
+  data = null; playerData = null;
+  reviewRequest++; reviewData = null; $("reviewButton").disabled = true; $("reviewPanel").hidden = true;
+  $("error").textContent = ""; $("result").hidden = true; $("tip").hidden = true;
+  $("spinner").hidden = false; $("go").disabled = true; $("recentGo").disabled = true;
+  try {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+      let detail = response.statusText;
+      try { const b = await response.json(); detail = typeof b.detail === "string" ? b.detail : JSON.stringify(b.detail); } catch (_) {}
+      const hint = {404: "Match not found. Check the ID and server.", 429: "Rate limited by Riot. Wait a moment and retry.",
+        503: "Riot API key missing or expired.", 422: "This match cannot be charted."}[response.status];
+      if (url.includes("/recent")) throw new Error(detail);
+      throw new Error(hint && !detail.includes(hint) ? `${hint}\n${detail}` : detail);
+    }
+    const result = await response.json();
+    render(result);
+    return result;
+  } catch (error) { $("error").textContent = error.message; $("recentStatus").textContent = ""; return null; }
+  finally { $("spinner").hidden = true; $("go").disabled = false; $("recentGo").disabled = false; }
+}
+</script>
+</body>
+</html>

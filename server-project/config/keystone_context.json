@@ -1,0 +1,73 @@
+{
+  "_verified_patches": ["16.22", "16.23"],
+  "8021": {
+    "mechanic": "Fleet Footwork provides a heal and movement speed after an energized attack.",
+    "archetypes": {
+      "Poke / Ranged Harass": "Sustain and movement speed may help recover from poke and disengage after short trades.",
+      "All-In / Burst": "Movement speed may help create distance, but does not guarantee escape.",
+      "Sustained Duelist / Skirmisher": "The heal may help between exchanges; sustained combat can favor other keystones.",
+      "Frontline / Tank": "Sustain can support repeated trades, but the lane may demand sustained damage.",
+      "Scaling / Farm Lane": "Sustain and movement speed can support safer farming."
+    }
+  },
+  "8008": {
+    "mechanic": "Lethal Tempo rewards repeated attacks with attack speed.",
+    "archetypes": {
+      "Poke / Ranged Harass": "Its repeated-attack benefit requires opportunities to stay in range.",
+      "All-In / Burst": "Extended exchanges can use attack speed, but burst may end a fight quickly.",
+      "Sustained Duelist / Skirmisher": "Repeated attacks are more accessible in sustained exchanges.",
+      "Frontline / Tank": "Longer fights can create opportunities for repeated attacks.",
+      "Scaling / Farm Lane": "Its value depends on whether extended exchanges occur."
+    }
+  },
+  "8010": {
+    "mechanic": "Conqueror builds stacks during combat and rewards sustained exchanges.",
+    "archetypes": {
+      "Sustained Duelist / Skirmisher": "Longer exchanges provide more opportunity to build stacks.",
+      "Frontline / Tank": "Long fights can provide time to build stacks.",
+      "Poke / Ranged Harass": "Short exchanges may limit opportunities to build stacks."
+    }
+  },
+  "8112": {
+    "mechanic": "Electrocute deals bonus adaptive damage after three separate attacks or abilities in a short window."
+  },
+  "8128": {
+    "mechanic": "Dark Harvest deals adaptive damage to low-health champions and collects souls."
+  },
+  "9923": {
+    "mechanic": "Hail of Blades gives attack speed and bonus true damage for the first three attacks against enemy champions."
+  },
+  "8351": {
+    "mechanic": "Glacial Augment creates slowing rays after immobilizing an enemy champion."
+  },
+  "8360": {
+    "mechanic": "Unsealed Spellbook allows summoner spell swaps outside combat."
+  },
+  "8369": {
+    "mechanic": "First Strike rewards initiating champion combat with bonus damage and gold."
+  },
+  "8005": {
+    "mechanic": "Press the Attack rewards three consecutive attacks with bonus damage and damage amplification."
+  },
+  "8437": {
+    "mechanic": "Grasp of the Undying periodically empowers an attack to deal damage, heal, and increase maximum health."
+  },
+  "8439": {
+    "mechanic": "Aftershock grants defenses after immobilizing an enemy champion, followed by area damage."
+  },
+  "8465": {
+    "mechanic": "Guardian shields the user and a nearby or targeted ally when sufficient damage is taken."
+  },
+  "8214": {
+    "mechanic": "Summon Aery damages enemies or shields allies in response to attacks and abilities."
+  },
+  "8229": {
+    "mechanic": "Arcane Comet sends a damaging comet after an ability hits a champion."
+  },
+  "8230": {
+    "mechanic": "Stormraider's Surge grants movement speed and slow resistance after a burst of damage."
+  },
+  "8992": {
+    "mechanic": "Deathfire Touch applies a damage-over-time effect after an ability damages a champion."
+  }
+}

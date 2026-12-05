@@ -1,0 +1,11 @@
+{
+  "activePlayer": {"riotId": "Blue#TEST"},
+  "gameData": {"gameTime": 60},
+  "allPlayers": [
+    {"riotId": "Blue#TEST", "summonerName": "Blue", "team": "ORDER", "position": "TOP", "level": 4,
+     "scores": {"kills": 1, "assists": 0, "creepScore": 20}, "items": []},
+    {"riotId": "Red#TEST", "summonerName": "Red", "team": "CHAOS", "position": "TOP", "level": 3,
+     "scores": {"kills": 0, "assists": 1, "creepScore": 15}, "items": []}
+  ],
+  "events": {"Events": [{"EventID": 0, "EventName": "GameStart", "EventTime": 0}]}
+}

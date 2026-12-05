@@ -1,0 +1,4320 @@
+{
+  "patch": "16.23.1",
+  "items": {
+    "1001": {
+      "name": "Boots",
+      "total_gold": 300,
+      "legendary": false
+    },
+    "1004": {
+      "name": "Faerie Charm",
+      "total_gold": 200,
+      "legendary": false
+    },
+    "1006": {
+      "name": "Rejuvenation Bead",
+      "total_gold": 300,
+      "legendary": false
+    },
+    "1011": {
+      "name": "Giant's Belt",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "1018": {
+      "name": "Cloak of Agility",
+      "total_gold": 600,
+      "legendary": false
+    },
+    "1026": {
+      "name": "Blasting Wand",
+      "total_gold": 850,
+      "legendary": false
+    },
+    "1027": {
+      "name": "Sapphire Crystal",
+      "total_gold": 300,
+      "legendary": false
+    },
+    "1028": {
+      "name": "Ruby Crystal",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "1029": {
+      "name": "Cloth Armor",
+      "total_gold": 300,
+      "legendary": false
+    },
+    "1031": {
+      "name": "Chain Vest",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "1033": {
+      "name": "Null-Magic Mantle",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "1035": {
+      "name": "Emberknife",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1036": {
+      "name": "Long Sword",
+      "total_gold": 350,
+      "legendary": false
+    },
+    "1037": {
+      "name": "Pickaxe",
+      "total_gold": 875,
+      "legendary": false
+    },
+    "1038": {
+      "name": "B. F. Sword",
+      "total_gold": 1300,
+      "legendary": false
+    },
+    "1039": {
+      "name": "Hailblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1040": {
+      "name": "Obsidian Edge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1042": {
+      "name": "Dagger",
+      "total_gold": 250,
+      "legendary": false
+    },
+    "1043": {
+      "name": "Recurve Bow",
+      "total_gold": 700,
+      "legendary": false
+    },
+    "1052": {
+      "name": "Amplifying Tome",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "1053": {
+      "name": "Vampiric Scepter",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "1054": {
+      "name": "Doran's Shield",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1055": {
+      "name": "Doran's Blade",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1056": {
+      "name": "Doran's Ring",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "1057": {
+      "name": "Negatron Cloak",
+      "total_gold": 850,
+      "legendary": false
+    },
+    "1058": {
+      "name": "Needlessly Large Rod",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "1082": {
+      "name": "Dark Seal",
+      "total_gold": 350,
+      "legendary": false
+    },
+    "1083": {
+      "name": "Cull",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1086": {
+      "name": "Doran's Bow",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "1090": {
+      "name": "Quest: Top",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1091": {
+      "name": "Quest: Mid",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1092": {
+      "name": "Quest: Bot",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1093": {
+      "name": "Quest: Support",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1094": {
+      "name": "Quest: Jungle",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1101": {
+      "name": "Scorchclaw Pup",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1102": {
+      "name": "Gustwalker Hatchling",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1103": {
+      "name": "Mosstomper Seedling",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1104": {
+      "name": "Eye of the Herald",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1105": {
+      "name": "Mosstomper Seedling",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1106": {
+      "name": "Gustwalker Hatchling",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1107": {
+      "name": "Scorchclaw Pup",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1111": {
+      "name": "Jarvan I's",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1120": {
+      "name": "Doran's Helm",
+      "total_gold": 450,
+      "legendary": false
+    },
+    "1200": {
+      "name": "Top Lane Quest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1201": {
+      "name": "Mid Lane Quest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1202": {
+      "name": "Bot Lane Quest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1203": {
+      "name": "Support Quest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1204": {
+      "name": "Jungle Quest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1205": {
+      "name": "Jungle Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1206": {
+      "name": "Mid Lane Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1207": {
+      "name": "Bot Lane Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1208": {
+      "name": "Support Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1209": {
+      "name": "Jungle Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1210": {
+      "name": "Jungle Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1211": {
+      "name": "Jungle Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1220": {
+      "name": "Unleashed Teleport (Top Lane Quest Reward)",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1221": {
+      "name": "Top Lane Quest Reward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1222": {
+      "name": "Top Lane Quest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "123430": {
+      "name": "Rite of Ruin",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "124011": {
+      "name": "Sword of Blossoming Dawn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "126697": {
+      "name": "Hubris",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1500": {
+      "name": "Penetrating Bullets",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1501": {
+      "name": "Fortification",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1502": {
+      "name": "Reinforced Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1503": {
+      "name": "Warden's Eye",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1504": {
+      "name": "Vanguard",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1505": {
+      "name": "Reinforced Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1506": {
+      "name": "Reinforced Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1507": {
+      "name": "Overcharged",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1508": {
+      "name": "Anti-tower Socks",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1509": {
+      "name": "Gusto",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1510": {
+      "name": "Phreakish Gusto",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1511": {
+      "name": "Super Mech Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1512": {
+      "name": "Super Mech Power Field",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1515": {
+      "name": "Turret Plating",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1516": {
+      "name": "Structure Bounty",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1517": {
+      "name": "Structure Bounty",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1518": {
+      "name": "Structure Bounty",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1519": {
+      "name": "Structure Bounty",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1520": {
+      "name": "OvererchargedHA",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1521": {
+      "name": "Fortification",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1522": {
+      "name": "Tower Power-Up",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1523": {
+      "name": "Overcharged",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "1524": {
+      "name": "Overgrowth",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2001": {
+      "name": "Recall",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2002": {
+      "name": "Enhanced Recall",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2003": {
+      "name": "Health Potion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2007": {
+      "name": "Disabled Recall",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2008": {
+      "name": "",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2010": {
+      "name": "Total Biscuit of Everlasting Will",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2015": {
+      "name": "Kircheis Shard",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2019": {
+      "name": "Steel Sigil",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "2020": {
+      "name": "The Brutalizer",
+      "total_gold": 1337,
+      "legendary": false
+    },
+    "2021": {
+      "name": "Tunneler",
+      "total_gold": 1150,
+      "legendary": false
+    },
+    "2022": {
+      "name": "Glowing Mote",
+      "total_gold": 250,
+      "legendary": false
+    },
+    "2031": {
+      "name": "Refillable Potion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2033": {
+      "name": "Corrupting Potion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2049": {
+      "name": "Guardian's Amulet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2050": {
+      "name": "Guardian's Shroud",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2051": {
+      "name": "Guardian's Horn",
+      "total_gold": 950,
+      "legendary": false
+    },
+    "2052": {
+      "name": "Poro-Snax",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2055": {
+      "name": "Control Ward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2056": {
+      "name": "Stealth Ward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2065": {
+      "name": "Shurelya's Battlesong",
+      "total_gold": 2200,
+      "legendary": true
+    },
+    "2138": {
+      "name": "Elixir of Iron",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2139": {
+      "name": "Elixir of Sorcery",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2140": {
+      "name": "Elixir of Wrath",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2141": {
+      "name": "Cappa Juice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2142": {
+      "name": "Juice of Power",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2143": {
+      "name": "Juice of Vitality",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2144": {
+      "name": "Juice of Haste",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2145": {
+      "name": "Lucky Dice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2146": {
+      "name": "Enhanced Lucky Dice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2147": {
+      "name": "Augment Level",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2150": {
+      "name": "Elixir of Skill",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2151": {
+      "name": "Elixir of Avarice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2152": {
+      "name": "Elixir of Force",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2161": {
+      "name": "Bandle Juice of Power",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2162": {
+      "name": "Bandle Juice of Vitality",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2163": {
+      "name": "Bandle Juice of Haste",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220000": {
+      "name": "Stat Bonus",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220001": {
+      "name": "Legendary Fighter Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220002": {
+      "name": "Legendary Marksman Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220003": {
+      "name": "Legendary Assassin Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220004": {
+      "name": "Legendary Mage Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220005": {
+      "name": "Legendary Tank Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220006": {
+      "name": "Legendary Support Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220007": {
+      "name": "Prismatic Item",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220008": {
+      "name": "Anvil Voucher",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220009": {
+      "name": "Gold Stat Anvil Voucher",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220010": {
+      "name": "Prismatic Stat Voucher",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220011": {
+      "name": "Bravery Voucher",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220012": {
+      "name": "Shardblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "220013": {
+      "name": "Poro-Snax",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221011": {
+      "name": "Giant's Belt",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221026": {
+      "name": "Blasting Wand",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221031": {
+      "name": "Chain Vest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221038": {
+      "name": "B. F. Sword",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221043": {
+      "name": "Recurve Bow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221053": {
+      "name": "Vampiric Scepter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221057": {
+      "name": "Negatron Cloak",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "221058": {
+      "name": "Needlessly Large Rod",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222022": {
+      "name": "Glowing Mote",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222051": {
+      "name": "Guardian's Horn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222065": {
+      "name": "Shurelya's Battlesong",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222141": {
+      "name": "Cappa Juice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222502": {
+      "name": "Unending Despair",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222503": {
+      "name": "Blackfire Torch",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222504": {
+      "name": "Kaenic Rookern",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222510": {
+      "name": "Dusk and Dawn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222512": {
+      "name": "Fiendhunter Bolts",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222517": {
+      "name": "Endless Hunger",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222522": {
+      "name": "Actualizer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222523": {
+      "name": "Hexoptics C44",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222524": {
+      "name": "Bandlepipes",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222525": {
+      "name": "Protoplasm Harness",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222526": {
+      "name": "Whispering Circlet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "222530": {
+      "name": "Diadem of Songs",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223001": {
+      "name": "Evenshroud",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223002": {
+      "name": "Trailblazer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223003": {
+      "name": "Archangel's Staff",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223004": {
+      "name": "Manamune",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223005": {
+      "name": "Ghostcrawlers",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223006": {
+      "name": "Berserker's Greaves",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223008": {
+      "name": "Gluttonous Greaves",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223009": {
+      "name": "Boots of Swiftness",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223011": {
+      "name": "Chemtech Putrifier",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223020": {
+      "name": "Sorcerer's Shoes",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223026": {
+      "name": "Guardian Angel",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223031": {
+      "name": "Infinity Edge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223032": {
+      "name": "Yun Tal Wildarrows",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223033": {
+      "name": "Mortal Reminder",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223036": {
+      "name": "Lord Dominik's Regards",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223039": {
+      "name": "Atma's Reckoning",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223040": {
+      "name": "Seraph's Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223042": {
+      "name": "Muramana",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223046": {
+      "name": "Phantom Dancer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223047": {
+      "name": "Plated Steelcaps",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223050": {
+      "name": "Zeke's Convergence",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223053": {
+      "name": "Sterak's Gage",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223057": {
+      "name": "Sheen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223065": {
+      "name": "Spirit Visage",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223067": {
+      "name": "Kindlegem",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223068": {
+      "name": "Sunfire Aegis",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223069": {
+      "name": "Void Immolation",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223071": {
+      "name": "Black Cleaver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223072": {
+      "name": "Bloodthirster",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223073": {
+      "name": "Experimental Hexplate",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223074": {
+      "name": "Ravenous Hydra",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223075": {
+      "name": "Thornmail",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223078": {
+      "name": "Trinity Force",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223084": {
+      "name": "Heartsteel",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223085": {
+      "name": "Runaan's Hurricane",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223087": {
+      "name": "Statikk Shiv",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223089": {
+      "name": "Rabadon's Deathcap",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223091": {
+      "name": "Wit's End",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223094": {
+      "name": "Rapid Firecannon",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223095": {
+      "name": "Stormrazor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223100": {
+      "name": "Lich Bane",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223102": {
+      "name": "Banshee's Veil",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223105": {
+      "name": "Aegis of the Legion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223107": {
+      "name": "Redemption",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223109": {
+      "name": "Knight's Vow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223110": {
+      "name": "Frozen Heart",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223111": {
+      "name": "Mercury's Treads",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223112": {
+      "name": "Guardian's Orb",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223115": {
+      "name": "Nashor's Tooth",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223116": {
+      "name": "Rylai's Crystal Scepter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223118": {
+      "name": "Malignance",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223119": {
+      "name": "Winter's Approach",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223121": {
+      "name": "Fimbulwinter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223124": {
+      "name": "Guinsoo's Rageblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223135": {
+      "name": "Void Staff",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223137": {
+      "name": "Cryptbloom",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223139": {
+      "name": "Mercurial Scimitar",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223142": {
+      "name": "Youmuu's Ghostblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223143": {
+      "name": "Randuin's Omen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223146": {
+      "name": "Hextech Gunblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223152": {
+      "name": "Hextech Rocketbelt",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223153": {
+      "name": "Blade of The Ruined King",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223156": {
+      "name": "Maw of Malmortius",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223157": {
+      "name": "Zhonya's Hourglass",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223158": {
+      "name": "Ionian Boots of Lucidity",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223161": {
+      "name": "Spear of Shojin",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223165": {
+      "name": "Morellonomicon",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223172": {
+      "name": "Zephyr",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223177": {
+      "name": "Guardian's Blade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223181": {
+      "name": "Hullbreaker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223184": {
+      "name": "Guardian's Hammer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223185": {
+      "name": "Guardian's Dirk",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223190": {
+      "name": "Locket of the Iron Solari",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223193": {
+      "name": "Gargoyle Stoneplate",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223222": {
+      "name": "Mikael's Blessing",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223302": {
+      "name": "Terminus",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223504": {
+      "name": "Ardent Censer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223508": {
+      "name": "Essence Reaver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223742": {
+      "name": "Dead Man's Plate",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223748": {
+      "name": "Titanic Hydra",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "223814": {
+      "name": "Edge of Night",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224004": {
+      "name": "Spectral Cutlass",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224005": {
+      "name": "Imperial Mandate",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224401": {
+      "name": "Force of Nature",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224403": {
+      "name": "The Golden Spatula",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224628": {
+      "name": "Horizon Focus",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224629": {
+      "name": "Cosmic Drive",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224633": {
+      "name": "Riftmaker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224636": {
+      "name": "Night Harvester",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224637": {
+      "name": "Demonic Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224644": {
+      "name": "Crown of the Shattered Queen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224645": {
+      "name": "Shadowflame",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "224646": {
+      "name": "Stormsurge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226035": {
+      "name": "Silvermere Dawn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226333": {
+      "name": "Death's Dance",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226609": {
+      "name": "Chempunk Chainsword",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226610": {
+      "name": "Sundered Sky",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226616": {
+      "name": "Staff of Flowing Water",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226617": {
+      "name": "Moonstone Renewer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226620": {
+      "name": "Echoes of Helia",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226621": {
+      "name": "Dawncore",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226630": {
+      "name": "Goredrinker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226631": {
+      "name": "Stridebreaker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226632": {
+      "name": "Divine Sunderer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226653": {
+      "name": "Liandry's Anguish",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226655": {
+      "name": "Luden's Echo",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226656": {
+      "name": "Everfrost",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226657": {
+      "name": "Rod of Ages",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226660": {
+      "name": "",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226662": {
+      "name": "Iceborn Gauntlet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226664": {
+      "name": "Hollow Radiance",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226665": {
+      "name": "Jak'Sho, The Protean",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226667": {
+      "name": "Radiant Virtue",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226668": {
+      "name": "Ultra Hydra",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226671": {
+      "name": "Galeforce",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226672": {
+      "name": "Kraken Slayer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226673": {
+      "name": "Immortal Shieldbow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226675": {
+      "name": "Navori Flickerblades",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226676": {
+      "name": "The Collector",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226691": {
+      "name": "Duskblade of Draktharr",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226692": {
+      "name": "Eclipse",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226693": {
+      "name": "Prowler's Claw",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226694": {
+      "name": "Serylda's Grudge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226695": {
+      "name": "Serpent's Fang",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226696": {
+      "name": "Axiom Arc",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226697": {
+      "name": "Hubris",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226698": {
+      "name": "Profane Hydra",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226699": {
+      "name": "Voltaic Cyclosword",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "226701": {
+      "name": "Opportunity",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228001": {
+      "name": "Anathema's Chains",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228002": {
+      "name": "Wooglet's Witchcap",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228003": {
+      "name": "Deathblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228004": {
+      "name": "Adaptive Helm",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228005": {
+      "name": "Obsidian Cleaver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228006": {
+      "name": "Sanguine Blade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228008": {
+      "name": "Runeglaive",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228009": {
+      "name": "Multitool",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "228020": {
+      "name": "Abyssal Mask",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2403": {
+      "name": "Minion Dematerializer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2420": {
+      "name": "Seeker's Armguard",
+      "total_gold": 1600,
+      "legendary": false
+    },
+    "2421": {
+      "name": "Shattered Armguard",
+      "total_gold": 1600,
+      "legendary": false
+    },
+    "2422": {
+      "name": "Slightly Magical Footwear",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "2501": {
+      "name": "Overlord's Bloodmail",
+      "total_gold": 3300,
+      "legendary": true
+    },
+    "2502": {
+      "name": "Unending Despair",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "2503": {
+      "name": "Blackfire Torch",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "2504": {
+      "name": "Kaenic Rookern",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "2508": {
+      "name": "Fated Ashes",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "2510": {
+      "name": "Dusk and Dawn",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "2512": {
+      "name": "Fiendhunter Bolts",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "2517": {
+      "name": "Endless Hunger",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "2520": {
+      "name": "Bastionbreaker",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "2522": {
+      "name": "Actualizer",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "2523": {
+      "name": "Hexoptics C44",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "2524": {
+      "name": "Bandlepipes",
+      "total_gold": 2300,
+      "legendary": true
+    },
+    "2525": {
+      "name": "Protoplasm Harness",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "2526": {
+      "name": "Whispering Circlet",
+      "total_gold": 2250,
+      "legendary": false
+    },
+    "2530": {
+      "name": "Diadem of Songs",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3001": {
+      "name": "Evenshroud",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3002": {
+      "name": "Trailblazer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3003": {
+      "name": "Archangel's Staff",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "3004": {
+      "name": "Manamune",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "3005": {
+      "name": "Ghostcrawlers",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3006": {
+      "name": "Berserker's Greaves",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3008": {
+      "name": "Gluttonous Greaves",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3009": {
+      "name": "Boots of Swiftness",
+      "total_gold": 1000,
+      "legendary": false
+    },
+    "3010": {
+      "name": "Symbiotic Soles",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3011": {
+      "name": "Chemtech Putrifier",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3012": {
+      "name": "Chalice of Blessing",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3013": {
+      "name": "Synchronized Souls",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3020": {
+      "name": "Sorcerer's Shoes",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3023": {
+      "name": "Lifewell Pendant",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3024": {
+      "name": "Glacial Buckler",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "3026": {
+      "name": "Guardian Angel",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "3031": {
+      "name": "Infinity Edge",
+      "total_gold": 3500,
+      "legendary": true
+    },
+    "3032": {
+      "name": "Yun Tal Wildarrows",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3033": {
+      "name": "Mortal Reminder",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3035": {
+      "name": "Last Whisper",
+      "total_gold": 1450,
+      "legendary": false
+    },
+    "3036": {
+      "name": "Lord Dominik's Regards",
+      "total_gold": 3300,
+      "legendary": true
+    },
+    "3039": {
+      "name": "Atma's Reckoning",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3040": {
+      "name": "Seraph's Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3041": {
+      "name": "Mejai's Soulstealer",
+      "total_gold": 1500,
+      "legendary": false
+    },
+    "3042": {
+      "name": "Muramana",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3044": {
+      "name": "Phage",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3046": {
+      "name": "Phantom Dancer",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "3047": {
+      "name": "Plated Steelcaps",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "3050": {
+      "name": "Zeke's Convergence",
+      "total_gold": 2200,
+      "legendary": true
+    },
+    "3051": {
+      "name": "Hearthbound Axe",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "3053": {
+      "name": "Sterak's Gage",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "3057": {
+      "name": "Sheen",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "3065": {
+      "name": "Spirit Visage",
+      "total_gold": 2700,
+      "legendary": true
+    },
+    "3066": {
+      "name": "Winged Moonplate",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "3067": {
+      "name": "Kindlegem",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "3068": {
+      "name": "Sunfire Aegis",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "3070": {
+      "name": "Tear of the Goddess",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3071": {
+      "name": "Black Cleaver",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3072": {
+      "name": "Bloodthirster",
+      "total_gold": 3400,
+      "legendary": true
+    },
+    "3073": {
+      "name": "Experimental Hexplate",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3074": {
+      "name": "Ravenous Hydra",
+      "total_gold": 3300,
+      "legendary": true
+    },
+    "3075": {
+      "name": "Thornmail",
+      "total_gold": 2450,
+      "legendary": true
+    },
+    "3076": {
+      "name": "Bramble Vest",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "3077": {
+      "name": "Tiamat",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "3078": {
+      "name": "Trinity Force",
+      "total_gold": 3333,
+      "legendary": true
+    },
+    "3082": {
+      "name": "Warden's Mail",
+      "total_gold": 1000,
+      "legendary": false
+    },
+    "3083": {
+      "name": "Warmog's Armor",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "3084": {
+      "name": "Heartsteel",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3085": {
+      "name": "Runaan's Hurricane",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "3086": {
+      "name": "Zeal",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "3087": {
+      "name": "Statikk Shiv",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3089": {
+      "name": "Rabadon's Deathcap",
+      "total_gold": 3500,
+      "legendary": true
+    },
+    "3091": {
+      "name": "Wit's End",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "3094": {
+      "name": "Rapid Firecannon",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "3095": {
+      "name": "Stormrazor",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "3100": {
+      "name": "Lich Bane",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "3102": {
+      "name": "Banshee's Veil",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3105": {
+      "name": "Aegis of the Legion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3107": {
+      "name": "Redemption",
+      "total_gold": 2300,
+      "legendary": true
+    },
+    "3108": {
+      "name": "Fiendish Codex",
+      "total_gold": 850,
+      "legendary": false
+    },
+    "3109": {
+      "name": "Knight's Vow",
+      "total_gold": 2300,
+      "legendary": true
+    },
+    "3110": {
+      "name": "Frozen Heart",
+      "total_gold": 2500,
+      "legendary": true
+    },
+    "3111": {
+      "name": "Mercury's Treads",
+      "total_gold": 1250,
+      "legendary": false
+    },
+    "3112": {
+      "name": "Guardian's Orb",
+      "total_gold": 950,
+      "legendary": false
+    },
+    "3113": {
+      "name": "Aether Wisp",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "3114": {
+      "name": "Forbidden Idol",
+      "total_gold": 600,
+      "legendary": false
+    },
+    "3115": {
+      "name": "Nashor's Tooth",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "3116": {
+      "name": "Rylai's Crystal Scepter",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "3117": {
+      "name": "Mobility Boots",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3118": {
+      "name": "Malignance",
+      "total_gold": 2700,
+      "legendary": true
+    },
+    "3119": {
+      "name": "Winter's Approach",
+      "total_gold": 2400,
+      "legendary": true
+    },
+    "3121": {
+      "name": "Fimbulwinter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3123": {
+      "name": "Executioner's Calling",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "3124": {
+      "name": "Guinsoo's Rageblade",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3128": {
+      "name": "Deathfire Grasp",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3131": {
+      "name": "Sword of the Divine",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3133": {
+      "name": "Caulfield's Warhammer",
+      "total_gold": 1050,
+      "legendary": false
+    },
+    "3134": {
+      "name": "Serrated Dirk",
+      "total_gold": 1000,
+      "legendary": false
+    },
+    "3135": {
+      "name": "Void Staff",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3137": {
+      "name": "Cryptbloom",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3139": {
+      "name": "Mercurial Scimitar",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "3140": {
+      "name": "Quicksilver Sash",
+      "total_gold": 1300,
+      "legendary": false
+    },
+    "3142": {
+      "name": "Youmuu's Ghostblade",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "3143": {
+      "name": "Randuin's Omen",
+      "total_gold": 2700,
+      "legendary": true
+    },
+    "3144": {
+      "name": "Scout's Slingshot",
+      "total_gold": 600,
+      "legendary": false
+    },
+    "3145": {
+      "name": "Hextech Alternator",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3146": {
+      "name": "Hextech Gunblade",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3147": {
+      "name": "Haunting Guise",
+      "total_gold": 1300,
+      "legendary": false
+    },
+    "3152": {
+      "name": "Hextech Rocketbelt",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "3153": {
+      "name": "Blade of The Ruined King",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "3155": {
+      "name": "Hexdrinker",
+      "total_gold": 1300,
+      "legendary": false
+    },
+    "3156": {
+      "name": "Maw of Malmortius",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "3157": {
+      "name": "Zhonya's Hourglass",
+      "total_gold": 3250,
+      "legendary": true
+    },
+    "3158": {
+      "name": "Ionian Boots of Lucidity",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "3161": {
+      "name": "Spear of Shojin",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "3165": {
+      "name": "Morellonomicon",
+      "total_gold": 2850,
+      "legendary": true
+    },
+    "3168": {
+      "name": "Immortal Path",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3170": {
+      "name": "Swiftmarch",
+      "total_gold": 1000,
+      "legendary": false
+    },
+    "3171": {
+      "name": "Crimson Lucidity",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "3172": {
+      "name": "Gunmetal Greaves",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3173": {
+      "name": "Chainlaced Crushers",
+      "total_gold": 1250,
+      "legendary": false
+    },
+    "3174": {
+      "name": "Armored Advance",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "3175": {
+      "name": "Spellslinger's Shoes",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "3176": {
+      "name": "Forever Forward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3177": {
+      "name": "Guardian's Blade",
+      "total_gold": 950,
+      "legendary": false
+    },
+    "3179": {
+      "name": "Umbral Glaive",
+      "total_gold": 2800,
+      "legendary": false
+    },
+    "3181": {
+      "name": "Hullbreaker",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3184": {
+      "name": "Guardian's Hammer",
+      "total_gold": 950,
+      "legendary": false
+    },
+    "3190": {
+      "name": "Locket of the Iron Solari",
+      "total_gold": 2200,
+      "legendary": true
+    },
+    "3193": {
+      "name": "Gargoyle Stoneplate",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3211": {
+      "name": "Spectre's Cowl",
+      "total_gold": 1250,
+      "legendary": false
+    },
+    "322065": {
+      "name": "Shurelya's Battlesong",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "3222": {
+      "name": "Mikael's Blessing",
+      "total_gold": 2300,
+      "legendary": true
+    },
+    "322526": {
+      "name": "Whispering Circlet",
+      "total_gold": 2250,
+      "legendary": false
+    },
+    "322530": {
+      "name": "Diadem of Songs",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "323002": {
+      "name": "Trailblazer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "323003": {
+      "name": "Archangel's Staff",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "323004": {
+      "name": "Manamune",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "323040": {
+      "name": "Seraph's Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "323042": {
+      "name": "Muramana",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "323050": {
+      "name": "Zeke's Convergence",
+      "total_gold": 2300,
+      "legendary": true
+    },
+    "323070": {
+      "name": "Tear of the Goddess",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "323075": {
+      "name": "Thornmail",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "323107": {
+      "name": "Redemption",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "323109": {
+      "name": "Knight's Vow",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "323110": {
+      "name": "Frozen Heart",
+      "total_gold": 2700,
+      "legendary": true
+    },
+    "323119": {
+      "name": "Winter's Approach",
+      "total_gold": 2400,
+      "legendary": true
+    },
+    "323121": {
+      "name": "Fimbulwinter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "323190": {
+      "name": "Locket of the Iron Solari",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "323222": {
+      "name": "Mikael's Blessing",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "323504": {
+      "name": "Ardent Censer",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "324005": {
+      "name": "Imperial Mandate",
+      "total_gold": 2400,
+      "legendary": true
+    },
+    "326616": {
+      "name": "Staff of Flowing Water",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "326617": {
+      "name": "Moonstone Renewer",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "326620": {
+      "name": "Echoes of Helia",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "326621": {
+      "name": "Dawncore",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "326657": {
+      "name": "Rod of Ages",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "328020": {
+      "name": "Abyssal Mask",
+      "total_gold": 2850,
+      "legendary": true
+    },
+    "3302": {
+      "name": "Terminus",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3330": {
+      "name": "Scarecrow Effigy",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3340": {
+      "name": "Stealth Ward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3348": {
+      "name": "Arcane Sweeper",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3349": {
+      "name": "Lucent Singularity",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3363": {
+      "name": "Farsight Alteration",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3364": {
+      "name": "Oracle Lens",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3398": {
+      "name": "Small Party Favor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3399": {
+      "name": "Party Favor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3400": {
+      "name": "Your Cut",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3430": {
+      "name": "Rite Of Ruin",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3504": {
+      "name": "Ardent Censer",
+      "total_gold": 2200,
+      "legendary": true
+    },
+    "3508": {
+      "name": "Essence Reaver",
+      "total_gold": 3050,
+      "legendary": true
+    },
+    "3513": {
+      "name": "Eye of the Herald",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3599": {
+      "name": "Kalista's Black Spear",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3600": {
+      "name": "Kalista's Black Spear",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3742": {
+      "name": "Dead Man's Plate",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "3748": {
+      "name": "Titanic Hydra",
+      "total_gold": 3300,
+      "legendary": true
+    },
+    "3801": {
+      "name": "Crystalline Bracer",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "3802": {
+      "name": "Lost Chapter",
+      "total_gold": 1200,
+      "legendary": false
+    },
+    "3803": {
+      "name": "Catalyst of Aeons",
+      "total_gold": 1300,
+      "legendary": false
+    },
+    "3814": {
+      "name": "Edge of Night",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "3850": {
+      "name": "Spellthief's Edge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3851": {
+      "name": "Frostfang",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3853": {
+      "name": "Shard of True Ice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3854": {
+      "name": "Steel Shoulderguards",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3855": {
+      "name": "Runesteel Spaulders",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3857": {
+      "name": "Pauldrons of Whiterock",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3858": {
+      "name": "Relic Shield",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3859": {
+      "name": "Targon's Buckler",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3860": {
+      "name": "Bulwark of the Mountain",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3862": {
+      "name": "Spectral Sickle",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3863": {
+      "name": "Harrowing Crescent",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3864": {
+      "name": "Black Mist Scythe",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3865": {
+      "name": "World Atlas",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3866": {
+      "name": "Runic Compass",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3867": {
+      "name": "Bounty of Worlds",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3869": {
+      "name": "Celestial Opposition",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3870": {
+      "name": "Dream Maker",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3871": {
+      "name": "Zaz'Zak's Realmspike",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3876": {
+      "name": "Solstice Sleigh",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3877": {
+      "name": "Bloodsong",
+      "total_gold": 400,
+      "legendary": false
+    },
+    "3901": {
+      "name": "<rarityLegendary>Fire at Will</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3902": {
+      "name": "<rarityLegendary>Death's Daughter</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3903": {
+      "name": "<rarityLegendary>Raise Morale</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "3916": {
+      "name": "Oblivion Orb",
+      "total_gold": 800,
+      "legendary": false
+    },
+    "4003": {
+      "name": "Lifeline",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4004": {
+      "name": "Spectral Cutlass",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4005": {
+      "name": "Imperial Mandate",
+      "total_gold": 2400,
+      "legendary": true
+    },
+    "4010": {
+      "name": "Bloodletter's Curse",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4011": {
+      "name": "Sword of Blossoming Dawn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4012": {
+      "name": "Sin Eater",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4013": {
+      "name": "Lightning Braid",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4014": {
+      "name": "Frozen Mallet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4015": {
+      "name": "Perplexity",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4016": {
+      "name": "Wordless Promise",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4017": {
+      "name": "Hellfire Hatchet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4401": {
+      "name": "Force of Nature",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "4402": {
+      "name": "Innervating Locket",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4403": {
+      "name": "The Golden Spatula",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443054": {
+      "name": "Darksteel Talons",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443055": {
+      "name": "Fulmination",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443056": {
+      "name": "Demon King's Crown",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443058": {
+      "name": "Shield of Molten Stone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443059": {
+      "name": "Cloak of Starry Night",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443060": {
+      "name": "Sword of the Divine",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443061": {
+      "name": "Force Of Entropy",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443062": {
+      "name": "Sanguine Gift",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443063": {
+      "name": "Eleisa's Miracle",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443064": {
+      "name": "Talisman Of Ascension",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443069": {
+      "name": "Hamstringer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443079": {
+      "name": "Turbo Chemtank",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443080": {
+      "name": "Twin Mask",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443081": {
+      "name": "Hexbolt Companion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443083": {
+      "name": "Warmog's Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443090": {
+      "name": "Reaper's Toll",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "443193": {
+      "name": "Gargoyle Stoneplate",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "444636": {
+      "name": "Night Harvester",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "444637": {
+      "name": "Demonic Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "444644": {
+      "name": "Crown of the Shattered Queen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "446632": {
+      "name": "Divine Sunderer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "446656": {
+      "name": "Everfrost",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "446667": {
+      "name": "Radiant Virtue",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "446671": {
+      "name": "Galeforce",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "446691": {
+      "name": "Duskblade of Draktharr",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "446693": {
+      "name": "Prowler's Claw",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447100": {
+      "name": "Mirage Blade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447101": {
+      "name": "Gambler's Blade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447102": {
+      "name": "Reality Fracture",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447103": {
+      "name": "Hemomancer's Helm",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447104": {
+      "name": "Innervating Locket",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447105": {
+      "name": "Empyrean Promise",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447106": {
+      "name": "Dragonheart",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447107": {
+      "name": "Decapitator",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447108": {
+      "name": "Runecarver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447109": {
+      "name": "Cruelty",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447110": {
+      "name": "Moonflair Spellblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447111": {
+      "name": "Overlord's Bloodmail",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447112": {
+      "name": "Flesheater",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447113": {
+      "name": "Detonation Orb",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447114": {
+      "name": "Reverberation",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447115": {
+      "name": "Regicide",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447116": {
+      "name": "Kinkou Jitte",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447118": {
+      "name": "Pyromancer's Cloak",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447119": {
+      "name": "Lightning Rod",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447120": {
+      "name": "Diamond-Tipped Spear",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447121": {
+      "name": "Twilight's Edge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447122": {
+      "name": "Black Hole Gauntlet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "447123": {
+      "name": "Puppeteer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4628": {
+      "name": "Horizon Focus",
+      "total_gold": 2700,
+      "legendary": true
+    },
+    "4629": {
+      "name": "Cosmic Drive",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "4630": {
+      "name": "Blighting Jewel",
+      "total_gold": 1100,
+      "legendary": false
+    },
+    "4632": {
+      "name": "Verdant Barrier",
+      "total_gold": 1600,
+      "legendary": false
+    },
+    "4633": {
+      "name": "Riftmaker",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "4635": {
+      "name": "Leeching Leer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4636": {
+      "name": "Night Harvester",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4637": {
+      "name": "Demonic Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4638": {
+      "name": "Watchful Wardstone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4641": {
+      "name": "Stirring Wardstone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4642": {
+      "name": "Bandleglass Mirror",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "4643": {
+      "name": "Vigilant Wardstone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4644": {
+      "name": "Crown of the Shattered Queen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "4645": {
+      "name": "Shadowflame",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "4646": {
+      "name": "Stormsurge",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "6029": {
+      "name": "Ironspike Whip",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6032": {
+      "name": "Stat Bonus",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6035": {
+      "name": "Silvermere Dawn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6333": {
+      "name": "Death's Dance",
+      "total_gold": 3300,
+      "legendary": true
+    },
+    "6609": {
+      "name": "Chempunk Chainsword",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6610": {
+      "name": "Sundered Sky",
+      "total_gold": 3100,
+      "legendary": true
+    },
+    "6616": {
+      "name": "Staff of Flowing Water",
+      "total_gold": 2250,
+      "legendary": true
+    },
+    "6617": {
+      "name": "Moonstone Renewer",
+      "total_gold": 2200,
+      "legendary": true
+    },
+    "6620": {
+      "name": "Echoes of Helia",
+      "total_gold": 2200,
+      "legendary": true
+    },
+    "6621": {
+      "name": "Dawncore",
+      "total_gold": 2500,
+      "legendary": true
+    },
+    "6630": {
+      "name": "Goredrinker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "663039": {
+      "name": "Atma's Reckoning",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663056": {
+      "name": "Demon King's Crown",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663058": {
+      "name": "Shield of Molten Stone",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663059": {
+      "name": "Cloak of Starry Night",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663060": {
+      "name": "Sword of the Divine",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663064": {
+      "name": "Veigar's Talisman of Ascension",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "6631": {
+      "name": "Stridebreaker",
+      "total_gold": 3300,
+      "legendary": true
+    },
+    "663146": {
+      "name": "Hextech Gunblade",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663172": {
+      "name": "Zephyr",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "663193": {
+      "name": "Gargoyle Stoneplate",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "6632": {
+      "name": "Divine Sunderer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "664011": {
+      "name": "Sword of Blossoming Dawn",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "664403": {
+      "name": "The Golden Spatula",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "664644": {
+      "name": "Crown of the Shattered Queen",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "6653": {
+      "name": "Liandry's Torment",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6655": {
+      "name": "Luden's Echo",
+      "total_gold": 2750,
+      "legendary": true
+    },
+    "6656": {
+      "name": "Everfrost",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6657": {
+      "name": "Rod of Ages",
+      "total_gold": 2600,
+      "legendary": true
+    },
+    "6660": {
+      "name": "Bami's Cinder",
+      "total_gold": 900,
+      "legendary": false
+    },
+    "6662": {
+      "name": "Iceborn Gauntlet",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "6664": {
+      "name": "Hollow Radiance",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "6665": {
+      "name": "Jak'Sho, The Protean",
+      "total_gold": 3200,
+      "legendary": true
+    },
+    "6667": {
+      "name": "Radiant Virtue",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6670": {
+      "name": "Noonquiver",
+      "total_gold": 1300,
+      "legendary": false
+    },
+    "6671": {
+      "name": "Galeforce",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "667101": {
+      "name": "Gambler's Blade",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "667109": {
+      "name": "Cruelty",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "667112": {
+      "name": "Flesheater",
+      "total_gold": 2500,
+      "legendary": false
+    },
+    "6672": {
+      "name": "Kraken Slayer",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6673": {
+      "name": "Immortal Shieldbow",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6675": {
+      "name": "Navori Flickerblade",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "6676": {
+      "name": "The Collector",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "667666": {
+      "name": "The Collector",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6677": {
+      "name": "Rageknife",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6690": {
+      "name": "Rectrix",
+      "total_gold": 775,
+      "legendary": false
+    },
+    "6691": {
+      "name": "Duskblade of Draktharr",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6692": {
+      "name": "Eclipse",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "6693": {
+      "name": "Prowler's Claw",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6694": {
+      "name": "Serylda's Grudge",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6695": {
+      "name": "Serpent's Fang",
+      "total_gold": 2500,
+      "legendary": true
+    },
+    "6696": {
+      "name": "Axiom Arc",
+      "total_gold": 2750,
+      "legendary": true
+    },
+    "6697": {
+      "name": "Hubris",
+      "total_gold": 2800,
+      "legendary": true
+    },
+    "6698": {
+      "name": "Profane Hydra",
+      "total_gold": 2850,
+      "legendary": true
+    },
+    "6699": {
+      "name": "Voltaic Cyclosword",
+      "total_gold": 3000,
+      "legendary": true
+    },
+    "6700": {
+      "name": "Shield of the Rakkor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6701": {
+      "name": "Opportunity",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "6702": {
+      "name": "Scouting Ahead",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "7050": {
+      "name": "Gangplank Placeholder",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771001": {
+      "name": "Boots of Speed",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771004": {
+      "name": "Faerie Charm",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771006": {
+      "name": "Rejuvenation Bead",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771011": {
+      "name": "Giant's Belt",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771018": {
+      "name": "Cloak of Agility",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771026": {
+      "name": "Blasting Wand",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771027": {
+      "name": "Sapphire Crystal",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771028": {
+      "name": "Ruby Crystal",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771029": {
+      "name": "Cloth Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771031": {
+      "name": "Chain Vest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771033": {
+      "name": "Null-Magic Mantle",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771036": {
+      "name": "Long Sword",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771037": {
+      "name": "Pickaxe",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771038": {
+      "name": "B. F. Sword",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771039": {
+      "name": "Hunter's Machete",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771042": {
+      "name": "Dagger",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771043": {
+      "name": "Recurve Bow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771051": {
+      "name": "Brawler's Gloves",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771052": {
+      "name": "Amplifying Tome",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771053": {
+      "name": "Vampiric Scepter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771054": {
+      "name": "Doran's Shield",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771055": {
+      "name": "Doran's Blade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771056": {
+      "name": "Doran's Ring",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771057": {
+      "name": "Negatron Cloak",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771058": {
+      "name": "Needlessly Large Rod",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771080": {
+      "name": "Spirit Stone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "771500": {
+      "name": "Penetrating Bullets",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772001": {
+      "name": "Recall",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772003": {
+      "name": "Health Potion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772004": {
+      "name": "Mana Potion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772009": {
+      "name": "Total Biscuit of Rejuvenation",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772037": {
+      "name": "Elixir of Fortitude",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772038": {
+      "name": "Elixir of Agility",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772039": {
+      "name": "Elixir of Brilliance",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772041": {
+      "name": "Crystalline Flask",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772042": {
+      "name": "Oracle's Elixir",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772043": {
+      "name": "Vision Ward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772044": {
+      "name": "Sight Ward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772045": {
+      "name": "Ruby Sightstone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772049": {
+      "name": "Sightstone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772050": {
+      "name": "Explorer's Ward",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772139": {
+      "name": "",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "772140": {
+      "name": "",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773001": {
+      "name": "Abyssal Scepter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773003": {
+      "name": "Archangel's Staff",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773004": {
+      "name": "Manamune",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773005": {
+      "name": "Atma's Impaler",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773006": {
+      "name": "Berserker's Greaves",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773009": {
+      "name": "Boots of Swiftness",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773010": {
+      "name": "Catalyst the Protector",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773020": {
+      "name": "Sorcerer's Shoes",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773022": {
+      "name": "Frozen Mallet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773023": {
+      "name": "Twin Shadows",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773024": {
+      "name": "Glacial Shroud",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773025": {
+      "name": "Iceborn Gauntlet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773026": {
+      "name": "Guardian Angel",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773027": {
+      "name": "Rod of Ages",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773028": {
+      "name": "Chalice of Harmony",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773031": {
+      "name": "Infinity Edge",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773035": {
+      "name": "Last Whisper",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773037": {
+      "name": "Mana Manipulator",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773040": {
+      "name": "Seraph's Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773041": {
+      "name": "Mejai's Soulstealer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773042": {
+      "name": "Muramana",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773044": {
+      "name": "Phage",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773046": {
+      "name": "Phantom Dancer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773047": {
+      "name": "Ninja Tabi",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773050": {
+      "name": "Stark's Fervor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773052": {
+      "name": "Emblem of Valor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773056": {
+      "name": "Ohmwrecker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773057": {
+      "name": "Sheen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773060": {
+      "name": "Banner of Command",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773063": {
+      "name": "Soul Shroud",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773064": {
+      "name": "Force of Nature",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773065": {
+      "name": "Spirit Visage",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773067": {
+      "name": "Kindlegem",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773068": {
+      "name": "Sunfire Cape",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773069": {
+      "name": "Shurelya's Reverie",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773070": {
+      "name": "Tear of the Goddess",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773071": {
+      "name": "The Black Cleaver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773072": {
+      "name": "The Bloodthirster",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773073": {
+      "name": "Stack of Sunfire Capes",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773074": {
+      "name": "Ravenous Hydra",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773075": {
+      "name": "Thornmail",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773077": {
+      "name": "Tiamat",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773078": {
+      "name": "Trinity Force",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773082": {
+      "name": "Warden's Mail",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773083": {
+      "name": "Warmog's Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773084": {
+      "name": "Innervating Locket",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773085": {
+      "name": "Runaan's Hurricane",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773086": {
+      "name": "Zeal",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773087": {
+      "name": "Statikk Shiv",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773089": {
+      "name": "Rabadon's Deathcap",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773091": {
+      "name": "Wit's End",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773092": {
+      "name": "Shard of True Ice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773093": {
+      "name": "Avarice Blade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773096": {
+      "name": "Philosopher's Stone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773098": {
+      "name": "Lucky Pick",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773100": {
+      "name": "Lich Bane",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773101": {
+      "name": "Stinger",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773102": {
+      "name": "Banshee's Veil",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773105": {
+      "name": "Aegis of the Legion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773106": {
+      "name": "Madred's Razors",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773107": {
+      "name": "Runic Bulwark",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773108": {
+      "name": "Fiendish Codex",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773109": {
+      "name": "Madred's Bloodrazor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773110": {
+      "name": "Frozen Heart",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773111": {
+      "name": "Mercury's Treads",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773114": {
+      "name": "Malady",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773115": {
+      "name": "Nashor's Tooth",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773116": {
+      "name": "Rylai's Crystal Scepter",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773117": {
+      "name": "Boots of Mobility",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773123": {
+      "name": "Executioner's Calling",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773124": {
+      "name": "Guinsoo's Rageblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773128": {
+      "name": "Deathfire Grasp",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773131": {
+      "name": "Sword of the Divine",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773132": {
+      "name": "Heart of Gold",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773134": {
+      "name": "The Brutalizer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773135": {
+      "name": "Void Staff",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773136": {
+      "name": "Haunting Guise",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773138": {
+      "name": "Leviathan",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773139": {
+      "name": "Mercurial Scimitar",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773140": {
+      "name": "Quicksilver Sash",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773141": {
+      "name": "Sword of the Occult",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773142": {
+      "name": "Youmuu's Ghostblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773143": {
+      "name": "Randuin's Omen",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773144": {
+      "name": "Bilgewater Cutlass",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773145": {
+      "name": "Hextech Revolver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773146": {
+      "name": "Hextech Gunblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773151": {
+      "name": "Liandry's Torment",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773152": {
+      "name": "Will of the Ancients",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773153": {
+      "name": "Blade of The Ruined King",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773154": {
+      "name": "Wriggle's Lantern",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773155": {
+      "name": "Hexdrinker",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773156": {
+      "name": "Maw of Malmortius",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773157": {
+      "name": "Zhonya's Hourglass",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773158": {
+      "name": "Ionian Boots of Lucidity",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773160": {
+      "name": "Feral Flare",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773161": {
+      "name": "Moonflair Spellblade",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773162": {
+      "name": "Cloak and Dagger",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773165": {
+      "name": "Morellonomicon",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773172": {
+      "name": "Zephyr",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773173": {
+      "name": "Eleisa's Miracle",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773174": {
+      "name": "Shushei's Mana Jug",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773178": {
+      "name": "Ionic Spark",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773190": {
+      "name": "Locket of the Iron Solari",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773191": {
+      "name": "Seeker's Armguard",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773206": {
+      "name": "Spirit of the Spectral Wraith",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773207": {
+      "name": "Spirit of the Ancient Golem",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773209": {
+      "name": "Spirit of the Elder Lizard",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773211": {
+      "name": "Spectre's Cowl",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773222": {
+      "name": "Mikael's Crucible",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773340": {
+      "name": "Yellow Trinket",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773348": {
+      "name": "Red Trinket",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773504": {
+      "name": "Ardent Censer",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773512": {
+      "name": "Zz'Rot Portal",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773513": {
+      "name": "Prototype Hex Core",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773514": {
+      "name": "Hex Core mk-1",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773515": {
+      "name": "Hex Core mk-2",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773516": {
+      "name": "Perfect Hex Core",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773517": {
+      "name": "Eggnog",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773518": {
+      "name": "Bag of Tea",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773519": {
+      "name": "Candy Corn",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "773521": {
+      "name": "Health Potion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "8001": {
+      "name": "Anathema's Chains",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "8010": {
+      "name": "Bloodletter's Curse",
+      "total_gold": 2900,
+      "legendary": true
+    },
+    "8020": {
+      "name": "Abyssal Mask",
+      "total_gold": 2650,
+      "legendary": true
+    },
+    "9168": {
+      "name": "Locked Weapon Slot",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9171": {
+      "name": "Cyclonic Slicers",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9172": {
+      "name": "YuumiBot",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9173": {
+      "name": "Radiant Field",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9174": {
+      "name": "Statikk Sword",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9175": {
+      "name": "Lioness's Lament",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9176": {
+      "name": "Gatling Bunny-Guns",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9177": {
+      "name": "Searing Shortbow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9178": {
+      "name": "The Annihilator",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9179": {
+      "name": "Battle Bunny Crossbow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9180": {
+      "name": "UwU Blaster",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9181": {
+      "name": "Vortex Glove",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9183": {
+      "name": "Blade-o-rang",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9184": {
+      "name": "Bunny Mega-Blast",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9185": {
+      "name": "Anti-Shark Sea Mine",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9187": {
+      "name": "T.I.B.B.E.R.S",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9188": {
+      "name": "Ani-Mines",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9189": {
+      "name": "Final City Transit",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9190": {
+      "name": "Echoing Batblades",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9192": {
+      "name": "Paw Print Poisoner",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9193": {
+      "name": "Iceblast Armor",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9271": {
+      "name": "Unceasing Cyclone",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9272": {
+      "name": "YuumiBot_Final_FINAL",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9273": {
+      "name": "Explosive Embrace",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9274": {
+      "name": "Prumbis's Electrocarver",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9275": {
+      "name": "Enveloping Light",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9276": {
+      "name": "Double Bun-Bun Barrage",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9277": {
+      "name": "Evolved Embershot",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9278": {
+      "name": "Animapocalypse",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9279": {
+      "name": "Bunny Prime Ballista",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9280": {
+      "name": "OwO Blaster",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9281": {
+      "name": "Tempest's Gauntlet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9283": {
+      "name": "Quad-o-rang",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9284": {
+      "name": "Rapid Rabbit Raindown",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9285": {
+      "name": "Neverending Mobstomper",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9287": {
+      "name": "T.I.B.B.E.R.S (B.E.E.G Edition)",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9288": {
+      "name": "Jinx's Tri-Namite",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9289": {
+      "name": "FC Limited Express",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9290": {
+      "name": "Vayne's Chromablades",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9292": {
+      "name": "Bearfoot Chem-Dispenser",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9293": {
+      "name": "Deep Freeze",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9300": {
+      "name": "Meow Meow",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9301": {
+      "name": "Shield Slam",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9302": {
+      "name": "Sound Wave",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9303": {
+      "name": "Pillory Swipe",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9304": {
+      "name": "Steel Tempest",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9305": {
+      "name": "Tentacle Slam",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9306": {
+      "name": "Winged Dagger",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9307": {
+      "name": "Guiding Hex",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9308": {
+      "name": "Bunny Hop",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9400": {
+      "name": "Battle Cat Barrage",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9401": {
+      "name": "Light of the Lion",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9402": {
+      "name": "Anima Echo",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9403": {
+      "name": "Savage Slice",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9404": {
+      "name": "Wandering Storms",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9405": {
+      "name": "Grizzly Smash",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9406": {
+      "name": "Lover's Ricochet",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9407": {
+      "name": "Hopped-Up Hex",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "9408": {
+      "name": "Carrot Crash",
+      "total_gold": 0,
+      "legendary": false
+    },
+    "994403": {
+      "name": "Golden Spatula",
+      "total_gold": 0,
+      "legendary": false
+    }
+  }
+}

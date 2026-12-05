@@ -1,0 +1,100 @@
+{
+  "rows": {
+    "total_sampled": 382077,
+    "train": 305570,
+    "validation": 38253,
+    "test": 38254
+  },
+  "matches": {
+    "total": 108760,
+    "train": 87008,
+    "validation": 10876,
+    "test": 10876
+  },
+  "sampling_stride": 11,
+  "feature_count": 57,
+  "item_patch": "16.23.1",
+  "calibration_method": "isotonic",
+  "test_uncalibrated": {
+    "rows": 38254,
+    "log_loss": 0.5686954949810193,
+    "brier_score": 0.19707450420654443,
+    "accuracy": 0.6607936424949025,
+    "roc_auc": 0.7514853531136152
+  },
+  "test_calibrated": {
+    "rows": 38254,
+    "log_loss": 0.5723076883651392,
+    "brier_score": 0.19720253429311224,
+    "accuracy": 0.6605845140377476,
+    "roc_auc": 0.751134072343671
+  },
+  "test_minute_buckets": {
+    "5m": {
+      "rows": 4939,
+      "log_loss": 0.617357417173644,
+      "brier_score": 0.21445415472439197,
+      "accuracy": 0.6608625227778903,
+      "roc_auc": 0.7169228440494557
+    },
+    "10m": {
+      "rows": 4882,
+      "log_loss": 0.5468786992518895,
+      "brier_score": 0.18481027058742955,
+      "accuracy": 0.7189676362146661,
+      "roc_auc": 0.7947209558166407
+    },
+    "15m": {
+      "rows": 4707,
+      "log_loss": 0.46849198458306296,
+      "brier_score": 0.15173555161485966,
+      "accuracy": 0.775228383258976,
+      "roc_auc": 0.8620141030797994
+    },
+    "20m": {
+      "rows": 4083,
+      "log_loss": 0.4435227773892489,
+      "brier_score": 0.1384476635174529,
+      "accuracy": 0.804555473916238,
+      "roc_auc": 0.8840873045389434
+    },
+    "25m": {
+      "rows": 2918,
+      "log_loss": 0.39443712360930444,
+      "brier_score": 0.12469729481732188,
+      "accuracy": 0.8200822481151474,
+      "roc_auc": 0.9068976859694421
+    },
+    "30m+": {
+      "rows": 1883,
+      "log_loss": 0.4042880546712804,
+      "brier_score": 0.13221743982014458,
+      "accuracy": 0.8077535847052576,
+      "roc_auc": 0.894656032129239
+    }
+  },
+  "test_game_phases": {
+    "early_5_14m": {
+      "rows": 9821,
+      "log_loss": 0.5823225835626059,
+      "brier_score": 0.1997182375716936,
+      "accuracy": 0.6897464616637817,
+      "roc_auc": 0.7580637174395572
+    },
+    "mid_15_24m": {
+      "rows": 8790,
+      "log_loss": 0.45689366001283066,
+      "brier_score": 0.14556325956688335,
+      "accuracy": 0.7888509670079636,
+      "roc_auc": 0.8724332862012854
+    },
+    "late_25m_plus": {
+      "rows": 4801,
+      "log_loss": 0.39830075685023353,
+      "brier_score": 0.12764677055994117,
+      "accuracy": 0.8152468235784212,
+      "roc_auc": 0.9021682648500889
+    }
+  },
+  "limitations": "Historical full-visibility evaluation does not establish calibration for fog-limited live observations."
+}
