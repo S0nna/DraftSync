@@ -1,5 +1,11 @@
 # DraftSync
 
+- **Desktop app:** Tauri reads League Client data in read-only mode and keeps the user’s database and pool locally.
+- **Collector:** A separate Node service fetches Riot Match-V5 data into private, sanitized snapshots.
+- **Backup agent:** Archives and verifies collector data independently of the desktop app.
+- **Web API:** Python ETL builds Parquet indexes and model artifacts; FastAPI serves analytics through a restricted public gateway.
+- **Links:** [Server project guide](server-project/README.md) · [Live site](https://giize.com).
+
 DraftSync is a local-first desktop companion for League of Legends Champion Select. It includes a role-based champion pool, a draft planner, patch-aware matchup and synergy analytics, and read-only League Client integration.
 
 ## Architecture
